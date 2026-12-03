@@ -280,20 +280,21 @@ def voxel_fuse_and_retopo(obj, voxel_size=0.017, smooth_iters=10, target_quads=1
         p.use_smooth = True
 
 
-def bake_procedural_to_png(obj, tex_name, res=512, samples=16, roughness=0.55, sss=0.0, coat=0.0):
-    """Smart-UV unwraps obj, bakes active procedural Diffuse Color to PNG, and swaps to clean Roblox material."""
+def bake_procedural_to_png(obj, tex_name, res=512, samples=16, roughness=0.55, sss=0.0, coat=0.0, supersample=1):
+    """Smart-UV unwraps obj tightly, bakes crisp (optionally supersampled) Diffuse Color PNG, swaps to Roblox mat."""
     set_active(obj)
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.025)
+    # Tighter island packing & higher angle limit = fewer fragmented UV seams & sharper texel density!
+    bpy.ops.uv.smart_project(angle_limit=math.radians(74), island_margin=0.010)
     bpy.ops.object.mode_set(mode='OBJECT')
 
+    bake_res = res * supersample
     tex_path = os.path.join(TEX_DIR, f"{tex_name}.png")
-    img = bpy.data.images.new(tex_name, width=res, height=res, alpha=False)
+    img = bpy.data.images.new(tex_name, width=bake_res, height=bake_res, alpha=False)
     img.filepath_raw = tex_path
     img.file_format = 'PNG'
 
-    # Ensure every material slot on obj has an active bake target image node
     for mat in obj.data.materials:
         nt = mat.node_tree
         bn = nt.nodes.new("ShaderNodeTexImage")
@@ -307,12 +308,16 @@ def bake_procedural_to_png(obj, tex_name, res=512, samples=16, roughness=0.55, s
     scene.render.bake.use_pass_direct = False
     scene.render.bake.use_pass_indirect = False
     scene.render.bake.use_pass_color = True
-    scene.render.bake.margin = 6
+    scene.render.bake.margin = 10 * supersample
 
     set_active(obj)
     bpy.ops.object.bake(type='DIFFUSE')
+
+    # Downsample cleanly to crisp anti-aliased Roblox target resolution (max 1024x1024)!
+    if supersample > 1:
+        img.scale(res, res)
     img.save()
-    print(f"[BAKE] Saved {res}x{res} texture: {tex_path}")
+    print(f"[BAKE] Saved crisp {res}x{res} (SS x{supersample}) texture: {tex_path}")
 
     mat_baked = bpy.data.materials.new(f"Mat_{tex_name}")
     bnt = mat_baked.node_tree
@@ -493,7 +498,7 @@ def build_sculpted_dino_body(col):
 
 
 # ---------------------------------------------------------------------------
-# 2. Lush Hand-Painted Stylized Skin Shader + 1024x1024 UV Bake
+# 2. CRISP Hand-Painted Stylized Skin Shader (Zero Blurry Transitions!) + 2048->1024 SS Bake
 # ---------------------------------------------------------------------------
 
 def shade_and_bake_dino_skin(dino_obj):
@@ -501,14 +506,14 @@ def shade_and_bake_dino_skin(dino_obj):
     nt = mat_proc.node_tree
     nodes, links = nt.nodes, nt.links
     bsdf = nodes.get("Principled BSDF")
-    bsdf.inputs["Roughness"].default_value = 0.56
+    bsdf.inputs["Roughness"].default_value = 0.52
 
     tc = nodes.new("ShaderNodeTexCoord")
     sep = nodes.new("ShaderNodeSeparateXYZ")
     links.new(tc.outputs["Object"], sep.inputs["Vector"])
 
-    # Helper: smooth soft ellipsoid mask in object space
-    def ellip_mask(center, radii, softness=0.20):
+    # Helper: crisp-edged stylized ellipsoid mask (returns mask AND optional thin crisp border!)
+    def ellip_mask(center, radii, softness=0.03):
         sub = nodes.new("ShaderNodeVectorMath")
         sub.operation = 'SUBTRACT'
         sub.inputs[1].default_value = center
@@ -521,51 +526,75 @@ def shade_and_bake_dino_skin(dino_obj):
         ln.operation = 'LENGTH'
         links.new(div.outputs["Vector"], ln.inputs[0])
         mr = nodes.new("ShaderNodeMapRange")
+        mr.clamp = True
         mr.inputs["From Min"].default_value = 1.0 - softness
         mr.inputs["From Max"].default_value = 1.0 + softness
         mr.inputs["To Min"].default_value = 1.0
         mr.inputs["To Max"].default_value = 0.0
         links.new(ln.outputs["Value"], mr.inputs["Value"])
-        return mr.outputs["Result"]
+        return mr.outputs["Result"], ln.outputs["Value"]
 
-    # 1) Vibrant sunlit pastel sage gradient
+    # 1) Vibrant, Clean Sunlit Spring-Sage Base Gradient (richer, less washed-out!)
     mz = nodes.new("ShaderNodeMapRange")
+    mz.clamp = True
     mz.inputs["From Min"].default_value = 0.0
-    mz.inputs["From Max"].default_value = 2.55
+    mz.inputs["From Max"].default_value = 2.50
     links.new(sep.outputs["Z"], mz.inputs["Value"])
 
     r_skin = nodes.new("ShaderNodeValToRGB")
-    r_skin.color_ramp.elements[0].position = 0.06
-    r_skin.color_ramp.elements[0].color = hex_rgba("#4E9B56")
-    em = r_skin.color_ramp.elements.new(0.48)
-    em.color = hex_rgba("#6EC76B")
+    r_skin.color_ramp.elements[0].position = 0.05
+    r_skin.color_ramp.elements[0].color = hex_rgba("#3E8F4C")  # Deep vibrant meadow-green paws
     r_skin.color_ramp.elements[1].position = 0.92
-    r_skin.color_ramp.elements[1].color = hex_rgba("#94DD7A")
+    r_skin.color_ramp.elements[1].color = hex_rgba("#8BE070")  # Bright sunlit lime-sage crown
+    em = r_skin.color_ramp.elements.new(0.45)
+    em.color = hex_rgba("#5EC261")                             # Rich vivid midtone pastel green
     links.new(mz.outputs["Result"], r_skin.inputs["Fac"])
 
-    # 2) Cozy organic dino spots (kept cleanly away from eyes/snout front/feet)
+    # Subtle crisp painterly color brush variation (very light, crisp micro-texture — not muddy!)
+    brush = nodes.new("ShaderNodeTexNoise")
+    brush.inputs["Scale"].default_value = 18.0
+    brush.inputs["Detail"].default_value = 3.0
+    brush.inputs["Roughness"].default_value = 0.45
+    links.new(tc.outputs["Object"], brush.inputs["Vector"])
+
+    brush_r = nodes.new("ShaderNodeValToRGB")
+    brush_r.color_ramp.elements[0].position = 0.35
+    brush_r.color_ramp.elements[0].color = hex_rgba("#52B256")
+    brush_r.color_ramp.elements[1].position = 0.65
+    brush_r.color_ramp.elements[1].color = hex_rgba("#8CE274")
+    links.new(brush.outputs["Fac"], brush_r.inputs["Fac"])
+
+    mix_brush = nodes.new("ShaderNodeMix")
+    mix_brush.data_type = 'RGBA'
+    mix_brush.inputs["Factor"].default_value = 0.14
+    links.new(r_skin.outputs["Color"], mix_brush.inputs["A"])
+    links.new(brush_r.outputs["Color"], mix_brush.inputs["B"])
+
+    # 2) CRISP Stylized Hand-Painted Dino Spots (sharp clean Nintendo/Animal-Crossing edges!)
     vor = nodes.new("ShaderNodeTexVoronoi")
-    vor.inputs["Scale"].default_value = 5.0
-    vor.inputs["Randomness"].default_value = 0.85
+    vor.inputs["Scale"].default_value = 4.6
+    vor.inputs["Randomness"].default_value = 0.82
     links.new(tc.outputs["Object"], vor.inputs["Vector"])
 
+    # Razor-crisp edge ramp (0.185 -> 0.200 instead of blurry 0.15 -> 0.23!)
     sp_r = nodes.new("ShaderNodeValToRGB")
-    sp_r.color_ramp.elements[0].position = 0.15
+    sp_r.color_ramp.elements[0].position = 0.184
     sp_r.color_ramp.elements[0].color = (1, 1, 1, 1)
-    sp_r.color_ramp.elements[1].position = 0.23
+    sp_r.color_ramp.elements[1].position = 0.200
     sp_r.color_ramp.elements[1].color = (0, 0, 0, 1)
     links.new(vor.outputs["Distance"], sp_r.inputs["Fac"])
 
-    # Exclude face/snout region (Y < -0.35 and Z > 1.65) so cheeks & nose stay super clean!
-    face_excl = ellip_mask((0.0, -0.68, 2.02), (0.58, 0.56, 0.42), softness=0.22)
+    # Exclude face front/snout & lower feet crisply so face stays clean
+    face_excl, _ = ellip_mask((0.0, -0.68, 2.02), (0.58, 0.56, 0.42), softness=0.06)
     inv_face = nodes.new("ShaderNodeMath")
     inv_face.operation = 'SUBTRACT'
     inv_face.inputs[0].default_value = 1.0
     links.new(face_excl, inv_face.inputs[1])
 
     mz_sp = nodes.new("ShaderNodeMapRange")
-    mz_sp.inputs["From Min"].default_value = 0.36
-    mz_sp.inputs["From Max"].default_value = 0.65
+    mz_sp.clamp = True
+    mz_sp.inputs["From Min"].default_value = 0.40
+    mz_sp.inputs["From Max"].default_value = 0.46
     links.new(sep.outputs["Z"], mz_sp.inputs["Value"])
 
     sp1 = nodes.new("ShaderNodeMath")
@@ -578,21 +607,22 @@ def shade_and_bake_dino_skin(dino_obj):
     links.new(sp1.outputs["Value"], sp2.inputs[0])
     links.new(mz_sp.outputs["Result"], sp2.inputs[1])
 
+    # Strong, clear stylized spot contrast (0.85 instead of faded 0.52!)
     sp_str = nodes.new("ShaderNodeMath")
     sp_str.operation = 'MULTIPLY'
-    sp_str.inputs[1].default_value = 0.52
+    sp_str.inputs[1].default_value = 0.82
     links.new(sp2.outputs["Value"], sp_str.inputs[0])
 
     mix_sp = nodes.new("ShaderNodeMix")
     mix_sp.data_type = 'RGBA'
-    mix_sp.inputs["B"].default_value = hex_rgba("#3D864B")
+    mix_sp.inputs["B"].default_value = hex_rgba("#347D44")  # Crisp vibrant forest-emerald dino spots!
     links.new(sp_str.outputs["Value"], mix_sp.inputs["Factor"])
-    links.new(r_skin.outputs["Color"], mix_sp.inputs["A"])
+    links.new(mix_brush.outputs["Result"], mix_sp.inputs["A"])
 
-    # 3) Soft Butter-Cream Belly, Throat & Chin
-    belly_m = ellip_mask((0.0, -0.36, 0.92), (0.34, 0.34, 0.50), softness=0.14)
-    jaw_m = ellip_mask((0.0, -0.72, 1.66), (0.34, 0.44, 0.16), softness=0.15)
-    throat_m = ellip_mask((0.0, -0.36, 1.46), (0.24, 0.25, 0.24), softness=0.16)
+    # 3) CRISP Butter-Cream Belly, Throat & Chin with Clean Stylized Border & Crisp Belly Scute Lines!
+    belly_m, _ = ellip_mask((0.0, -0.36, 0.92), (0.34, 0.34, 0.50), softness=0.025)
+    jaw_m, _   = ellip_mask((0.0, -0.72, 1.66), (0.34, 0.44, 0.16), softness=0.028)
+    throat_m, _ = ellip_mask((0.0, -0.36, 1.46), (0.24, 0.25, 0.24), softness=0.028)
 
     cm1 = nodes.new("ShaderNodeMath")
     cm1.operation = 'MAXIMUM'
@@ -603,76 +633,104 @@ def shade_and_bake_dino_skin(dino_obj):
     links.new(cm1.outputs["Value"], cm.inputs[0])
     links.new(throat_m, cm.inputs[1])
 
+    # Thin crisp olive-green outline right around the belly edge (makes transition POP like illustration!)
+    belly_rim_outer, _ = ellip_mask((0.0, -0.36, 0.92), (0.358, 0.356, 0.518), softness=0.020)
+    jaw_rim_outer, _   = ellip_mask((0.0, -0.72, 1.66), (0.356, 0.456, 0.172), softness=0.022)
+    rim_out = nodes.new("ShaderNodeMath")
+    rim_out.operation = 'MAXIMUM'
+    links.new(belly_rim_outer, rim_out.inputs[0])
+    links.new(jaw_rim_outer, rim_out.inputs[1])
+
+    rim_band = nodes.new("ShaderNodeMath")
+    rim_band.operation = 'SUBTRACT'
+    rim_band.use_clamp = True
+    links.new(rim_out.outputs["Value"], rim_band.inputs[0])
+    links.new(cm.outputs["Value"], rim_band.inputs[1])
+
+    rim_str = nodes.new("ShaderNodeMath")
+    rim_str.operation = 'MULTIPLY'
+    rim_str.inputs[1].default_value = 0.55
+    links.new(rim_band.outputs["Value"], rim_str.inputs[0])
+
+    mix_rim = nodes.new("ShaderNodeMix")
+    mix_rim.data_type = 'RGBA'
+    mix_rim.inputs["B"].default_value = hex_rgba("#387A44")
+    links.new(rim_str.outputs["Value"], mix_rim.inputs["Factor"])
+    links.new(mix_sp.outputs["Result"], mix_rim.inputs["A"])
+
+    # CRISP thin cartoon belly scute lines (sharp narrow groove lines every ~0.14 studs, NOT blurry waves!)
     wave = nodes.new("ShaderNodeTexWave")
     wave.wave_type = 'BANDS'
     wave.bands_direction = 'Z'
-    wave.inputs["Scale"].default_value = 4.2
-    wave.inputs["Distortion"].default_value = 0.3
+    wave.inputs["Scale"].default_value = 2.6
+    wave.inputs["Distortion"].default_value = 0.0
     links.new(tc.outputs["Object"], wave.inputs["Vector"])
 
-    cream_col = nodes.new("ShaderNodeMix")
-    cream_col.data_type = 'RGBA'
-    cream_col.inputs["A"].default_value = hex_rgba("#FDF3D4")
-    cream_col.inputs["B"].default_value = hex_rgba("#F1E2B4")
-    links.new(wave.outputs["Fac"], cream_col.inputs["Factor"])
+    # Sharp thin groove ramp: 90% warm cream, 10% crisp caramel-tan groove line!
+    scute_r = nodes.new("ShaderNodeValToRGB")
+    scute_r.color_ramp.elements[0].position = 0.08
+    scute_r.color_ramp.elements[0].color = hex_rgba("#DEC88E")  # Crisp warm caramel scute line!
+    scute_r.color_ramp.elements[1].position = 0.18
+    scute_r.color_ramp.elements[1].color = hex_rgba("#FFF6DA")  # Clean bright butter-vanilla!
+    links.new(wave.outputs["Fac"], scute_r.inputs["Fac"])
 
     mix_cream = nodes.new("ShaderNodeMix")
     mix_cream.data_type = 'RGBA'
     links.new(cm.outputs["Value"], mix_cream.inputs["Factor"])
-    links.new(mix_sp.outputs["Result"], mix_cream.inputs["A"])
-    links.new(cream_col.outputs["Result"], mix_cream.inputs["B"])
+    links.new(mix_rim.outputs["Result"], mix_cream.inputs["A"])
+    links.new(scute_r.outputs["Color"], mix_cream.inputs["B"])
 
-    # 4) Soft Warm Peachy-Coral Cheek Blush (positioned cleanly below outer cheek, zero mud!)
-    bl_L = ellip_mask(( 0.46, -0.44, 1.91), (0.14, 0.15, 0.085), softness=0.52)
-    bl_R = ellip_mask((-0.46, -0.44, 1.91), (0.14, 0.15, 0.085), softness=0.52)
+    # 4) CRISP-SOFT Adorable Rosy Coral Blush Ovals centered right on outer cheek surface!
+    bl_L, _ = ellip_mask(( 0.485, -0.465, 1.905), (0.135, 0.115, 0.068), softness=0.18)
+    bl_R, _ = ellip_mask((-0.485, -0.465, 1.905), (0.135, 0.115, 0.068), softness=0.18)
     bl_m = nodes.new("ShaderNodeMath")
     bl_m.operation = 'MAXIMUM'
     links.new(bl_L, bl_m.inputs[0])
     links.new(bl_R, bl_m.inputs[1])
     bl_s = nodes.new("ShaderNodeMath")
     bl_s.operation = 'MULTIPLY'
-    bl_s.inputs[1].default_value = 0.72
+    bl_s.inputs[1].default_value = 0.86
     links.new(bl_m.outputs["Value"], bl_s.inputs[0])
 
     mix_bl = nodes.new("ShaderNodeMix")
     mix_bl.data_type = 'RGBA'
-    mix_bl.inputs["B"].default_value = hex_rgba("#FF9482")
+    mix_bl.inputs["B"].default_value = hex_rgba("#FF7F73")
     links.new(bl_s.outputs["Value"], mix_bl.inputs["Factor"])
     links.new(mix_cream.outputs["Result"], mix_bl.inputs["A"])
 
-    # 5) Subtle Cute Darkened Nostril Dimples so nostrils clearly pop on the snout!
-    nos_L = ellip_mask(( 0.165, -1.015, 2.095), (0.048, 0.062, 0.042), softness=0.40)
-    nos_R = ellip_mask((-0.165, -1.015, 2.095), (0.048, 0.062, 0.042), softness=0.40)
+    # 5) CRISP Cute Dark-Moss Nostril Teardrops!
+    nos_L, _ = ellip_mask(( 0.165, -1.015, 2.095), (0.036, 0.048, 0.030), softness=0.10)
+    nos_R, _ = ellip_mask((-0.165, -1.015, 2.095), (0.036, 0.048, 0.030), softness=0.10)
     nos_m = nodes.new("ShaderNodeMath")
     nos_m.operation = 'MAXIMUM'
     links.new(nos_L, nos_m.inputs[0])
     links.new(nos_R, nos_m.inputs[1])
     nos_s = nodes.new("ShaderNodeMath")
     nos_s.operation = 'MULTIPLY'
-    nos_s.inputs[1].default_value = 0.78
+    nos_s.inputs[1].default_value = 0.90
     links.new(nos_m.outputs["Value"], nos_s.inputs[0])
 
     mix_nos = nodes.new("ShaderNodeMix")
     mix_nos.data_type = 'RGBA'
-    mix_nos.inputs["B"].default_value = hex_rgba("#2B5C35")
+    mix_nos.inputs["B"].default_value = hex_rgba("#234F2D")
     links.new(nos_s.outputs["Value"], mix_nos.inputs["Factor"])
     links.new(mix_bl.outputs["Result"], mix_nos.inputs["A"])
 
-    # 6) Gentle Warm Ambient Occlusion (softened factor 0.42 so eyes NEVER look bruised/tired!)
+    # 6) Subtle Clean Cavity AO (focused tightly in crevices at 0.30 factor so colors stay vivid & crisp!)
     ao = nodes.new("ShaderNodeAmbientOcclusion")
     ao.samples = 16
-    ao.inputs["Distance"].default_value = 0.22
+    ao.inputs["Distance"].default_value = 0.16
     ao_r = nodes.new("ShaderNodeValToRGB")
-    ao_r.color_ramp.elements[0].position = 0.10
-    ao_r.color_ramp.elements[0].color = hex_rgba("#8AAA82")  # Bright warm sage shadow!
-    ao_r.color_ramp.elements[1].position = 0.85
+    ao_r.color_ramp.elements[0].position = 0.15
+    ao_r.color_ramp.elements[0].color = hex_rgba("#769C72")
+    ao_r.color_ramp.elements[1].position = 0.82
     ao_r.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
     links.new(ao.outputs["AO"], ao_r.inputs["Fac"])
 
     mix_ao = nodes.new("ShaderNodeMix")
     mix_ao.data_type = 'RGBA'
     mix_ao.blend_type = 'MULTIPLY'
-    mix_ao.inputs["Factor"].default_value = 0.45
+    mix_ao.inputs["Factor"].default_value = 0.34
     links.new(mix_nos.outputs["Result"], mix_ao.inputs["A"])
     links.new(ao_r.outputs["Color"], mix_ao.inputs["B"])
 
@@ -680,7 +738,8 @@ def shade_and_bake_dino_skin(dino_obj):
     dino_obj.data.materials.clear()
     dino_obj.data.materials.append(mat_proc)
 
-    return bake_procedural_to_png(dino_obj, "Baby_TRex_Body_Albedo", res=1024, samples=16, roughness=0.55, sss=0.08)
+    # Bake at 2048x2048 (2x supersampling) and downsample cleanly to razor-sharp 1024x1024 Roblox PNG!
+    return bake_procedural_to_png(dino_obj, "Baby_TRex_Body_Albedo", res=1024, samples=16, roughness=0.52, sss=0.06, supersample=2)
 
 
 # ---------------------------------------------------------------------------
@@ -943,7 +1002,7 @@ def build_gardener_hat(col):
     links.new(mix_ao.outputs["Result"], bsdf.inputs["Base Color"])
 
     obj_hat.data.materials.append(mat_straw_proc)
-    bake_procedural_to_png(obj_hat, "Gardener_Hat_Albedo", res=512, samples=12, roughness=0.72)
+    bake_procedural_to_png(obj_hat, "Gardener_Hat_Albedo", res=512, samples=12, roughness=0.70, supersample=2)
 
     # B) Cozy Terracotta Ribbon + Seamlessly Joined 2-Leaf Seedling Sprout (ZERO floating leaves + Baked PNG!)
     mat_ribbon = make_mat("Mat_HatRibbonCoral", "#DF6249", roughness=0.62)
@@ -1011,8 +1070,8 @@ def build_gardener_hat(col):
     obj_trim.data.materials.append(mat_ribbon)
     obj_trim.data.materials.append(mat_stem)
     obj_trim.data.materials.append(mat_leaf)
-    # Bake terracotta ribbon + green stem + lush leaves into ONE crisp 512x512 Roblox PNG!
-    bake_procedural_to_png(obj_trim, "Gardener_HatTrim_Albedo", res=512, samples=10, roughness=0.48)
+    # Bake terracotta ribbon + green stem + lush leaves into ONE crisp supersampled 512x512 Roblox PNG!
+    bake_procedural_to_png(obj_trim, "Gardener_HatTrim_Albedo", res=512, samples=10, roughness=0.45, supersample=2)
     return obj_hat, obj_trim
 
 
@@ -1021,8 +1080,28 @@ def build_gardener_hat(col):
 # ---------------------------------------------------------------------------
 
 def build_draped_bandana(col):
-    mat_coral = make_mat("Mat_BandanaCloth", "#E06349", roughness=0.72)
-    mat_gold = make_mat("Mat_GoldStudClasp", "#F1BE52", roughness=0.28, metallic=0.45, coat=0.3)
+    # Cozy woven terracotta fabric shader with subtle subtle weave & warm crease depth!
+    mat_coral = bpy.data.materials.new("Mat_BandanaCloth_Proc")
+    cnt = mat_coral.node_tree
+    cn, cl = cnt.nodes, cnt.links
+    cbsdf = cn.get("Principled BSDF")
+    ctc = cn.new("ShaderNodeTexCoord")
+    cchk = cn.new("ShaderNodeTexChecker")
+    cchk.inputs["Scale"].default_value = 75.0
+    cchk.inputs["Color1"].default_value = hex_rgba("#E46448")
+    cchk.inputs["Color2"].default_value = hex_rgba("#D4553B")
+    cl.new(ctc.outputs["Object"], cchk.inputs["Vector"])
+    cao = cn.new("ShaderNodeAmbientOcclusion")
+    cao.samples = 12
+    cao.inputs["Distance"].default_value = 0.16
+    cmix = cn.new("ShaderNodeMix")
+    cmix.data_type = 'RGBA'
+    cmix.blend_type = 'MULTIPLY'
+    cmix.inputs["Factor"].default_value = 0.35
+    cl.new(cchk.outputs["Color"], cmix.inputs["A"])
+    cl.new(cao.outputs["AO"], cmix.inputs["B"])
+    cl.new(cmix.outputs["Result"], cbsdf.inputs["Base Color"])
+    mat_gold = make_mat("Mat_GoldStudClasp", "#F3C152", roughness=0.25, metallic=0.45, coat=0.35)
 
     bm = bmesh.new()
     segs = 24
@@ -1056,7 +1135,7 @@ def build_draped_bandana(col):
     obj_band = make_obj_from_bm("Gardener_Bandana", bm, col, smooth=True)
     voxel_fuse_and_retopo(obj_band, voxel_size=0.014, smooth_iters=8, target_quads=420, clamp_ground=False)
     obj_band.data.materials.append(mat_coral)
-    bake_procedural_to_png(obj_band, "Gardener_Bandana_Albedo", res=256, samples=8, roughness=0.72)
+    bake_procedural_to_png(obj_band, "Gardener_Bandana_Albedo", res=512, samples=10, roughness=0.72, supersample=2)
 
     # Subtle refined Neo-Stud Gold Button Clasp on front of bandana!
     bm_btn = bmesh.new()
@@ -1169,8 +1248,8 @@ def build_cozy_watering_can(col):
     obj_can = make_obj_from_bm("WateringCan", bm, col, smooth=True)
     for m in (mat_teal, mat_cream, mat_brass, mat_dark):
         obj_can.data.materials.append(m)
-    # Bake enamel teal + cream stripe + brass trim/handle/rose + dark dots into ONE crisp 512x512 Roblox PNG!
-    bake_procedural_to_png(obj_can, "WateringCan_Albedo", res=512, samples=10, roughness=0.24, coat=0.5)
+    # Bake enamel teal + cream stripe + brass trim/handle/rose + dark dots into crisp supersampled 512x512 PNG!
+    bake_procedural_to_png(obj_can, "WateringCan_Albedo", res=512, samples=10, roughness=0.22, coat=0.55, supersample=2)
     return obj_can
 
 
@@ -1181,7 +1260,7 @@ def build_cozy_watering_can(col):
 def run_roblox_audit(parts):
     bpy.context.view_layer.update()
     print("\n" + "=" * 70)
-    print("ROBLOX 3D QUALITY AUDIT — Asset #01: Baby_TRex_Gardener (v5)")
+    print("ROBLOX 3D QUALITY AUDIT — Asset #01: Baby_TRex_Gardener (v6)")
     print("=" * 70)
     total_tris = 0
     total_verts = 0
@@ -1381,8 +1460,8 @@ def main():
 
     run_roblox_audit(parts)
     export_all(root, parts)
-    setup_qc_studio_and_render(tag="v5")
-    print("[DONE] Asset #01 v5 COMPLETE!")
+    setup_qc_studio_and_render(tag="v6")
+    print("[DONE] Asset #01 v6 COMPLETE!")
 
 
 if __name__ == "__main__":
