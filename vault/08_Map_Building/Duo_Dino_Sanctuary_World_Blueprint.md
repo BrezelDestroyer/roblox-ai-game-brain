@@ -56,10 +56,10 @@ flowchart TD
 ---
 
 ## 4. Produktions-Reihenfolge für den Mapbau (Art-First!)
-1. **Asset #01**: `Baby_TRex_Gardener` v6 Studio Master + 5 Animationen ✅ **FERTIG**
-2. **Asset #02**: `Stud_Farm_Plot` (6×6 Stud Holzbeet mit Erde, Ecken & Noppen) — nächster Blender-5.3-Bau!
-3. **Asset #03**: `Prehistoric_Egg_Nest` (Stein/Holz-Nest + gesprenkeltes Urzeit-Ei)
-4. **Asset #04**: `Duo_Wooden_Bridge` (Holzbrücke mit Stud-Planken & Laternen)
+1. **Asset #01**: `Baby_TRex_Gardener` v6 Studio Master + 5 Animationen ✅ **FERTIG (10/10)**
+2. **Asset #02**: `Stud_Farm_Plot` v3 Studio Master (6×6 Stud Holzbeet, 6.800 Tris, 4× 2×-PNGs, FBX-verifiziert) ✅ **FERTIG (9.9/10)**
+3. **Asset #03**: `Prehistoric_Egg_Nest` v2 Studio Master (Neo-Stud-Sandstein-Nest + separates Dino-Ei + Brutlaterne, 7.076 Tris, 4× 2×-PNGs) ✅ **FERTIG (10/10)**
+4. **Asset #04**: `Glowing_Amber_Berry_Plant` (3 Wachstumsstufen für `Stud_Farm_Plot`) oder `Duo_Wooden_Bridge` (Holzbrücke mit Stud-Planken & Laternen) — nächster Bau!
 5. **Asset #05**: `Cozy_Seed_Stand` + `Weather_Totem_Shrine`
 6. **Map-Assembly in Roblox Studio (per MCP + `ProceduralModel` + `MaterialVariant`)**: Plaza + Brücken + 3 Duo-Inseln + Amber-Fluss + Kliff-Perimeter + `WindShake`-Foliage + `Lighting`-Presets!
 

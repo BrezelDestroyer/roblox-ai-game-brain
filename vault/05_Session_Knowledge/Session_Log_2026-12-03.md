@@ -65,12 +65,17 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
     - **22 CC0 Outdoor Sky- & Wetter-Lighting-HDRIs** (`823,0 MB`, `88` Dateien — `.hdr` + `sky_preview.jpg` + Obsidian-Karte).
   - In `vault/.obsidian/graph.json` neue Smaragdgrün-Farbgruppe für `08_Map_Building` angelegt und `AGENTS.md` (Section 0 Vault-First Rule) um den Mapbau-Pfad erweitert.
 
+- **Asset #02 (`Stud_Farm_Plot` v3 Studio Master — 9.9/10) & Asset #03 (`Prehistoric_Egg_Nest` v2 Studio Master — 10/10)** streng nach Vault & 1:1 im Stil von `Baby_TRex_Gardener` v6 (Cozy Neo-Stud Hybrid, **null Hyperrealismus!**) einzeln nacheinander in Blender 5.3 gebaut, visuell über mehrere QC-Runden verfeinert, neben dem Baby-T-Rex im gemeinsamen **Hero-Trio-Showcase** (`assets/blender/hero_trio_style_showcase.png`) geprüft und per automatisiertem **FBX-Roundtrip-Import-Test** (`4/4` eingebettete 2×-gebackene PNG-Texturen, `0` Non-Manifold, `MIN Z = 0.0000`) verifiziert → [[QC_Log]]:
+  - `Stud_Farm_Plot` v3: `6.800` Tris, `6×6`-Stud Honig-Zedern-Hochbeet, kissenweiche Pflanzreihen, Messing-Eckbänder, Keimling-Emaille-Schild & Moos/Keimlinge.
+  - `Prehistoric_Egg_Nest` v2: `7.076` Tris, achteckiger Butter-Sandstein-Neo-Stud-Sockel, geflochtenes goldenes Strohnest, **separates Hero-Dino-Ei** (wackel-/schlüpfbereit in Luau!), wärmende Messing-Brutlaterne & Ei-Emaille-Schild.
+
 ## Nächste Schritte (Offen)
 - [x] Remote-GitHub-Repo erstellen (`l6333831-tech/roblox-ai-game-brain`)
 - [x] Repo pushen & in `https://app.graphify.com/luca-s-workspace` über die Graphify GitHub App verbinden & indizieren
 - [x] Spielidee wählen → **DUO DINO SANCTUARY**
 - [x] Asset #01 (`Baby_TRex_Gardener` v6 Studio Master) in Blender 5.3 modellieren, 2×-supersampled texturieren, riggen, animieren & live in Studio mit allen 5 aufrechten Animationen + `0.25x` Slow-Mo Test Panel verifizieren
 - [x] Obsidian Mega-Vault auf 13,04 GB + **2,87 GB Mapbau Mega-Pack** (= **15,91 GB** 100 % echte Daten!) upgraden ([[MOC_Official_Studio_Skills]], [[MOC_Map_Building]] & [[90_External_Knowledge_Base/MOC_External_Knowledge_Atlas|Mega-Knowledge Atlas]])
+- [x] **Asset #02 (`Stud_Farm_Plot` v3)** & **Asset #03 (`Prehistoric_Egg_Nest` v2)** einzeln nacheinander im exakten T-Rex-Stil in Blender 5.3 gebaut, visuell geprüft & FBX-Roundtrip-verifiziert ([[QC_Log]])
 - [ ] (Optional für Live-Online-Server) Die 5 sauberen Clips aus `ServerStorage.RBX_ANIMSAVES.Baby_TRex_Gardener` im Animation Editor per 2-Klick (`Load → Publish to Roblox`) veröffentlichen
-- [ ] **Asset #02** (`Stud_Farm_Plot`, `Prehistoric_Egg_Nest` oder `Duo_Wooden_Bridge`) einzeln in Blender 5.3 mit derselben 10/10-QC bauen ODER ersten Blockout der **Central Sanctuary Plaza** in Roblox Studio starten!
+- [ ] **Asset #04** (`Glowing_Amber_Berry_Plant` 3 Wachstumsstufen oder `Duo_Wooden_Bridge`) in Blender 5.3 bauen ODER beide fertigen Props in Roblox Studio importieren & den ersten spielbaren **Central Sanctuary Plaza + Duo-Insel Blockout** starten!
 - [ ] Nach Fertigstellung der Kern-3D-Assets: Rojo-Projektstruktur in `game/` + `--!strict` Luau-MVP starten!

@@ -71,6 +71,78 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 
 ---
 
+## Asset #02: `Stud_Farm_Plot` — STUDIO MASTER (9.9 / 10, v3)
+
+- **Ordner**: `assets/blender/02_stud_farm_plot/`
+- **Exporte (Roblox Studio Ready — FBX Round-Trip verifiziert ✅)**:
+  - `Stud_Farm_Plot.blend` (alle 4 2×-supersampled Texturen gepackt)
+  - `Stud_Farm_Plot.fbx` (`1.952,5 KB`, `4/4` MeshParts mit eingebetteter PNG-Textur, `MIN Z = 0.0000`) & `Stud_Farm_Plot.glb`
+  - `build_stud_farm_plot.py` (vollständig reproduzierbares Blender-5.3-Generator-Skript)
+- **Eingebackene 2×-Supersampling-Texturen (`textures/` — alle 4 MeshParts abgedeckt)**:
+  - `Plot_TimberFrame_Albedo.png` (`2048→1024` — Honig-Zedernholz-Planken, seidige obere Stud-Leisten, warme AO-Ringe um jede Neo-Stud-Noppe)
+  - `Plot_TilledSoil_Albedo.png` (`2048→1024` — 4 kissenweiche Pflanzreihen, warmes Kakao-zu-Zimt-Gefälle, scharfe stilisierte Kiesel-Punkte im T-Rex-Stil)
+  - `Plot_CornerBrackets_Albedo.png` (`1024→512` — gebürstetes Messing, goldene Nieten + Korall/Creme-Emaille-Gartenschild mit grünem Keimling, goldener Sonne & Türkis-Welle)
+  - `Plot_CozyDetails_Albedo.png` (`1024→512` — warme Sandstein-Kiesel, Moos-Kissen, 3 üppige 2-Blatt-Keimlinge & kleiner Korall-Gartenstecker)
+- **Stil-Match-Verifikation**: Direkt neben `Baby_TRex_Gardener` v6 gerendert (`qc_renders/05_style_match_trex_v3.png` & `assets/blender/hero_trio_style_showcase.png`) — identische Farbpalette, identische matte/satinierte Oberfläche, exakte Gießkannen-Höhe (`0.86` Studs Randhöhe passt perfekt zur T-Rex-Gießkanne!).
+
+### Iterations-Historie (`Stud_Farm_Plot`)
+
+| Version | Beobachtung / Gefundene Mängel | Konsequenz |
+|---|---|---|
+| **v1** | Gesamtstil passte super zum T-Rex, **aber visuelle QC fand 4 klare Mängel**: (1) schwarze Bake-Quadrate auf allen 4 Eckpfosten (koplanare Überlappung Pfosten-Top `Z=0.98` vs. Kragen-Kappe `Z=0.98`), (2) Außen-Keimlinge clippten in die Messing-Bänder, (3) `Z`-Band-Maserung schnitt wolkig durch flache Top-Leisten, (4) `17.808` Tris zu schwer für wiederholbare Beete. | ⚠️ **Nacharbeit nötig** |
+| **v2** | Alle schwarzen Ecken weg, seidig-saubere Top-Leisten (`WeightedNormal`), süßes Keimling-Emaille-Schild, Polycount auf `8.088` Tris halbiert. **Feinschliff entdeckt**: Ein Blatt des Außen-Keimlings streifte knapp die Pfostenkante, Polycount noch leicht über Mobile-Sweet-Spot. | ⚠️ **Mini-Finish** |
+| **v3** | Außen-Keimlinge tangential frei ausgerichtet, innerer Erd-Keimling freundlich nach vorn gedreht, auf **6.800 Tris** optimiert (`0` Non-Manifold, `0` Zero-Area, `MIN Z = 0.0000`, FBX-Roundtrip `4/4` Texturen ✅). | ✅ **STUDIO MASTER (9.9 / 10)** |
+
+### Finaler Technischer Roblox-Audit (`Stud_Farm_Plot` v3)
+
+| Sub-Mesh | Dreiecke | Vertices | Non-Manifold | Zero-Area | Eingebackene PNG-Textur |
+|---|---:|---:|---:|---:|---|
+| `Plot_TimberFrame` | 2.668 | 1.424 | 0 | 0 | `Plot_TimberFrame_Albedo.png` (`1024²`) |
+| `Plot_CornerBrackets` | 1.624 | 910 | 0 | 0 | `Plot_CornerBrackets_Albedo.png` (`512²`) |
+| `Plot_TilledSoil` | 864 | 434 | 0 | 0 | `Plot_TilledSoil_Albedo.png` (`1024²`) |
+| `Plot_CozyDetails` | 1.644 | 874 | 0 | 0 | `Plot_CozyDetails_Albedo.png` (`512²`) |
+| **GESAMT** | **6.800** | **3.642** | **0** | **0** | **4 / 4 (100 %)** |
+
+- **Maße in Roblox Studs**: `6.0 × 6.0` Studs exakter Holzrahmen (`6.702 × 6.739 × 1.485` Studs inkl. Außen-Moos/Kiesel/Gartenfahne) · **`MIN Z = 0.0000`**
+
+---
+
+## Asset #03: `Prehistoric_Egg_Nest` — STUDIO MASTER (10 / 10, v2)
+
+- **Ordner**: `assets/blender/03_prehistoric_egg_nest/`
+- **Exporte (Roblox Studio Ready — FBX Round-Trip verifiziert ✅)**:
+  - `Prehistoric_Egg_Nest.blend` (alle 4 2×-supersampled Texturen gepackt)
+  - `Prehistoric_Egg_Nest.fbx` (`3.152,7 KB`, `4/4` MeshParts mit eingebetteter PNG-Textur, `MIN Z = 0.0000`) & `Prehistoric_Egg_Nest.glb`
+  - `build_prehistoric_egg_nest.py`
+- **Modulare Gameplay-Architektur**: Das Hero-Dino-Ei (`Nest_PrehistoricEgg`) ist ein **eigenständiges MeshPart** — so können Luau-Skripte das Ei direkt wackeln, leuchten, schlüpfen oder gegen andere Ei-Typen austauschen, während Sockel & Nest stehen bleiben!
+- **Eingebackene 2×-Supersampling-Texturen (`textures/` — alle 4 MeshParts `2048→1024`)**:
+  - `Nest_StonePedestal_Albedo.png` — warmer achteckiger Butter-Sandstein-Sockel mit 7 Neo-Stud-Noppen, Honigholz-Innenring & Messing-Gürtel
+  - `Nest_WovenBowl_Albedo.png` — geflochtene goldene Strohschale & Zimt-Zweige (exakte Shader-DNA von Baby T-Rex' Strohhut!)
+  - `Nest_PrehistoricEgg_Albedo.png` — samtig-matte Buttercreme-Schale mit messerscharfen Salbei-Grün-Flecken (inkl. dunkelgrüner Kontur) + mathematisch überlappungsfreien Gold-Amber-Punkten
+  - `Nest_CozyAccents_Albedo.png` — passendes Korall/Creme-Emaille-Ei-Schild mit Türkis-Linie, geschwungener Holz-Hakenstab mit wärmender Messing-Amber-Brutlaterne, Moos-Kissen, Kiesel & 3 Keimlinge
+
+### Iterations-Historie (`Prehistoric_Egg_Nest`)
+
+| Version | Beobachtung / Gefundene Mängel | Konsequenz |
+|---|---|---|
+| **v1** | Sehr starker Start (`6.718` Tris, `0` Non-Manifold), **aber visuelle QC fand 5 Feinschliff-Punkte**: (1) Zwei goldene Ei-Punkte streiften die grüne Flecken-Kontur, (2) Ei-Finish etwas zu glänzend im Vergleich zur samtigen T-Rex-Haut, (3) Laternenbogen am oberen Knick leicht polygonal, (4) Laternen-Pfosten saß knapp in der Fuge zwischen Block 5 & 6, (5) Sandstein noch ~10 % kühler als Honigholz. | ⚠️ **Nacharbeit nötig** |
+| **v2** | Mathematischer Abstands-Guard für alle Gold-Punkte + samtiges Porzellan-Finish (`roughness 0.45, coat 0.14`), seidenweicher Laternenbogen (`5` Samples/Segment) zentriert mit Messing-Sockel exakt auf Block 5, wärmerer Butter-Sandstein, abgestimmtes Ei-Emaille-Schild (`7.076` Tris, `0` Non-Manifold, `MIN Z = 0.0000`, FBX-Roundtrip `4/4` ✅). | ✅ **STUDIO MASTER (10 / 10)** |
+
+### Finaler Technischer Roblox-Audit (`Prehistoric_Egg_Nest` v2)
+
+| Sub-Mesh | Dreiecke | Vertices | Non-Manifold | Zero-Area | Eingebackene PNG-Textur |
+|---|---:|---:|---:|---:|---|
+| `Nest_StonePedestal` | 1.536 | 802 | 0 | 0 | `Nest_StonePedestal_Albedo.png` (`1024²`) |
+| `Nest_WovenBowl` | 1.888 | 970 | 0 | 0 | `Nest_WovenBowl_Albedo.png` (`1024²`) |
+| `Nest_PrehistoricEgg` | 988 | 496 | 0 | 0 | `Nest_PrehistoricEgg_Albedo.png` (`1024²`) |
+| `Nest_CozyAccents` | 2.664 | 1.408 | 0 | 0 | `Nest_CozyAccents_Albedo.png` (`1024²`) |
+| **GESAMT** | **7.076** | **3.676** | **0** | **0** | **4 / 4 (100 %)** |
+
+- **Maße in Roblox Studs**: `4.406 (B) × 4.033 (T) × 2.616 (H)` Studs · **`MIN Z = 0.0000`**
+- **Gemeinsames Stil-Match-Showcase**: `assets/blender/hero_trio_style_showcase.png` (alle 3 Studio-Master-Assets gemeinsam in einer Szene — 100 % einheitlicher Cozy-Neo-Stud-Look, null Hyperrealismus!).
+
+---
+
 ## Wiederverwendbare Blender-5.3-Learnings (für Assets #02–#08!)
 
 1. **Stud-Regel gegen „Lego-Look“**: Niemals runde Stud-Scheiben auf organische Tiere kleben! **Organische Dinos** bleiben weich gesculptet & liebevoll bemalt (Pixar/Nintendo-Qualität); **klassische Roblox Studs** gehören sauber & bewusst auf Welt-Architektur & Farm-Props (`Stud_Farm_Plot`, `Duo_Wooden_Bridge`, `Prehistoric_Egg_Nest`-Sockel, Zäune, Kisten).
@@ -88,3 +160,7 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 10. **2× Supersampling & scharfe Übergänge gegen „verwaschene Texturen“**: Prozedurale Charakter-Texturen immer in doppelter Auflösung backen (`2048→1024` Body, `1024→512` Props), anschließend mit Lanczos/Bicubic herunterskalieren und in Shadern knackige stilisierte Ramp-Übergänge (`softness <= 0.03`) statt breiter Airbrush-Übergänge nutzen.
 11. **Windows-Defender-sicherer Animations-FBX-Export**: Auf Animations-Only-FBXs immer `path_mode='AUTO', embed_textures=False` setzen — sonst legt `path_mode='COPY'` redundante `.fbm`-Ordner an, die unter Windows zu `OSError: [Errno 22]` beim schnellen Batch-Export führen können.
 12. **Walk-Bug „Dino geht in den Boden“ (Root-Ursache, live gemessen)**: Der Studio-Animation-Editor-Import der Walk-FBX speicherte `Bone_Root` mit `-90°` Rotation (`Imported Animation Clip`: `Bone_Root rotDeg=(-90,0,0)`) → Kopf-Bone sank auf `Y≈-0.55` (Dino lag/versank), während Idle (`Bone_Root=0°`) korrekt war. Zusätzlich tauchte Walk in Blender bis `MIN_Z=-0.063` ein. **Fix**: (a) Walk-Pose in `eval_walk` mit Fuß-/Pelvis-Kompensation neu gebaut (`MIN_Z` jetzt `-0.0047`), (b) `scripts/export_roblox_keyframes.py` exportiert die Blender-Posen mit exakter Konjugation `S_y @ matrix_basis @ S_y`, `S_y=diag(-1,1,-1)` (0.00° Abweichung zur funktionierenden Idle) nach `game/src/shared/DinoAnimClipsBuilder.luau` → native `KeyframeSequence`s ohne FBX-Import-Rotation. Live verifiziert: Walk `minHeadY=1.73`, `minLegBoneY=0.66`. **Regel**: Animationen NIE über den FBX-Import im Animation Editor hochladen, sondern als KeyframeSequence aus `DinoAnimClipsBuilder` bauen und publishen.
+13. **Koplanare Bake-Falle („Schwarze Flächen“ in Cycles)**: Überlappen zwei Flächen im selben Mesh exakt auf derselben Ebene (z. B. Pfosten-Oberseite `Z=0.98` + Kappe `Z=0.98`), treffen Bake-Strahlen sich selbst bei Distanz `0` → tiefschwarze Bake-Artefakte! **Regel**: Überlappende Baukörper immer mindestens `0.03–0.06` Studs versetzen.
+14. **Pixar-weiche Holz-/Stein-Blöcke ohne Shading-Beulen**: Auf abgeschrägten Blöcken (`bevel_segs=1`) + glattem Shading immer den `WEIGHTED_NORMAL`-Modifier (`weight=80`) anwenden — hält große Flächen blitzsauber plan und Kanten weich gerundet bei minimalen Dreiecken!
+15. **Wasserdichte Mobile-Bodenflächen (`Plot_TilledSoil`)**: Ein `22×22`-Raster für eine flache Unterseite verschwendet ~2.000 Tris. Stattdessen die Außenkante auf **einen einzigen zentralen Boden-Vertex** fächern → garantiert `0` Non-Manifold-Kanten und spart ~70 % Geometrie!
+16. **Side-by-Side Stil-Match-Pflicht**: Jedes neue Asset vor Abnahme direkt neben `Baby_TRex_Gardener.blend` unter identischem `AgX - Punchy`-Licht rendern + FBX-Roundtrip-Import-Test (`4/4` Texturen, `MIN Z = 0.0000`) automatisiert laufen lassen!
