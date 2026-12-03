@@ -11,10 +11,10 @@ local DinoAnimator = require(ReplicatedStorage:WaitForChild("DinoAnimator"))
 local dinoModel = script.Parent
 assert(dinoModel and dinoModel:IsA("Model"), "Place this Script inside the Baby_TRex_Gardener Model!")
 
--- Replace the 0s with your published Animation Asset IDs from Roblox Animation Editor:
+-- Replace the remaining 0s with your published Animation Asset IDs from Roblox Animation Editor:
 local ANIMATIONS: DinoAnimator.AnimationMap = {
 	Idle = {
-		id = "rbxassetid://0",
+		id = "rbxassetid://83549947039682",
 		looped = true,
 		priority = Enum.AnimationPriority.Idle,
 	},

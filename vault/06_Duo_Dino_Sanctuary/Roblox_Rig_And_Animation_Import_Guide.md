@@ -77,7 +77,21 @@ Wir haben dir bereits fertigen, strikt typisierten Produktionscode im Repo abgel
 
 ---
 
-## Teil 4: Blender 5.3 Technical Learnings (für unseren Knowledge Graph)
+## Teil 4: Anfänger-FAQ (Loop & mehrere Animationen auf 1 Charakter)
+
+### Wo stelle ich „Loop AN / AUS“ ein?
+1. **Im Animation Editor**: Direkt neben den Play-Tasten (`|◄ ► ►|`) gibt es das **Kreispfeil-Symbol (🔁 *Toggle Looping Animation*)**. Blau = Loop AN (`Idle`, `Walk`, `Watering`, `Sleep`), Grau = Loop AUS (`Happy_Jump`). Danach auf **`...` → Publish to Roblox** klicken.
+2. **Zusätzlich im Luau-Code (falls du den Button vergisst)**: Unser `DinoAnimator.luau` setzt `track.Looped = true/false` automatisch beim Laden — der Code überschreibt also im Zweifel alles sauber!
+
+### Wie packe ich mehrere Animationen auf EINEN Charakter?
+Man „klebt“ nicht mehrere Animationen im Editor ans Modell, sondern jede Animation bekommt durch **Publish to Roblox** eine eigene **ID-Nummer (`rbxassetid://...`)** — wie Songs in einer Playlist:
+1. Erste `.fbx` importieren (`... → Import → From FBX Animation`) → Loop setzen → `... → Publish to Roblox` → **ID notieren**.
+2. Für die nächste Animation im selben Editor einfach **`... → Create New`** klicken (die vorherige ist ja bereits auf Roblox gespeichert!), nächste `.fbx` importieren → Loop setzen → **Publish to Roblox** → **ID notieren**.
+3. Alle 5 IDs einfach in `DinoAnimationDemo.server.luau` eintragen — das Script lädt alle 5 Tracks auf denselben `Animator` und blendet mit `Play("Walk", 0.2)` weich zwischen ihnen um!
+
+---
+
+## Teil 5: Blender 5.3 Technical Learnings (für unseren Knowledge Graph)
 - **Roblox Bone-Naming-Regel**: Knochen dürfen **niemals** denselben Namen wie ein `MeshPart` haben → wir nutzen konsequent `Bone_*` (`Bone_Root`, `Bone_Pelvis`, `Bone_WateringCan` …).
 - **Max 4 Bone-Influences pro Vertex**: Unser Python-Laplacian-Weight-Smoother normalisiert jeden Vertex automatisch auf maximal 4 Bones (100% kompatibel mit Roblox GPU-Skinning).
 - **Blender 5.3 Slotted Actions & Video-Export**: In Blender 5.x haben Actions `action.slots` statt `action.fcurves`, und für H.264-MP4-Rendering muss `scene.render.image_settings.media_type = 'VIDEO'` vor `file_format = 'FFMPEG'` gesetzt werden.

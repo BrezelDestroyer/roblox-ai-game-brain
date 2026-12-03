@@ -14,13 +14,25 @@ Verwandte Notizen: [[MOC_AI_Workflows]], [[AI_And_MCP_Repos]], [[Toolchain_And_B
 ---
 
 ## Methode 1: Offizieller Built-in MCP Server in Roblox Studio (Empfohlen als Basis)
-Roblox unterstützt MCP mittlerweile **nativ direkt in Roblox Studio**:
+Roblox unterstützt MCP mittlerweile **nativ direkt in Roblox Studio** (Windows-Wrapper: `%LOCALAPPDATA%\Roblox\mcp.bat`):
 
-1. Öffne **Roblox Studio**.
-2. Gehe zu **Studio Settings → Assistant → MCP Servers**.
-3. Aktiviere **Enable Studio as MCP server**.
-4. Kopiere die angezeigte JSON-/stdio-Konfiguration für deinen AI-Client.
-5. Der AI-Agent erhält Zugriff auf Werkzeuge wie `script_read`, `script_search` und Live-Luau-Evaluation.
+1. Öffne **Roblox Studio** und lade einen **Place** (Startscreen reicht nicht!).
+2. Öffne oben rechts das **Assistant**-Fenster → klicke **`…` (Manage MCP Servers)** → aktiviere **Enable Studio as MCP server**.
+3. Trage in **Antigravity** (`C:\Users\Shadow\.gemini\config\mcp_config.json` bzw. über **`…` → MCP Servers**) ein:
+```json
+{
+  "mcpServers": {
+    "Roblox_Studio": {
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "cd /d %LOCALAPPDATA%\\Roblox && .\\mcp.bat"
+      ]
+    }
+  }
+}
+```
+4. In Antigravity unter **`…` → MCP Servers** neu laden → der AI-Agent erhält Live-Werkzeuge wie `script_read`, `script_search` und Live-Luau-Evaluation direkt in deinem offenen Place!
 
 ---
 
