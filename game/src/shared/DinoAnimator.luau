@@ -21,10 +21,16 @@ export type DinoAnimator = {
 	_animator: Animator,
 	_tracks: { [AnimationName]: AnimationTrack },
 	_current: AnimationName?,
+	_speed: number,
 	_connections: { RBXScriptConnection },
-	Play: (self: DinoAnimator, name: AnimationName, fadeTime: number?) -> AnimationTrack?,
+	Play: (self: DinoAnimator, name: AnimationName, fadeTime: number?, restart: boolean?) -> AnimationTrack?,
 	PlayOnceAndReturn: (self: DinoAnimator, actionName: AnimationName, returnTo: AnimationName, fadeTime: number?) -> (),
 	StopAll: (self: DinoAnimator, fadeTime: number?) -> (),
+	IsLoaded: (self: DinoAnimator, name: AnimationName) -> boolean,
+	GetLoadedNames: (self: DinoAnimator) -> { AnimationName },
+	SetLooped: (self: DinoAnimator, name: AnimationName, looped: boolean) -> (),
+	SetSpeed: (self: DinoAnimator, speed: number) -> (),
+	GetTrack: (self: DinoAnimator, name: AnimationName) -> AnimationTrack?,
 	GetCurrent: (self: DinoAnimator) -> AnimationName?,
 	Destroy: (self: DinoAnimator) -> (),
 }
@@ -56,6 +62,7 @@ function DinoAnimator.new(model: Model, animConfigs: AnimationMap): DinoAnimator
 	self._animator = ensureAnimator(model)
 	self._tracks = {} :: { [AnimationName]: AnimationTrack }
 	self._current = nil :: AnimationName?
+	self._speed = 1.0
 	self._connections = {} :: { RBXScriptConnection }
 
 	for name, cfg in pairs(animConfigs) do
@@ -94,7 +101,7 @@ function DinoAnimator.new(model: Model, animConfigs: AnimationMap): DinoAnimator
 	return self :: DinoAnimator
 end
 
-function DinoAnimator:Play(name: AnimationName, fadeTime: number?): AnimationTrack?
+function DinoAnimator:Play(name: AnimationName, fadeTime: number?, restart: boolean?): AnimationTrack?
 	local nextTrack = self._tracks[name]
 	if not nextTrack then
 		warn(string.format("[DinoAnimator] Animation '%s' is not loaded (check AnimationId).", name))
@@ -111,15 +118,20 @@ function DinoAnimator:Play(name: AnimationName, fadeTime: number?): AnimationTra
 		end
 	end
 
+	if restart and nextTrack.IsPlaying then
+		nextTrack:Stop(0)
+	end
+
 	if not nextTrack.IsPlaying then
 		nextTrack:Play(fade)
 	end
+	nextTrack:AdjustSpeed(self._speed)
 	self._current = name
 	return nextTrack
 end
 
 function DinoAnimator:PlayOnceAndReturn(actionName: AnimationName, returnTo: AnimationName, fadeTime: number?)
-	local track = self:Play(actionName, fadeTime or 0.15)
+	local track = self:Play(actionName, fadeTime or 0.15, true)
 	if not track then
 		return
 	end
@@ -144,6 +156,38 @@ function DinoAnimator:StopAll(fadeTime: number?)
 		end
 	end
 	self._current = nil
+end
+
+function DinoAnimator:IsLoaded(name: AnimationName): boolean
+	return self._tracks[name] ~= nil
+end
+
+function DinoAnimator:GetLoadedNames(): { AnimationName }
+	local list: { AnimationName } = {}
+	for name in pairs(self._tracks) do
+		table.insert(list, name)
+	end
+	return list
+end
+
+function DinoAnimator:SetLooped(name: AnimationName, looped: boolean)
+	local track = self._tracks[name]
+	if track then
+		track.Looped = looped
+	end
+end
+
+function DinoAnimator:SetSpeed(speed: number)
+	self._speed = speed
+	for _, track in pairs(self._tracks) do
+		if track.IsPlaying then
+			track:AdjustSpeed(speed)
+		end
+	end
+end
+
+function DinoAnimator:GetTrack(name: AnimationName): AnimationTrack?
+	return self._tracks[name]
 end
 
 function DinoAnimator:GetCurrent(): AnimationName?
