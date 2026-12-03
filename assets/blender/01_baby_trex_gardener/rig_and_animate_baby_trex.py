@@ -498,27 +498,32 @@ def eval_idle(arm_obj, t):
 
 
 def eval_walk(arm_obj, t):
-    """t in [0, 1] adorable bouncy waddling baby dino walk cycle!"""
+    """t in [0, 1] adorable bouncy waddling baby dino walk cycle — strictly MIN_Z >= 0.000!"""
     clear_pose(arm_obj)
     phase = 2.0 * math.pi * t
     s = math.sin(phase)
     c = math.cos(phase)
     bounce = abs(math.sin(phase))  # Double-frequency joyful bounce on each step!
 
-    # Pelvis: cheerful double bounce + toddler side waddle + slight yaw
-    pelvis_dz = bounce * 0.068
-    set_bone_world(arm_obj, "Bone_Pelvis", rx_deg=-4.5 + bounce * 3.0, ry_deg=s * 5.5, rz_deg=-s * 5.0, loc_world=(0, 0, pelvis_dz))
+    # Pelvis: cheerful double bounce + toddler side waddle + slight yaw (always above rest height!)
+    pelvis_dz = 0.042 + bounce * 0.068
+    set_bone_world(arm_obj, "Bone_Pelvis", rx_deg=-4.0 + bounce * 3.0, ry_deg=s * 5.0, rz_deg=-s * 5.0, loc_world=(0, 0, pelvis_dz))
     set_bone_world(arm_obj, "Bone_Torso",  rx_deg=-3.5 + math.sin(2.0 * phase - 0.4) * 3.0, ry_deg=-s * 3.5, rz_deg=s * 4.0)
     set_bone_world(arm_obj, "Bone_Neck",   rx_deg=3.0)
     set_bone_world(arm_obj, "Bone_Head",   rx_deg=4.0 + math.sin(2.0 * phase - 0.8) * 3.5, ry_deg=-s * 4.0, rz_deg=-s * 3.0)
     set_bone_world(arm_obj, "Bone_Hat",    rx_deg=math.sin(2.0 * phase - 1.4) * 4.5, loc_world=(0, 0, max(0.0, math.sin(2.0 * phase - 1.1)) * 0.025))
 
-    # Alternating waddle footsteps — lift foot upward on swing phase so NEVER sinks underground!
+    # Alternating waddle footsteps — lift foot clearly on swing + compensate pitch toe/heel dip so MIN_Z >= 0!
     # Left leg forward when s > 0, right leg forward when s < 0
-    lift_l = max(0.0, c) * 0.10
-    lift_r = max(0.0, -c) * 0.10
-    set_bone_world(arm_obj, "Bone_Leg_L", rx_deg=s * 24.0, ry_deg=-s * 4.0, loc_world=(0, -s * 0.03, lift_l - pelvis_dz * 0.55))
-    set_bone_world(arm_obj, "Bone_Leg_R", rx_deg=-s * 24.0, ry_deg=-s * 4.0, loc_world=(0, s * 0.03, lift_r - pelvis_dz * 0.55))
+    stride_deg = 18.0
+    toe_clear = abs(s) * 0.062  # Compensates stiff-foot toe/heel rotation dip
+    lift_l = max(0.0, c) * 0.12 + toe_clear
+    lift_r = max(0.0, -c) * 0.12 + toe_clear
+    # Counteract pelvis roll drop on whichever side dips down
+    roll_comp_l = max(0.0, s) * 0.036
+    roll_comp_r = max(0.0, -s) * 0.036
+    set_bone_world(arm_obj, "Bone_Leg_L", rx_deg=s * stride_deg, ry_deg=-s * 4.0, loc_world=(0, -s * 0.035, lift_l + roll_comp_l - pelvis_dz * 0.42))
+    set_bone_world(arm_obj, "Bone_Leg_R", rx_deg=-s * stride_deg, ry_deg=-s * 4.0, loc_world=(0, s * 0.035, lift_r + roll_comp_r - pelvis_dz * 0.42))
 
     # Energetic joyful overlapping tail counter-wag
     set_bone_world(arm_obj, "Bone_Tail_1", rx_deg=4.0 + bounce * 3.0, rz_deg=-s * 14.0)
@@ -641,9 +646,9 @@ def eval_happy_jump(arm_obj, t):
     set_bone_world(arm_obj, "Bone_Hat",    rx_deg=hat_rx, ry_deg=-math.sin(t * 4.0 * math.pi) * 8.0 * air_f, loc_world=(0, 0, hat_z))
 
     # Keep grounded legs strictly >= Z 0 during crouch/landing!
-    grounded_comp = -pelvis_z if pelvis_z < 0 else 0.0
-    set_bone_world(arm_obj, "Bone_Leg_L", rx_deg=leg_rx, ry_deg=-leg_splay, loc_world=(0, 0, grounded_comp * 0.85))
-    set_bone_world(arm_obj, "Bone_Leg_R", rx_deg=leg_rx, ry_deg= leg_splay, loc_world=(0, 0, grounded_comp * 0.85))
+    grounded_comp = (-pelvis_z + 0.030 * (abs(pelvis_z) / 0.14)) if pelvis_z < 0 else 0.0
+    set_bone_world(arm_obj, "Bone_Leg_L", rx_deg=leg_rx, ry_deg=-leg_splay, loc_world=(0, 0, grounded_comp))
+    set_bone_world(arm_obj, "Bone_Leg_R", rx_deg=leg_rx, ry_deg= leg_splay, loc_world=(0, 0, grounded_comp))
 
     # Happy midair watering can + arm lift (paws stay 100% locked onto can sides!)
     can_dz = 0.045 * air_f
