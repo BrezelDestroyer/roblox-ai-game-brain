@@ -983,14 +983,14 @@ def render_mp4_showcase(arm_obj, studio_col, cam_obj):
     scene.render.ffmpeg.constant_rate_factor = 'HIGH'
     scene.render.ffmpeg.ffmpeg_preset = 'GOOD'
 
-    # Camera framed comfortably for all poses including Happy_Jump apex + top title banner!
-    cam_obj.data.lens = 48
-    cam_base_loc = Vector((-4.1, -5.2, 2.42))
-    cam_tgt = Vector((0.0, -0.08, 1.58))
+    # Camera framed comfortably for all poses including Happy_Jump apex + top title banner with generous headroom!
+    cam_obj.data.lens = 46
+    cam_base_loc = Vector((-4.35, -5.55, 2.52))
+    cam_tgt = Vector((0.0, -0.08, 1.66))
     cam_obj.location = cam_base_loc
     cam_obj.rotation_euler = (cam_tgt - cam_base_loc).to_track_quat('-Z', 'Y').to_euler()
 
-    # Floating 3D Title Banner cleanly positioned above the dino, facing the camera!
+    # Floating 3D Title Banner cleanly positioned high above jump apex, facing camera!
     mat_txt = bpy.data.materials.new("Mat_LabelText")
     bsdf_t = mat_txt.node_tree.nodes.get("Principled BSDF")
     bsdf_t.inputs["Base Color"].default_value = hex_rgba("#2B4A34")
@@ -1011,15 +1011,15 @@ def render_mp4_showcase(arm_obj, studio_col, cam_obj):
     ]
     total_frames = sum(nf * reps for (_, _, nf, reps) in segments)  # 372 frames = 15.5 seconds @ 24fps!
 
-    # Align banner plane strictly facing camera
+    # Align banner plane strictly facing camera with generous headroom above Happy Jump!
     cam_quat = cam_obj.rotation_euler.to_quaternion()
-    banner_pos = Vector((0.0, -0.10, 3.22))
+    banner_pos = Vector((0.0, -0.10, 3.55))
 
     # Subtle cream backdrop bar behind text
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=banner_pos + cam_quat @ Vector((0, 0, -0.04)))
     pill = bpy.context.active_object
     pill.name = "Showcase_BannerPill"
-    pill.scale = (2.35, 0.34, 0.04)
+    pill.scale = (2.45, 0.36, 0.04)
     pill.rotation_euler = cam_obj.rotation_euler.copy()
     pill.data.materials.append(mat_pill)
     link_only(pill, studio_col)
@@ -1039,21 +1039,34 @@ def render_mp4_showcase(arm_obj, studio_col, cam_obj):
         link_only(fo, studio_col)
         label_objs.append(fo)
 
-    # Cozy animated sparkling water droplets for WATERING segment (showcase only!)
+    # Exact Rest-Pose Brass Shower Rose center & outward spray direction (from build_baby_trex_gardener.py!)
+    can_rest_xf = Matrix.Translation((0.02, -0.82, 0.78)) @ Euler((0.04, 0.05, 0.34), 'XYZ').to_matrix().to_4x4()
+    rose_axis_local = Vector((0.0, -0.76, 0.65)).normalized()
+    rose_origin_local = Vector((0.0, -0.55, 0.16)) + rose_axis_local * 0.132
+    rose_center_rest = can_rest_xf @ rose_origin_local
+    rose_dir_rest = (can_rest_xf.to_3x3() @ rose_axis_local).normalized()
+    # Exact 7 sprinkler hole local offsets on the brass rose face!
+    hole_offsets_2d = [(0.0, 0.0)] + [
+        (math.cos(2.0 * math.pi * hi / 6.0) * 0.055, math.sin(2.0 * math.pi * hi / 6.0) * 0.055)
+        for hi in range(6)
+    ]
+
+    # Cozy animated sparkling water droplets spraying DIRECTLY out of the 7 brass rose sprinkler holes!
     mat_drop = bpy.data.materials.new("Mat_ShowcaseWater")
     bsdf_w = mat_drop.node_tree.nodes.get("Principled BSDF")
-    bsdf_w.inputs["Base Color"].default_value = hex_rgba("#6CD8FF")
-    bsdf_w.inputs["Roughness"].default_value = 0.08
+    bsdf_w.inputs["Base Color"].default_value = hex_rgba("#5FD4FF")
+    bsdf_w.inputs["Roughness"].default_value = 0.06
     if "Emission Color" in bsdf_w.inputs:
-        bsdf_w.inputs["Emission Color"].default_value = hex_rgba("#7CE2FF")
-        bsdf_w.inputs["Emission Strength"].default_value = 0.45
+        bsdf_w.inputs["Emission Color"].default_value = hex_rgba("#7EE4FF")
+        bsdf_w.inputs["Emission Strength"].default_value = 0.50
 
+    num_drops = 14  # 2 droplets per sprinkler hole -> lush continuous shower stream!
     drops = []
-    for d_i in range(6):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=8, radius=0.042)
+    for d_i in range(num_drops):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=8, ring_count=6, radius=0.030)
         do = bpy.context.active_object
         do.name = f"Showcase_Drop_{d_i}"
-        do.scale = (0.85, 0.85, 1.35)
+        do.scale = (0.70, 0.70, 1.65)
         do.data.materials.append(mat_drop)
         do.location = Vector((0, 0, -5.0))
         link_only(do, studio_col)
@@ -1130,25 +1143,58 @@ def render_mp4_showcase(arm_obj, studio_col, cam_obj):
             if (k % 2 == 0) or (k == seg_len - 1):
                 key_all_bones(arm_obj, frame)
 
-            # Animate pouring water droplets ONLY during Watering pour window!
-            is_pouring = (s_idx == 2) and (0.22 <= t_local <= 0.78)
+            # Animate pouring water droplets spraying EXACTLY out of the 7 animated brass rose holes!
+            is_pouring = (s_idx == 2) and (0.20 <= t_local <= 0.80)
+            if is_pouring:
+                # Evaluate exact live world transform of Bone_WateringCan on this frame!
+                bpy.context.view_layer.update()
+                pb_can = arm_obj.pose.bones["Bone_WateringCan"]
+                bone_delta = arm_obj.matrix_world @ pb_can.matrix @ pb_can.bone.matrix_local.inverted()
+                live_rose_pos = bone_delta @ rose_center_rest
+                live_rose_dir = (bone_delta.to_3x3() @ rose_dir_rest).normalized()
+                live_side = live_rose_dir.cross(Vector((0.0, 0.0, 1.0)))
+                if live_side.length < 1e-4:
+                    live_side = Vector((1.0, 0.0, 0.0))
+                live_side.normalize()
+                live_up = live_side.cross(live_rose_dir).normalized()
+
             for d_i, do in enumerate(drops):
                 if is_pouring:
-                    du = ((t_local - 0.22) * 4.5 + d_i / 6.0) % 1.0
-                    # Pour arc starting near tilted spout rose (~(-0.32, -1.45, 0.92)) falling forward-down!
-                    spout_start = Vector((-0.34, -1.46, 0.96))
-                    spread_x = ((d_i % 3) - 1) * 0.07
-                    do.location = Vector((
-                        spout_start.x + spread_x - du * 0.16,
-                        spout_start.y - du * 0.42,
-                        max(0.02, spout_start.z - du * 0.10 - (du * du) * 0.92),
-                    ))
-                    sc = 1.0 - 0.55 * du
-                    do.scale = (0.85 * sc, 0.85 * sc, 1.35 * sc)
+                    hole_i = d_i % len(hole_offsets_2d)
+                    wave_i = d_i // len(hole_offsets_2d)
+                    hx, hy = hole_offsets_2d[hole_i]
+                    # Phase du in [0, 1) staggered smoothly across all 14 droplets
+                    du = ((t_local - 0.20) * 5.2 + wave_i * 0.50 + hole_i * 0.13) % 1.0
+                    # Start STRICTLY on the specific sprinkler hole on the brass rose disc!
+                    hole_world = live_rose_pos + live_side * hx + live_up * hy
+                    # Slight natural fan-out from outer holes + realistic parabolic gravity arc!
+                    fan_dir = (live_rose_dir + live_side * (hx * 3.0) + live_up * (hy * 3.0)).normalized()
+                    vel = fan_dir * 0.68
+                    grav = Vector((0.0, 0.0, -1.65))
+                    pos = hole_world + vel * du + 0.5 * grav * (du * du)
+                    if pos.z < 0.025:
+                        pos.z = 0.025
+                    do.location = pos
+                    # Align teardrop cleanly along live velocity tangent!
+                    tang = (vel + grav * du).normalized()
+                    do.rotation_euler = tang.to_track_quat('Z', 'Y').to_euler()
+                    # Fade smoothly out of the sprinkler hole and hide cleanly at wrap boundaries!
+                    visible = (0.08 <= du <= 0.92)
+                    do.hide_render = not visible
+                    if not visible:
+                        sc = 0.01
+                    else:
+                        sc = min(1.0, (du - 0.08) * 6.0) * min(1.0, (0.92 - du) * 5.0)
+                    do.scale = (0.72 * sc, 0.72 * sc, 1.75 * sc)
                 else:
+                    do.hide_render = True
                     do.location = Vector((0, 0, -5.0))
-                if (k % 2 == 0) or (k == seg_len - 1):
+                    do.scale = (0.01, 0.01, 0.01)
+                # Key every single frame during Watering segment so zero wrap/teleport glitches occur!
+                if (s_idx == 2) or (k % 2 == 0) or (k == seg_len - 1):
+                    do.keyframe_insert("hide_render", frame=frame)
                     do.keyframe_insert("location", frame=frame)
+                    do.keyframe_insert("rotation_euler", frame=frame)
                     do.keyframe_insert("scale", frame=frame)
 
             # Animate cozy floating Zzz ONLY during Sleep!
