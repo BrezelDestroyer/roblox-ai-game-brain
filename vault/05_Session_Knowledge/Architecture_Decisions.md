@@ -45,3 +45,12 @@ Verwandte Notizen: [[00_Home]], [[Session_Log_2026-12-03]], [[MOC_GitHub_Repos]]
   - **Cozy UI & Cross-Platform**: Natives **UI Styling** (`StyleSheet`, `StyleRule`, `StyleLink`, `SetPropertyTransitions`), **`InputContext`/`InputAction`/`InputBinding`** (statt `ContextActionService`) und `UserInputService.PreferredInput`.
   - **Spatial Cozy Audio**: Moderne **Audio API** (`AudioPlayer` → `Wire` → `AudioEmitter` / `AudioDeviceOutput`).
   - **DSGVO / RTBF-sichere DataStore-Keys**: Festes `User_{UserId}`-Schema inkl. `{player.UserId}`-Metadaten in `ProfileStore` + natives `OrderedDataStore` für Friends/Global Platform Leaderboards.
+
+## ADR-006: Verbindliche „Vault-First“-Regel für alle AI-Agents
+- **Status**: Beschlossen & dauerhaft in `AGENTS.md` (Regel #0) + `CLAUDE.md` verankert (03.12.2026)
+- **Entscheidung**: Ab sofort ziehen AI-Agents **alle** Anweisungen, 2026er Roblox-APIs, Blender-5.3-Befehle, Framework-Patterns und Projekt-Entscheidungen **zuerst aus dem Obsidian Vault (`vault/`)** statt aus altem Trainingswissen zu raten:
+  1. Projekt-Kontext & Regeln: [[00_Home]], [[Architecture_Decisions]], [[QC_Log]], [[GDD_And_Colleague_Pitch]]
+  2. Offizielle 2026 Studio-Skills & Anti-Halluzination: [[MOC_Official_Studio_Skills]], `roblox_ai_best_practices_2026.md`, `roblox_deprecated_apis_2026.md`
+  3. Blender-5.3-Pipeline & Live-API: [[Blender_5_3_Roblox_Pipeline_Cheatsheet]] + `90_External_Knowledge_Base/06_Blender_5_3_Live_API/`
+  4. Tiefensuche (13,04 GB Offline-Atlas): `90_External_Knowledge_Base/` (`Roblox_Creator_Docs`, `Roblox_Client_Tracker`, `07_Local_Roblox_Studio_Live_Engine`, `Blender_Official_Manual`, Luau & 30+ Frameworks).
+- **Wirkung**: Da `AGENTS.md` in jeder zukünftigen Session automatisch als oberste System-Regel geladen wird, bleibt diese Regel dauerhaft aktiv!
