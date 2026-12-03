@@ -23,11 +23,8 @@ Verwandte Notizen: [[00_Home]], [[Session_Log_2026-12-03]], [[MOC_GitHub_Repos]]
 - **Entscheidung**: Reines, strikt typisiertes Luau (`--!strict`) mit `Rojo` + `Rokit` + `Pesde`/`Wally` + `ProfileStore` + `Trove` + `Blink` (und `Vide` oder `Fusion` für UI).
 - **Begründung**: Maximale AI-Code-Qualität ohne Transpiler-Reibung, volle Roblox-Studio-Kompatibilität, Schutz vor Datenverlust/Duping und minimale Netzwerklatenz.
 
-## ADR-003: Spielkonzept-Auswahl
-- **Status**: Offen — wartet auf Entscheidung aus [[MOC_Game_Ideas]]
-- **Kandidaten**:
-  1. [[Idea_1_Coop_Extraction_Horror|ABYSS REPO]]
-  2. [[Idea_2_Tactile_Launch_Luck_Sim|HARPOON A MYTHIC]]
-  3. [[Idea_3_In_This_Town_Rules_Horror|CURFEW TOWN]]
-  4. [[Idea_4_AntiSlop_Coop_Job_Chaos|WRECK & FIX CO-OP]]
-  5. [[Idea_5_Cozy_Prehistoric_Duo_Farm|DUO DINO SANCTUARY]]
+## ADR-003: Spielkonzept-Auswahl — DUO DINO SANCTUARY
+- **Status**: Beschlossen (03.12.2026)
+- **Entscheidung**: Wir bauen **Idee 5: [[Idea_5_Cozy_Prehistoric_Duo_Farm|DUO DINO SANCTUARY]]** (2-Spieler Cozy Urzeit-Farm mit Baby-Dinos, Offline-Wachstum & Wetter-Mutationen).
+- **Produktionsreihenfolge**: **Art-First in Blender 5.3** — wir erstellen zuerst alle Kern-3D-Modelle **einzeln nacheinander** mit mehrstufiger visueller & technischer Qualitätskontrolle ([[Art_Direction_And_Blender_QC]]), bevor wir das Rojo-Gameplay-Coding starten.
+- **Details**: [[GDD_And_Colleague_Pitch]] & [[Art_Direction_And_Blender_QC]].

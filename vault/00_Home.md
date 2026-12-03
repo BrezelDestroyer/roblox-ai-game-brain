@@ -50,9 +50,13 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 - [[Idea_4_AntiSlop_Coop_Job_Chaos]] — **WRECK & FIX CO-OP** (`#antislop` Physik-Baustellen-/Katastrophen-Co-op)
 - [[Idea_5_Cozy_Prehistoric_Duo_Farm]] — **DUO DINO SANCTUARY** (2-Spieler Cozy-Farm × Prehistoric-Dinos × Daily-Mutations)
 
-### 5. Laufendes Session-Wissen & Architektur
+### 5. Aktives Spielprojekt: DUO DINO SANCTUARY
+- [[GDD_And_Colleague_Pitch]] — Spielübersicht, Core Loop & fertiger Pitch für Kollegen
+- [[Art_Direction_And_Blender_QC]] — Style-Guide (Stud vs. Neo-Stud Hybrid), Blender 5.3 Pipeline & 6-Punkte-QC
+
+### 6. Laufendes Session-Wissen & Architektur
 - [[Session_Log_2026-12-03]] — Alles, was wir in dieser Sitzung gelernt und aufgebaut haben
 - [[Architecture_Decisions]] — Unsere technischen & gestalterischen Entscheidungen (ADRs)
 
-### 6. Vorlagen
+### 7. Vorlagen
 - [[Template_System_Note]] | [[Template_Learning_Entry]] | [[Template_TikTok_Hook]]
