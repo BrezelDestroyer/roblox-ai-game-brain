@@ -1,0 +1,27 @@
+# Obsidian local workspace state (keeps personal pane layout out of git while preserving shared graph/app config)
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+vault/.obsidian/cache
+
+# Roblox Studio local temp/lock files
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxm.lock
+
+# Package & build outputs
+Packages/
+ServerPackages/
+DevPackages/
+build/
+*.rbxl
+*.rbxlx
+
+# Python / Graphify local caches
+.venv/
+__pycache__/
+*.pyc
+.graphify-cache/
+
+# OS files
+.DS_Store
+Thumbs.db
