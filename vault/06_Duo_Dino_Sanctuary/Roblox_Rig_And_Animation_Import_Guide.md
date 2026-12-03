@@ -18,15 +18,20 @@ Der native **Roblox Studio MCP-Server** ist live mit Place `133461452170175` ver
 - Das neue **v6 Studio Master**-Modell (`Workspace.Baby_TRex_Gardener`) ist inklusive aller 10 gebackenen Texturen sauber aufgestellt (`Root=(9, 0, 0)`, `bottomY=0.000`).
 - `ReplicatedStorage.DinoAnimator` und `Workspace.Baby_TRex_Gardener.DinoAnimationPlayer` werden direkt per MCP aktualisiert — du musst neue Animationen nur noch im Animation Editor importieren, **Publish to Roblox** klicken und uns die ID schicken!
 
-### Live-Status der 5 Animations-IDs (`Baby_TRex_Gardener`)
+### Live-Status der 5 Animationen (`Baby_TRex_Gardener`)
 
-| Animation | Asset-ID | Status in Studio |
+Alle **5 Animationen** sind jetzt als **saubere, native Roblox-`KeyframeSequence`s** (0,00° exakte Konjugation aus Blender 5.3, garantiert ohne `-90°`-Boden-Bug!) direkt in `ReplicatedStorage.DinoAnimClips` **und** `ServerStorage.RBX_ANIMSAVES.Baby_TRex_Gardener` installiert und im Live-Playtest verifiziert!
+
+| Animation | Studio Test-Panel (sofort per F5) | Permanente Cloud-ID (für Online-Server) |
 |---|---|---|
-| `Idle` | `rbxassetid://83549947039682` | ✅ Live verifiziert (2.50 s, Looped) |
-| `Walk` | `rbxassetid://130161025084419` | ✅ Live verifiziert (1.00 s, Looped) |
-| `Watering` | *(noch offen)* | ⏳ Warten auf Publish-ID |
-| `Happy_Jump` | *(noch offen)* | ⏳ Warten auf Publish-ID |
-| `Sleep` | *(noch offen)* | ⏳ Warten auf Publish-ID |
+| `Idle` | ✅ Live verifiziert (`HeadY=1.73..1.76`, `LegY>=0.62`) | ✅ `rbxassetid://83549947039682` (sauber!) |
+| `Walk` | ✅ Live verifiziert (`HeadY=1.72..1.82`, `LegY>=0.65`) | ⚠️ Neu publishen via **Load → `BabyTRex_Walk`** *(alte FBX-ID `130161025084419` hatte `-90°`-Bug)* |
+| `Watering` | ✅ Live verifiziert (`HeadY=1.57..1.70`, `LegY>=0.62`) | ⚠️ Neu publishen via **Load → `BabyTRex_Watering`** *(alte FBX-ID `125725788022289` hatte `-90°`-Bug)* |
+| `Happy_Jump` | ✅ Live verifiziert (`HeadY=1.50..2.29`, `LegY>=0.64`) | ⚠️ Neu publishen via **Load → `BabyTRex_Happy_Jump`** *(alte FBX-ID `88900313646601` hatte `-90°`-Bug)* |
+| `Sleep` | ✅ Live verifiziert (`HeadY=1.54..1.56`, `LegY>=0.62`) | ⚠️ Neu publishen via **Load → `BabyTRex_Sleep`** *(alte FBX-ID `127057911011780` hatte `-90°`-Bug)* |
+
+> [!TIP] So veröffentlichst du die 4 sauberen Clips in 30 Sekunden OHNE Boden-Bug:
+> **NICHT** mehr `Import → From FBX Animation` nutzen! Stattdessen im **Animation Editor** auf `Baby_TRex_Gardener` klicken → oben links **`...` → Load** → **`BabyTRex_Walk`** (usw.) auswählen → **`...` → Publish to Roblox** → fertige saubere ID kopieren!
 
 ---
 

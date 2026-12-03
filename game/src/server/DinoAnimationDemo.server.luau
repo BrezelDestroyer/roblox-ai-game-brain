@@ -43,6 +43,25 @@ for _, name in ipairs(DinoAnimationsConfig.ORDER) do
 	}
 end
 
+-- In Studio Playtest: prefer clean native Blender->Roblox KeyframeSequences (ReplicatedStorage.DinoAnimClips)
+local AnimationClipProvider = game:GetService("AnimationClipProvider")
+local clipsFolder = ReplicatedStorage:FindFirstChild("DinoAnimClips")
+if clipsFolder then
+	for _, name in ipairs(DinoAnimationsConfig.ORDER) do
+		local kfs = clipsFolder:FindFirstChild("BabyTRex_" .. name)
+		if kfs and kfs:IsA("KeyframeSequence") then
+			local ok, tempId = pcall(function()
+				return AnimationClipProvider:RegisterAnimationClip(kfs)
+			end)
+			if ok and typeof(tempId) == "string" then
+				animMap[name].id = tempId
+			else
+				warn("[DinoAnimationPlayer] RegisterAnimationClip failed for " .. name .. ": " .. tostring(tempId))
+			end
+		end
+	end
+end
+
 local controller = DinoAnimator.new(dinoModel, animMap)
 
 -- Server-authoritative state

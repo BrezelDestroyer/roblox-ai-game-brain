@@ -40,7 +40,8 @@ DinoAnimationsConfig.ANIMATIONS = {
 		name = "Walk",
 		label = "Walk (Laufen)",
 		shortIcon = "2",
-		id = "rbxassetid://130161025084419",
+		-- Note: old FBX-imported ID 130161025084419 had the -90deg Studio FBX bug; Studio uses native BabyTRex_Walk clip until republished via Animation Editor -> Load -> Publish
+		id = "rbxassetid://0",
 		looped = true,
 		priority = Enum.AnimationPriority.Movement,
 		defaultDuration = 3.0,
@@ -49,6 +50,7 @@ DinoAnimationsConfig.ANIMATIONS = {
 		name = "Watering",
 		label = "Watering (Gießen)",
 		shortIcon = "3",
+		-- Note: old FBX-imported ID 125725788022289 had the -90deg Studio FBX bug; Studio uses native BabyTRex_Watering clip
 		id = "rbxassetid://0",
 		looped = true,
 		priority = Enum.AnimationPriority.Action,
@@ -58,6 +60,7 @@ DinoAnimationsConfig.ANIMATIONS = {
 		name = "Happy_Jump",
 		label = "Happy Jump (Sprung)",
 		shortIcon = "4",
+		-- Note: old FBX-imported ID 88900313646601 had the -90deg Studio FBX bug; Studio uses native BabyTRex_Happy_Jump clip
 		id = "rbxassetid://0",
 		looped = false,
 		priority = Enum.AnimationPriority.Action2,
@@ -67,6 +70,7 @@ DinoAnimationsConfig.ANIMATIONS = {
 		name = "Sleep",
 		label = "Sleep (Schlafen)",
 		shortIcon = "5",
+		-- Note: old FBX-imported ID 127057911011780 had the -90deg Studio FBX bug; Studio uses native BabyTRex_Sleep clip
 		id = "rbxassetid://0",
 		looped = true,
 		priority = Enum.AnimationPriority.Idle,
@@ -74,8 +78,8 @@ DinoAnimationsConfig.ANIMATIONS = {
 	},
 } :: { [AnimationName]: AnimationEntry }
 
-DinoAnimationsConfig.SPEED_PRESETS = { 0.5, 1.0, 1.5 }
-DinoAnimationsConfig.MIN_SPEED = 0.25
+DinoAnimationsConfig.SPEED_PRESETS = { 0.25, 0.5, 1.0, 1.5 }
+DinoAnimationsConfig.MIN_SPEED = 0.1
 DinoAnimationsConfig.MAX_SPEED = 2.5
 
 function DinoAnimationsConfig.IsValidName(value: unknown): boolean

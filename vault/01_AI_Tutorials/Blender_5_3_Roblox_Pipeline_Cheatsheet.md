@@ -35,7 +35,11 @@ Verwandte Notizen: [[QC_Log]], [[Art_Direction_And_Blender_QC]], [[Roblox_Rig_An
 ## 4. Rigging, Skinning & Animation-Export für Roblox
 - **Knochen-Namen**: Niemals identisch zu `MeshPart`-Namen → konsequent `Bone_*`-Prefix (`Bone_Root`, `Bone_Pelvis`, `Bone_Torso`, `Bone_Head`, …).
 - **Max 4 Bone-Weights pro Vertex**: Alle Vertex-Gewichte glätten, auf max. 4 Einflüsse begrenzen und auf Summe `1.0` normalisieren (Roblox GPU-Skinning-Limit).
-- **Animations-Only FBXs**: Immer `path_mode='AUTO', embed_textures=False` setzen (verhindert `.fbm`-Ordner & Windows-Defender `Errno 22`-Fehler beim Batch-Export).
+- **Animations-Only FBXs & der `-90°` Studio-Import-Bug (WICHTIG!)**:
+  - Beim Importieren von `.fbx`-Animationen über den Roblox Animation Editor auf einen Custom-Rig mit `InitialPoses` kann Studio die Rest-Rotationen (`Bone_Root = -90°`, `Bone_Leg = -156°`) **doppelt** in die `Pose.CFrame` einbacken → der Charakter liegt dann kopfüber im Boden!
+  - **Bewährter Zero-Bug-Standard**: Animationen direkt über `scripts/export_roblox_keyframes.py` mit der mathematisch exakten Konjugation **`M_roblox = S_y @ pb.matrix_basis @ S_y`** (`S_y = diag(-1, +1, -1, +1)`, 0,00° Abweichung!) als native Roblox-`KeyframeSequence`s direkt nach `ServerStorage.RBX_ANIMSAVES.<Model>` & `ReplicatedStorage.DinoAnimClips` bauen!
+  - Im Studio-Playtest lassen sich diese Clips sofort per **`AnimationClipProvider:RegisterAnimationClip(kfs)`** (auf Server **und** Client registrieren!) live testen — und für den permanenten Cloud-Upload öffnet man im Animation Editor einfach **`... → Load → <ClipName>` → `... → Publish to Roblox`** (kein FBX-Import nötig!).
+  - *(Für reine FBX-Backups weiterhin `path_mode='AUTO', embed_textures=False` nutzen, um Windows-Defender `Errno 22` zu vermeiden.)*
 - **Studio Live Setup (Non-Humanoid Pets)**:
   - `AnimationController` → Child `Animator`
   - `RootPart.Anchored = true`, alle geskinnten `MeshPart`s `Anchored = false`

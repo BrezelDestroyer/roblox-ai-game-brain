@@ -5,12 +5,25 @@
 	and binds to Workspace.Baby_TRex_Gardener live Attributes for real-time feedback.
 ]]
 
+local AnimationClipProvider = game:GetService("AnimationClipProvider")
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DinoAnimationsConfig = require(ReplicatedStorage:WaitForChild("DinoAnimationsConfig"))
+
+-- Pre-register local Studio KeyframeSequence clips on Client so hash IDs match Server playback 1:1
+local clipsFolder = ReplicatedStorage:FindFirstChild("DinoAnimClips")
+if clipsFolder then
+	for _, child in ipairs(clipsFolder:GetChildren()) do
+		if child:IsA("KeyframeSequence") then
+			pcall(function()
+				AnimationClipProvider:RegisterAnimationClip(child)
+			end)
+		end
+	end
+end
 
 local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
@@ -350,8 +363,8 @@ for idx, preset in ipairs(DinoAnimationsConfig.SPEED_PRESETS) do
 	local sBtn = Instance.new("TextButton")
 	sBtn.Name = "Speed_" .. tostring(preset)
 	sBtn.LayoutOrder = idx
-	sBtn.Size = UDim2.new(1 / #DinoAnimationsConfig.SPEED_PRESETS, -4, 1, 0)
-	sBtn.Text = string.format("%.1fx", preset)
+	sBtn.Size = UDim2.new(1 / #DinoAnimationsConfig.SPEED_PRESETS, -5, 1, 0)
+	sBtn.Text = string.format("%gx", preset)
 	sBtn.Parent = speedRow
 	CollectionService:AddTag(sBtn, if preset == 1.0 then "CtrlBtnActive" else "CtrlBtn")
 	table.insert(speedButtons, { speed = preset, button = sBtn })
@@ -374,7 +387,7 @@ hintLabel.Font = Enum.Font.GothamMedium
 hintLabel.TextSize = 11
 hintLabel.TextColor3 = Color3.fromHex("7E7366")
 hintLabel.TextWrapped = true
-hintLabel.Text = "Tipp: 0.5x = Slow-Mo zum Pruefen der Schritte"
+hintLabel.Text = "Tipp: 0.25x = Ultra-Slow-Mo zum Pruefen"
 hintLabel.Parent = body
 
 -- Parse LoadedAnims CSV into lookup table
@@ -398,7 +411,7 @@ local function refreshUI()
 	local loadedSet = getLoadedSet()
 
 	statusLabel.Text = string.format(
-		"Aktiv: %s | Loop: %s | %.1fx",
+		"Aktiv: %s | Loop: %s | %gx",
 		current,
 		if isLoop then "AN" else "AUS",
 		speed
