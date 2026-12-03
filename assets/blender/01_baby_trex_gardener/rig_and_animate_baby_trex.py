@@ -803,7 +803,7 @@ def export_roblox_rig_and_animations(arm_obj, mesh_objs, actions_dict):
             bake_anim_use_all_actions=False,
             bake_anim_step=1.0,
             add_leaf_bones=False,
-            path_mode='COPY',
+            path_mode='AUTO',
             embed_textures=False,
         )
         print(f"[EXPORT] Saved Roblox Animation FBX: {clip_path} ({nframes} frames @ 24fps)")

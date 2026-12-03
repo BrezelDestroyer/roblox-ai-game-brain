@@ -790,6 +790,8 @@ def build_face_and_claws(col):
     obj_eye_det = make_obj_from_bm("Dino_EyeDetails", bm_det, col, smooth=True)
     obj_eye_det.data.materials.append(mat_lash)
     obj_eye_det.data.materials.append(mat_sparkle)
+    # Bake dark eyelid + bright white sparkles into ONE clean Roblox texture so eyelashes stay dark in Studio!
+    bake_procedural_to_png(obj_eye_det, "Dino_EyeDetails_Albedo", res=256, samples=8, roughness=0.22, coat=0.5)
 
     # C) Soft Cuddly Rounded Baby Corner Teeth + Integrated Toe & Paw Claws (Mobile-optimized!)
     mat_ivory = make_mat("Mat_WarmIvory", "#FFF6E0", roughness=0.36, coat=0.2)
@@ -824,6 +826,7 @@ def build_face_and_claws(col):
 
     obj_claws = make_obj_from_bm("Dino_ClawsAndTeeth", bm_claws, col, smooth=True)
     obj_claws.data.materials.append(mat_ivory)
+    bake_procedural_to_png(obj_claws, "Dino_Claws_Albedo", res=256, samples=8, roughness=0.36, coat=0.2)
     return obj_eyeballs, obj_eye_det, obj_claws
 
 
@@ -863,6 +866,7 @@ def build_dorsal_plates(col):
 
     obj_plates = make_obj_from_bm("Dino_DorsalPlates", bm, col, smooth=True)
     obj_plates.data.materials.append(mat_plate)
+    bake_procedural_to_png(obj_plates, "Dino_DorsalPlates_Albedo", res=256, samples=8, roughness=0.42, coat=0.18)
     return obj_plates
 
 
@@ -941,33 +945,74 @@ def build_gardener_hat(col):
     obj_hat.data.materials.append(mat_straw_proc)
     bake_procedural_to_png(obj_hat, "Gardener_Hat_Albedo", res=512, samples=12, roughness=0.72)
 
-    # B) Cozy Terracotta Ribbon + Cheerful 2-Leaf Seedling Sprout (Watertight!)
+    # B) Cozy Terracotta Ribbon + Seamlessly Joined 2-Leaf Seedling Sprout (ZERO floating leaves + Baked PNG!)
     mat_ribbon = make_mat("Mat_HatRibbonCoral", "#DF6249", roughness=0.62)
-    mat_sprout = make_mat("Mat_FreshSprout", "#60C852", roughness=0.38, sss=0.22)
+    mat_stem = make_mat("Mat_SproutStem", "#48A63E", roughness=0.42)
+    mat_leaf = make_mat("Mat_FreshSprout", "#65D154", roughness=0.36, sss=0.20)
 
     bm_trim = bmesh.new()
-    # Closed ring ribbon around crown base
+    # mat_index: 0=terracotta ribbon, 1=darker green stem & bud, 2=bright lush leaves!
     rib_prof = [(0.415, 0.130), (0.440, 0.125), (0.448, 0.044), (0.422, 0.038)]
     rib_rings = [[hat_xf @ Vector((math.cos(2 * math.pi * s / segs) * r, math.sin(2 * math.pi * s / segs) * r, z)) for s in range(segs)] for (r, z) in rib_prof]
     add_loft(bm_trim, rib_rings, cap_start=False, cap_end=False, mat_index=0, close_loop=True)
 
-    # Smooth curved sprout stem + 2 cute teardrop sculpted leaves!
+    # Main curved sprout stem growing solidly out of the ribbon fold
+    stem_tip = Vector((0.485, -0.15, 0.285))
     stem_ctrl = [
-        Vector((0.405, -0.14, 0.09)),
-        Vector((0.465, -0.15, 0.19)),
-        Vector((0.485, -0.15, 0.29)),
+        Vector((0.405, -0.14, 0.075)),
+        Vector((0.460, -0.15, 0.185)),
+        stem_tip,
     ]
     stem_pts = [hat_xf @ p for p in eval_catmull_rom(stem_ctrl, 4)]
-    stem_rads = [0.015 - 0.004 * (i / float(len(stem_pts) - 1)) for i in range(len(stem_pts))]
+    stem_rads = [0.017 - 0.004 * (i / float(len(stem_pts) - 1)) for i in range(len(stem_pts))]
     add_watertight_tube(bm_trim, stem_pts, stem_rads, segs=8, domed_ends=True, mat_index=1)
 
-    for l_dir, l_rot in ((Vector((0.08, -0.04, 0.035)), (0.28, 0.52, -0.35)), (Vector((-0.075, -0.035, 0.05)), (0.20, -0.58, 0.35))):
-        lc = hat_xf @ (stem_ctrl[-1] + l_dir)
-        add_ellipsoid(bm_trim, lc, (0.092, 0.052, 0.020), rot_euler=l_rot, u_segs=10, v_segs=8, mat_index=1)
+    # Cute tiny organic calyx bud right at the stem fork so BOTH leaves join cleanly!
+    add_ellipsoid(bm_trim, hat_xf @ (stem_tip + Vector((0.0, 0.0, 0.005))), (0.022, 0.022, 0.024), u_segs=8, v_segs=6, mat_index=1)
+
+    # Build 2 genuine curved, tapered sculpted leaf blades whose petioles start INSIDE stem_tip!
+    # Right-leaning big cheerful leaf (+X, slight arch outward & down at tip)
+    leaf_r_ctrl = [
+        stem_tip + Vector((-0.004,  0.000, -0.002)),  # Anchored INSIDE stem tip!
+        stem_tip + Vector(( 0.038, -0.014,  0.032)),
+        stem_tip + Vector(( 0.092, -0.030,  0.044)),
+        stem_tip + Vector(( 0.142, -0.040,  0.022)),  # Cute softly drooping leaf tip!
+    ]
+    leaf_r_pts = [hat_xf @ p for p in eval_catmull_rom(leaf_r_ctrl, 3)]
+    # Flat-oval botanical blade profile (narrow petiole -> wide lush mid-blade -> soft pointed tip!)
+    leaf_r_rads = []
+    n_lr = len(leaf_r_pts)
+    for i in range(n_lr):
+        u = i / float(n_lr - 1)
+        # Blade width swells smoothly via sin(u^0.75 * pi)
+        w_blade = 0.012 + 0.046 * math.sin((u ** 0.72) * math.pi)
+        h_blade = 0.011 + 0.010 * math.sin(u * math.pi)
+        leaf_r_rads.append((w_blade, h_blade))
+    add_watertight_tube(bm_trim, leaf_r_pts, leaf_r_rads, segs=10, domed_ends=True, mat_index=2)
+
+    # Left-leaning slightly smaller playful leaf (-X, upward perky arch!)
+    leaf_l_ctrl = [
+        stem_tip + Vector(( 0.004,  0.000, -0.002)),  # Anchored INSIDE stem tip!
+        stem_tip + Vector((-0.032, -0.012,  0.034)),
+        stem_tip + Vector((-0.078, -0.024,  0.056)),
+        stem_tip + Vector((-0.118, -0.032,  0.048)),
+    ]
+    leaf_l_pts = [hat_xf @ p for p in eval_catmull_rom(leaf_l_ctrl, 3)]
+    leaf_l_rads = []
+    n_ll = len(leaf_l_pts)
+    for i in range(n_ll):
+        u = i / float(n_ll - 1)
+        w_blade = 0.011 + 0.038 * math.sin((u ** 0.72) * math.pi)
+        h_blade = 0.010 + 0.009 * math.sin(u * math.pi)
+        leaf_l_rads.append((w_blade, h_blade))
+    add_watertight_tube(bm_trim, leaf_l_pts, leaf_l_rads, segs=10, domed_ends=True, mat_index=2)
 
     obj_trim = make_obj_from_bm("Gardener_HatTrim", bm_trim, col, smooth=True)
     obj_trim.data.materials.append(mat_ribbon)
-    obj_trim.data.materials.append(mat_sprout)
+    obj_trim.data.materials.append(mat_stem)
+    obj_trim.data.materials.append(mat_leaf)
+    # Bake terracotta ribbon + green stem + lush leaves into ONE crisp 512x512 Roblox PNG!
+    bake_procedural_to_png(obj_trim, "Gardener_HatTrim_Albedo", res=512, samples=10, roughness=0.48)
     return obj_hat, obj_trim
 
 
@@ -1011,6 +1056,7 @@ def build_draped_bandana(col):
     obj_band = make_obj_from_bm("Gardener_Bandana", bm, col, smooth=True)
     voxel_fuse_and_retopo(obj_band, voxel_size=0.014, smooth_iters=8, target_quads=420, clamp_ground=False)
     obj_band.data.materials.append(mat_coral)
+    bake_procedural_to_png(obj_band, "Gardener_Bandana_Albedo", res=256, samples=8, roughness=0.72)
 
     # Subtle refined Neo-Stud Gold Button Clasp on front of bandana!
     bm_btn = bmesh.new()
@@ -1018,6 +1064,7 @@ def build_draped_bandana(col):
     add_watertight_tube(bm_btn, btn_pts, [0.048, 0.048, 0.038], segs=12, domed_ends=False)
     obj_btn = make_obj_from_bm("Bandana_Clasp", bm_btn, col, smooth=True)
     obj_btn.data.materials.append(mat_gold)
+    bake_procedural_to_png(obj_btn, "Bandana_Clasp_Albedo", res=128, samples=8, roughness=0.28, coat=0.3)
     return obj_band, obj_btn
 
 
@@ -1122,6 +1169,8 @@ def build_cozy_watering_can(col):
     obj_can = make_obj_from_bm("WateringCan", bm, col, smooth=True)
     for m in (mat_teal, mat_cream, mat_brass, mat_dark):
         obj_can.data.materials.append(m)
+    # Bake enamel teal + cream stripe + brass trim/handle/rose + dark dots into ONE crisp 512x512 Roblox PNG!
+    bake_procedural_to_png(obj_can, "WateringCan_Albedo", res=512, samples=10, roughness=0.24, coat=0.5)
     return obj_can
 
 
@@ -1132,7 +1181,7 @@ def build_cozy_watering_can(col):
 def run_roblox_audit(parts):
     bpy.context.view_layer.update()
     print("\n" + "=" * 70)
-    print("ROBLOX 3D QUALITY AUDIT — Asset #01: Baby_TRex_Gardener (v4)")
+    print("ROBLOX 3D QUALITY AUDIT — Asset #01: Baby_TRex_Gardener (v5)")
     print("=" * 70)
     total_tris = 0
     total_verts = 0
@@ -1332,8 +1381,8 @@ def main():
 
     run_roblox_audit(parts)
     export_all(root, parts)
-    setup_qc_studio_and_render(tag="v4")
-    print("[DONE] Asset #01 v4 COMPLETE!")
+    setup_qc_studio_and_render(tag="v5")
+    print("[DONE] Asset #01 v5 COMPLETE!")
 
 
 if __name__ == "__main__":

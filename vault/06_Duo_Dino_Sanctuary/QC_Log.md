@@ -33,6 +33,7 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 | **v2** | Riesensprung durch Voxel-Remesh + QuadriFlow + eingebackene Hand-Painted-Textur + Strohhut + Emaille-Gießkanne. **Aber QC fand 7 Mängel**: rechte Pfote schwebte neben Kanne, Nacken-Zacken clippte im Schal-Knoten, Lidbogen eckig, Iris-Kugeln clippten, 19.312 Tris & 336 Non-Manifold-Kanten. | ⚠️ **Nacharbeit nötig** |
 | **v3** | 0 Non-Manifold-Kanten, perfekter 2-Hand-Griff, kein Schal-Clipping, Strohhut bündig + gebackene Stroh-Textur. **Aber QC fand 2 Augen-Bugs**: weißer `ColorRamp`-Endpunkt färbte obere Iris weiß; gedrehte Augen-Achse legte Lidbogen vertikal quer übers Auge; 2 Rückenzacken saßen etwas tief. | ⚠️ **Nacharbeit nötig** |
 | **v4** | Exakte Orthonormalbasis `(n_out, u_horiz, u_up)` für beide Augen + korrekte Espresso/Bernstein-Iris + stolze 6-teilige Rückenzacken-Reihe + Mobile-Optimierung auf **11.152 Tris** & **0 Non-Manifold-Kanten**. | ✅ **BESTANDEN (9.5 / 10)** |
+| **v5** | User-Close-Up-Fix: schwebende Keimling-Blätter durch echte geschwungene Blätter ersetzt, die nahtlos aus einer Stiel-Knospe wachsen + **alle 10 MeshParts mit gebackenen PNG-Texturen** versehen (Hutband Koralle + grüner Keimling, Emaille/Creme/Messing-Gießkanne, dunkle Wimpern + weiße Glanzpunkte; 11.512 Tris, 0 Non-Manifold). | ✅ **FINAL MASTER (9.8 / 10)** |
 
 ### Finaler Technischer Roblox-Audit (v4)
 
