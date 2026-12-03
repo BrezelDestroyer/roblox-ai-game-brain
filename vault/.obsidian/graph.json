@@ -55,6 +55,13 @@
         "a": 1,
         "rgb": 16744192
       }
+    },
+    {
+      "query": "path:08_Map_Building",
+      "color": {
+        "a": 1,
+        "rgb": 3066993
+      }
     }
   ],
   "collapse-display": false,
@@ -67,6 +74,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 220,
-  "scale": 0.030182895067324154,
+  "scale": 0.021528718442430272,
   "close": false
 }

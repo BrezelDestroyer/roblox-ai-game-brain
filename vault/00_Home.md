@@ -20,8 +20,9 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 > - **Lila**: Laufendes Session-Wissen & Entscheidungen
 > - **Türkis**: Aktives Spielprojekt (**DUO DINO SANCTUARY**)
 > - **Orange**: Offizielle 2026 Roblox Studio Skills & LLM-Indexes
+> - **Smaragdgrün**: Mapbau, Level-Design & World-Blueprints (`08_Map_Building`)
 >
-> *(Hinweis: Die lokale 5+ GB Mega-Wissensdatenbank in `90_External_Knowledge_Base/` ist in der Graph View automatisch ausgeblendet, damit der Graph blitzschnell bleibt — über `Ctrl+Shift+F` durchsucht Obsidian trotzdem alle Zehntausenden Dateien sofort!)*
+> *(Hinweis: Die lokale 15,91 GB Mega-Wissensdatenbank in `90_External_Knowledge_Base/` ist in der Graph View automatisch ausgeblendet, damit der Graph blitzschnell bleibt — über `Ctrl+Shift+F` durchsucht Obsidian trotzdem alle 172.069 Dateien sofort!)*
 
 ---
 
@@ -61,13 +62,19 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 - [[QC_Log]] — Abgenommene 3D-Modelle, Audit-Tabellen & Blender-5.3-Learnings (Asset #01: `Baby_TRex_Gardener` v6 Studio Master ✅ 10/10)
 - [[Roblox_Rig_And_Animation_Import_Guide]] — Schritt-für-Schritt-Anleitung für Rig-Import, 5 Animationen & `--!strict` Luau-Abspielen in Roblox Studio
 
-### 6. Offizielle 2026 Roblox Studio Skills & Mega-Wissensdatenbank (13,04 GB!)
-- [[MOC_Official_Studio_Skills]] — Alle **15 offiziellen 2026 Roblox Studio AI-Skills** (live per MCP aus Studio geholt) + **6 offizielle 2026 `llms.txt` & Anti-Halluzinations-Feeds**
-- [[90_External_Knowledge_Base/MOC_External_Knowledge_Atlas|External Roblox, Luau & Blender Mega-Knowledge Atlas]] — Lokale **13,04 GB Offline-Wissensdatenbank (58 offizielle Quellen, 169.260 echte Dateien!)** inkl. komplettem `Roblox/creator-docs`, Live `Roblox-Client-Tracker`, lokalem Roblox Studio 2026 Engine-Dump, **Blender 5.3 Live Python API**, **Offiziellem Blender Reference Manual**, `Roblox/avatar`, `Roblox/resources`, `Roblox/cube`, `Roblox/FlashTex`, `Roblox/gear`, `luau-lang/luau` + RFCs, `Game Programming Patterns` & 30+ produktiven Roblox/Luau-Frameworks!
+### 6. Mapbau, Level-Design & Environment Art (+2,87 GB Mega-Pack!)
+- [[MOC_Map_Building]] — Zentraler Mapbau-Hub (2026 Roblox Architektur, World-Blueprint & CC0-Bibliothek)
+- [[Roblox_Map_Building_Architecture_2026]] — 2026 Roblox Mapbau-Bibel (`ProceduralModel`, `SLIM`, `MaterialVariant`, `WindShake`, `StreamingEnabled`, Golden-Hour-Lighting, Performance-Budgets)
+- [[Duo_Dino_Sanctuary_World_Blueprint]] — Konkreter Welt-Bauplan für **DUO DINO SANCTUARY** (Mermaid-Karte, Stud-Maße, 4 Wetter-/Mutations-Presets, Art-First-Bauplan)
+- [[90_External_Knowledge_Base/09_Map_Building_Mega_Pack/MOC_Map_Building_Atlas|Mapbau & Environment Art Mega-Pack (2,87 GB / 2.809 Dateien)]] — 9 Open-Source Map-/Terrain-/Wind-/Placement-/Shader-Repos + **89 CC0 2K PBR-Materialien** + **54 CC0 3D-Umgebungs-Props (`.gltf`)** + **22 CC0 Sky-/Wetter-HDRIs** (alle visuell mit Vorschau in Obsidian!)
 
-### 7. Laufendes Session-Wissen & Architektur
+### 7. Offizielle 2026 Roblox Studio Skills & Mega-Wissensdatenbank (15,91 GB!)
+- [[MOC_Official_Studio_Skills]] — Alle **15 offiziellen 2026 Roblox Studio AI-Skills** (live per MCP aus Studio geholt) + **6 offizielle 2026 `llms.txt` & Anti-Halluzinations-Feeds**
+- [[90_External_Knowledge_Base/MOC_External_Knowledge_Atlas|External Roblox, Luau & Blender Mega-Knowledge Atlas]] — Lokale **15,91 GB Offline-Wissensdatenbank (62 offizielle Quellen, 172.069 echte Dateien!)** inkl. komplettem `Roblox/creator-docs`, Live `Roblox-Client-Tracker`, lokalem Roblox Studio 2026 Engine-Dump, **Blender 5.3 Live Python API**, **Offiziellem Blender Reference Manual**, **2,87 GB Mapbau Mega-Pack**, `Roblox/avatar`, `Roblox/resources`, `Roblox/cube`, `Roblox/FlashTex`, `Roblox/gear`, `luau-lang/luau` + RFCs, `Game Programming Patterns` & 30+ produktiven Roblox/Luau-Frameworks!
+
+### 8. Laufendes Session-Wissen & Architektur
 - [[Session_Log_2026-12-03]] — Alles, was wir in dieser Sitzung gelernt und aufgebaut haben
 - [[Architecture_Decisions]] — Unsere technischen & gestalterischen Entscheidungen (ADRs)
 
-### 8. Vorlagen
+### 9. Vorlagen
 - [[Template_System_Note]] | [[Template_Learning_Entry]] | [[Template_TikTok_Hook]]

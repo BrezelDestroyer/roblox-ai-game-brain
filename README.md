@@ -19,7 +19,8 @@ RobloxGame/
 │   ├── 05_Session_Knowledge/        # Laufend wachsendes Session-Wissen & ADRs
 │   ├── 06_Duo_Dino_Sanctuary/       # Aktives Spielprojekt: GDD, Art Direction, QC-Log & Import-Guide
 │   ├── 07_Official_Roblox_Skills/   # 15 offizielle 2026 Roblox Studio AI-Skills + llms.txt & Best-Practices
-│   ├── 90_External_Knowledge_Base/  # Lokaler 10+ GB Offline-Mega-Atlas (.gitignored, 100% in Obsidian!)
+│   ├── 08_Map_Building/             # Kuratierte 2026 Mapbau-Bibel, Welt-Blueprint & Environment-Standards
+│   ├── 90_External_Knowledge_Base/  # Lokaler 15,91 GB Offline-Mega-Atlas inkl. 2,87 GB Mapbau-Pack (.gitignored)
 │   └── 99_Templates/                # Vorlagen für neue Systeme, Learnings & TikTok-Hooks
 └── game/                            # Roblox Rojo-Spielprojekt (`--!strict` Luau)
 ```

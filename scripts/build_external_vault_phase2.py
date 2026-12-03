@@ -161,7 +161,7 @@ def dir_stats(root_dir: str):
                 code_files += 1
             elif ext in (".json", ".yaml", ".yml", ".toml", ".xml"):
                 json_yaml_files += 1
-            elif ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".svg", ".fbx", ".glb", ".gltf", ".blend", ".rbxl", ".rbxm"):
+            elif ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".svg", ".fbx", ".glb", ".gltf", ".bin", ".hdr", ".exr", ".blend", ".rbxl", ".rbxm"):
                 media_files += 1
     return total_bytes, total_files, md_files, code_files, json_yaml_files, media_files
 
@@ -250,9 +250,10 @@ def rebuild_master_atlas():
         "> [!TIP] Performance-Hinweis für Obsidian",
         "> `90_External_Knowledge_Base/` liegt bewusst in `.gitignore` (GitHub hat ein 2-GB-Limit und Graphify Pro indiziert unseren kuratierten Vault + Spielcode sauber & schnell). In Obsidian ist der Ordner in der **Graph View** ausgeblendet (`-path:90_External_Knowledge_Base`), aber in der **Volltextsuche (`Ctrl+Shift+F`)** zu 100% durchsuchbar!",
         "",
-        "## Schnellzugriff auf die wichtigsten Live-Engines",
+        "## Schnellzugriff auf die wichtigsten Live-Engines & Spezial-Packs",
         "- [[06_Blender_5_3_Live_API/MOC_Blender_5_3_API|Blender 5.3.0 Live Python API Reference (`bpy.ops`, `bpy.types`, `bmesh`, `mathutils`)]]",
         "- `07_Local_Roblox_Studio_Live_Engine/` — Direkt aus deiner installierten Roblox Studio 2026-Version (`api_docs/`, `LuaPackages/`, `ComponentTypes.d.luau`, `ReflectionMetadata.xml`)",
+        "- [[09_Map_Building_Mega_Pack/MOC_Map_Building_Atlas|Mapbau & Environment Art Mega-Pack (+2 GB CC0 PBR-Texturen, 3D-Props, Sky-HDRIs & Map-Repos)]]",
         "",
         "## Vollständiges Verzeichnis aller Wissensquellen",
         "",
