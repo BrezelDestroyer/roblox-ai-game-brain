@@ -42,10 +42,14 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
 ## Was wir aufgebaut haben
 - Vollständigen **Obsidian Vault** in `vault/` (mit Farbgruppen in `.obsidian/graph.json`, MOCs, Tutorials, GitHub-Katalog, TikTok-Analyse, 5 Spielkonzepten und Vorlagen).
 - AI-Agent-Regeldateien (`AGENTS.md`, `CLAUDE.md`) im Repo-Root.
-- Eigenes privates GitHub-Repository erstellt: `https://github.com/l6333831-tech/roblox-ai-game-brain` (verknüpft mit **Graphify Pro Workspace**: `https://app.graphify.com/luca-s-workspace`).
+- Eigenes privates GitHub-Repository erstellt: `https://github.com/l6333831-tech/roblox-ai-game-brain` (verknüpft mit **Graphify Pro Workspace**: `https://app.graphify.com/luca-s-workspace` — aktiv indiziert!).
+- Spielentscheidung getroffen: **Idee 5 — DUO DINO SANCTUARY** ([[GDD_And_Colleague_Pitch]]) im **Cozy Neo-Stud Hybrid**-Style ([[Art_Direction_And_Blender_QC]]).
+- **Asset #01 (`Baby_TRex_Gardener`)** über 4 strenge Blender-5.3-QC-Iterationen (v1 → v4) zur Studio-Master-Qualität (9.5/10, 0 Non-Manifold-Kanten, 3 gebackene PNG-Texturen, `.blend`/`.glb`/`.fbx`) poliert → vollständige Doku & 7 wiederverwendbare Blender-Learnings in [[QC_Log]]!
 
 ## Nächste Schritte (Offen)
 - [x] Remote-GitHub-Repo erstellen (`l6333831-tech/roblox-ai-game-brain`)
-- [ ] Repo pushen & in `https://app.graphify.com/luca-s-workspace` über die Graphify GitHub App verbinden & indizieren
-- [ ] Eine der 5 Spielideen aus [[MOC_Game_Ideas]] auswählen (oder kombinieren!)
-- [ ] Rojo-Projektstruktur + Game-Design-Doc in `game/` anlegen und ersten spielbaren Prototyp bauen!
+- [x] Repo pushen & in `https://app.graphify.com/luca-s-workspace` über die Graphify GitHub App verbinden & indizieren
+- [x] Spielidee wählen → **DUO DINO SANCTUARY**
+- [x] Asset #01 (`Baby_TRex_Gardener`) in Blender 5.3 modellieren, texturieren, QC-prüfen & exportieren
+- [ ] User-Feedback zu Asset #01 einholen → dann **Asset #02 (`Prehistoric_Egg_Nest` oder `Stud_Farm_Plot`)** einzeln mit derselben QC bauen!
+- [ ] Nach Fertigstellung der Kern-3D-Assets: Rojo-Projektstruktur in `game/` + Luau-MVP starten!

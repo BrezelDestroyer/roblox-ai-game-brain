@@ -22,6 +22,10 @@ __pycache__/
 *.pyc
 .graphify-cache/
 
+# Blender auto-backups
+*.blend1
+*.blend2
+
 # OS files
 .DS_Store
 Thumbs.db
