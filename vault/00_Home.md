@@ -18,6 +18,10 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 > - **Rot/Pink**: TikTok-Trends & Algorithmus-Daten
 > - **Gold**: Konkrete Spielideen & Konzepte
 > - **Lila**: Laufendes Session-Wissen & Entscheidungen
+> - **Türkis**: Aktives Spielprojekt (**DUO DINO SANCTUARY**)
+> - **Orange**: Offizielle 2026 Roblox Studio Skills & LLM-Indexes
+>
+> *(Hinweis: Die lokale 5+ GB Mega-Wissensdatenbank in `90_External_Knowledge_Base/` ist in der Graph View automatisch ausgeblendet, damit der Graph blitzschnell bleibt — über `Ctrl+Shift+F` durchsucht Obsidian trotzdem alle Zehntausenden Dateien sofort!)*
 
 ---
 
@@ -29,6 +33,7 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 - [[Luau_Rules_For_AI_Agents]] — Strikte Luau-Regeln (`--!strict`, Server-Authority, Trove/Janitor, Anti-Halluzination)
 - [[Graphify_And_Obsidian_Workflow]] — Wissensgraph gegen „AI Agent Amnesia“ mit Graphify + Obsidian
 - [[AI_UI_And_Studio_Tools]] — Lemonade AI, Framewisp (Figma → Roblox), `roblox-optimum`, Assistant Plan Mode
+- [[Blender_5_3_Roblox_Pipeline_Cheatsheet]] — Verifizierte Blender 5.3 → Roblox Studio 3D/Baking/Rigging/FBX-Regeln
 
 ### 2. Kuratierte GitHub-Repositories
 - [[MOC_GitHub_Repos]] — Der moderne Open-Source Roblox Tech-Stack
@@ -53,12 +58,16 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 ### 5. Aktives Spielprojekt: DUO DINO SANCTUARY
 - [[GDD_And_Colleague_Pitch]] — Spielübersicht, Core Loop & fertiger Pitch für Kollegen
 - [[Art_Direction_And_Blender_QC]] — Style-Guide (Stud vs. Neo-Stud Hybrid), Blender 5.3 Pipeline & 6-Punkte-QC
-- [[QC_Log]] — Abgenommene 3D-Modelle, Audit-Tabellen & Blender-5.3-Learnings (Asset #01: `Baby_TRex_Gardener` ✅ 9.5/10)
+- [[QC_Log]] — Abgenommene 3D-Modelle, Audit-Tabellen & Blender-5.3-Learnings (Asset #01: `Baby_TRex_Gardener` v6 Studio Master ✅ 10/10)
 - [[Roblox_Rig_And_Animation_Import_Guide]] — Schritt-für-Schritt-Anleitung für Rig-Import, 5 Animationen & `--!strict` Luau-Abspielen in Roblox Studio
 
-### 6. Laufendes Session-Wissen & Architektur
+### 6. Offizielle 2026 Roblox Studio Skills & Mega-Wissensdatenbank (13,04 GB!)
+- [[MOC_Official_Studio_Skills]] — Alle **15 offiziellen 2026 Roblox Studio AI-Skills** (live per MCP aus Studio geholt) + **6 offizielle 2026 `llms.txt` & Anti-Halluzinations-Feeds**
+- [[90_External_Knowledge_Base/MOC_External_Knowledge_Atlas|External Roblox, Luau & Blender Mega-Knowledge Atlas]] — Lokale **13,04 GB Offline-Wissensdatenbank (58 offizielle Quellen, 169.260 echte Dateien!)** inkl. komplettem `Roblox/creator-docs`, Live `Roblox-Client-Tracker`, lokalem Roblox Studio 2026 Engine-Dump, **Blender 5.3 Live Python API**, **Offiziellem Blender Reference Manual**, `Roblox/avatar`, `Roblox/resources`, `Roblox/cube`, `Roblox/FlashTex`, `Roblox/gear`, `luau-lang/luau` + RFCs, `Game Programming Patterns` & 30+ produktiven Roblox/Luau-Frameworks!
+
+### 7. Laufendes Session-Wissen & Architektur
 - [[Session_Log_2026-12-03]] — Alles, was wir in dieser Sitzung gelernt und aufgebaut haben
 - [[Architecture_Decisions]] — Unsere technischen & gestalterischen Entscheidungen (ADRs)
 
-### 7. Vorlagen
+### 8. Vorlagen
 - [[Template_System_Note]] | [[Template_Learning_Entry]] | [[Template_TikTok_Hook]]

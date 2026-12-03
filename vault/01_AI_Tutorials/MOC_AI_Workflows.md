@@ -15,11 +15,12 @@ Moderne Roblox-Entwicklung mit AI-Agents (wie Antigravity, Claude Code, Cursor o
 
 ---
 
-## Die 4 Kern-Guides in diesem Bereich
+## Die 5 Kern-Guides in diesem Bereich
 - [[Roblox_Studio_MCP_Guide]] — Wie AI-Agents live mit Roblox Studio kommunizieren (Native MCP + Community-MCPs)
 - [[Luau_Rules_For_AI_Agents]] — Vermeidung typischer AI-Fallen (Lua 5.1 Relikte, Memory Leaks, Client-Exploits)
 - [[Graphify_And_Obsidian_Workflow]] — Codebase & Wissen als Graph speichern statt Context Window zu fluten
 - [[AI_UI_And_Studio_Tools]] — Spezialisierte AI- & UI-Tools aus der `#robloxdev`-Szene (Lemonade AI, Framewisp, `roblox-optimum`)
+- [[Blender_5_3_Roblox_Pipeline_Cheatsheet]] — Verifizierte Blender 5.3 → Roblox Studio 3D/Baking/Rigging/FBX-Regeln
 
 ---
 

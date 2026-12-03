@@ -19,7 +19,7 @@ local ANIMATIONS: DinoAnimator.AnimationMap = {
 		priority = Enum.AnimationPriority.Idle,
 	},
 	Walk = {
-		id = "rbxassetid://0",
+		id = "rbxassetid://130161025084419",
 		looped = true,
 		priority = Enum.AnimationPriority.Movement,
 	},

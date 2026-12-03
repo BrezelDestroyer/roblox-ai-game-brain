@@ -6,17 +6,22 @@ Dieses Repository ist unser zentrales **Second Brain + Roblox-Spielprojekt**, au
 
 ```text
 RobloxGame/
-├── AGENTS.md                  # AI-for-AI Engineering Rules (Luau, MCP, Obsidian, Graphify)
-├── CLAUDE.md                  # Spiegel/Einstiegspunkt für Claude Code & MCP-Clients
-├── vault/                     # Vollständiger Obsidian Vault (einfach in Obsidian öffnen!)
-│   ├── 00_Home.md             # Master Dashboard & Map of Content
-│   ├── 01_AI_Tutorials/       # MCP, strikte Luau-Regeln für AI, Graphify & AI-Tools
-│   ├── 02_GitHub_Repos/       # Kuratierter Roblox Open-Source Tech-Stack
-│   ├── 03_TikTok_Trends/      # Verifizierter Live-TikTok-Scan (Dez 2026) & Playbook
-│   ├── 04_Game_Ideas/         # 5 konkrete, trend-basierte Spielkonzepte
-│   ├── 05_Session_Knowledge/  # Laufend wachsendes Session-Wissen & ADRs
-│   └── 99_Templates/          # Vorlagen für neue Systeme, Learnings & TikTok-Hooks
-└── game/                      # Roblox Rojo-Spielprojekt (startet nach Ideenwahl)
+├── AGENTS.md                        # AI-for-AI Engineering Rules (Luau 2026, Blender 5.3, MCP, Obsidian)
+├── CLAUDE.md                        # Spiegel/Einstiegspunkt für Claude Code & MCP-Clients
+├── assets/blender/                  # Prozedurale Blender-5.3-Skripte, 3D-Rigs, Texturen & Animationen
+├── scripts/                         # Automatisierte Mega-Vault Harvester & Blender-5.3 API-Dumper
+├── vault/                           # Vollständiger Obsidian Vault (einfach in Obsidian öffnen!)
+│   ├── 00_Home.md                   # Master Dashboard & Map of Content
+│   ├── 01_AI_Tutorials/             # MCP, strikte Luau-Regeln, Graphify, Blender-5.3-Cheatsheet
+│   ├── 02_GitHub_Repos/             # Kuratierter Roblox Open-Source Tech-Stack
+│   ├── 03_TikTok_Trends/            # Verifizierter Live-TikTok-Scan (Dez 2026) & Playbook
+│   ├── 04_Game_Ideas/               # 5 konkrete, trend-basierte Spielkonzepte
+│   ├── 05_Session_Knowledge/        # Laufend wachsendes Session-Wissen & ADRs
+│   ├── 06_Duo_Dino_Sanctuary/       # Aktives Spielprojekt: GDD, Art Direction, QC-Log & Import-Guide
+│   ├── 07_Official_Roblox_Skills/   # 15 offizielle 2026 Roblox Studio AI-Skills + llms.txt & Best-Practices
+│   ├── 90_External_Knowledge_Base/  # Lokaler 10+ GB Offline-Mega-Atlas (.gitignored, 100% in Obsidian!)
+│   └── 99_Templates/                # Vorlagen für neue Systeme, Learnings & TikTok-Hooks
+└── game/                            # Roblox Rojo-Spielprojekt (`--!strict` Luau)
 ```
 
 ## Schnellstart

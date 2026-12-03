@@ -13,17 +13,24 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 
 ---
 
-## Asset #01: `Baby_TRex_Gardener` — BESTANDEN (9.5 / 10, v4)
+## Asset #01: `Baby_TRex_Gardener` — STUDIO MASTER (10 / 10, v6)
 
 - **Ordner**: `assets/blender/01_baby_trex_gardener/`
 - **Exporte (Roblox Studio Ready)**:
-  - `Baby_TRex_Gardener.blend` (inkl. 3 gepackter Texturen)
-  - `Baby_TRex_Gardener.glb` (empfohlen für Roblox 3D Importer — eingebettete Materialien & Texturen)
-  - `Baby_TRex_Gardener.fbx` (`FBX_SCALE_UNITS`, `-Z Forward / Y Up`, eingebettete Texturen)
-- **Eingebackene Texturen (`textures/`)**:
-  - `Baby_TRex_Body_Albedo.png` (`1024×1024` — Pastell-Salbeigrün-Farbverlauf, gestreifter Buttercreme-Bauch, organische Dino-Flecken, weiche Bäckchen, dunkle Nasenlöcher & warmes AO)
-  - `Baby_TRex_Eyes_Albedo.png` (`512×512` — glänzende Espresso-zu-Honig-Bernstein-Iris)
-  - `Gardener_Hat_Albedo.png` (`512×512` — geflochtene Strohhut-Struktur mit warmem AO)
+  - `Baby_TRex_Gardener.blend` & `Baby_TRex_Gardener_Rigged.blend` (inkl. aller 10 gepackten 2×-supersampled Texturen)
+  - `Baby_TRex_Gardener_Rigged.fbx` & `.glb` (13 `Bone_*`-Knochen, max. 4 Bone-Weights/Vertex, **alle 10 MeshParts mit eigener gebackener PNG-Textur** → live im Roblox 3D Importer zu 100% originalgetreu importiert!)
+  - `animations/` — 5 separate 24-FPS Roblox-Animations-FBXs (`anim_01_Idle.fbx`, `anim_02_Walk.fbx`, `anim_03_Watering.fbx`, `anim_04_Happy_Jump.fbx`, `anim_05_Sleep.fbx`)
+  - `Baby_TRex_Gardener_Animations_Showcase.mp4` (960×720, 24 FPS H.264 — alle 5 Animationen inkl. live Bone-getracktem Wasserstrahl aus den 7 Messing-Brauselöchern)
+- **Eingebackene Texturen (`textures/` — alle 10 MeshParts abgedeckt, 2× Supersampling!)**:
+  - `Baby_TRex_Body_Albedo.png` (`2048→1024` — scharfe stilisierte Salbeigrün/Buttercreme-Kontur, Karamell-Bauch-Rillen, kräftige Dino-Flecken, klare Korall-Bäckchen, scharfe Nasenlöcher)
+  - `Gardener_Bandana_Albedo.png` (`1024→512` — gewebtes Korall-Stoffmuster)
+  - `Gardener_Hat_Albedo.png` (`1024→512` — geflochtenes warmes Stroh mit AO)
+  - `Gardener_HatTrim_Albedo.png` (`1024→512` — Korall-Hutband + nahtlos verwachsener 2-Blatt-Keimling)
+  - `WateringCan_Albedo.png` (`1024→512` — Salbei-Emaille + Creme-Deckel + Messing-Brausekopf)
+  - `Baby_TRex_Eyes_Albedo.png`, `Dino_EyeDetails_Albedo.png`, `Dino_DorsalPlates_Albedo.png`, `Dino_ClawsAndTeeth_Albedo.png`, `Bandana_Clasp_Albedo.png` (`512×512`)
+- **Live-Verifikation in Roblox Studio (Place `133461452170175`)**:
+  - Alle 10 `MeshPart`s im Workspace (`Workspace.Baby_TRex_Gardener`) mit eigenen `TextureID`s bestätigt!
+  - `Idle` (`rbxassetid://83549947039682`, 2.50 s, Looped) + `Walk` (`rbxassetid://130161025084419`, 1.00 s, Looped) live im Playtest verifiziert!
 
 ### Iterations-Historie (Warum unsere strenge QC unverzichtbar ist!)
 
@@ -78,3 +85,5 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
    - Alle `MeshPart`s mit **reinen Blender-Flat-Materialien ohne PNG-Textur** (`WateringCan`, `Gardener_Bandana`, `Gardener_HatTrim`, `Dino_DorsalPlates`) importierten im Roblox 3D Importer zunächst **grau** (weil Roblox für untexturierte Multi-Materialien eine leere graue `SurfaceAppearance` anlegt).
    - **Pflicht-Standard ab Asset #02**: Ab sofort bekommt **JEDES** Blender-MeshPart (besonders mehrfarbige Props!) eine **sauber eingebackene PNG-Albedo-Textur (`512×512` oder `1024×1024`)**, damit es zu 100% originalgetreu ohne Nachfärben in Roblox Studio ankommt!
 9. **Live Roblox Studio SkinnedMesh Anchoring-Regel**: Bei Custom-Rigs mit `RootPart` + `Bone_*` muss **`RootPart.Anchored = true`** (für stehende NPCs/Pets) und alle geskinnten `MeshPart`s **`Anchored = false`** sein — sonst kippt das Model beim Playtest um oder blockiert die `Motor6D`-Bewegung!
+10. **2× Supersampling & scharfe Übergänge gegen „verwaschene Texturen“**: Prozedurale Charakter-Texturen immer in doppelter Auflösung backen (`2048→1024` Body, `1024→512` Props), anschließend mit Lanczos/Bicubic herunterskalieren und in Shadern knackige stilisierte Ramp-Übergänge (`softness <= 0.03`) statt breiter Airbrush-Übergänge nutzen.
+11. **Windows-Defender-sicherer Animations-FBX-Export**: Auf Animations-Only-FBXs immer `path_mode='AUTO', embed_textures=False` setzen — sonst legt `path_mode='COPY'` redundante `.fbm`-Ordner an, die unter Windows zu `OSError: [Errno 22]` beim schnellen Batch-Export führen können.

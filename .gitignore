@@ -22,6 +22,9 @@ __pycache__/
 *.pyc
 .graphify-cache/
 
+# Large local external Roblox knowledge mirror inside Obsidian Vault (kept out of GitHub 2GB limit & Graphify node budget; 100% searchable in Obsidian!)
+vault/90_External_Knowledge_Base/
+
 # Blender auto-backups
 *.blend1
 *.blend2

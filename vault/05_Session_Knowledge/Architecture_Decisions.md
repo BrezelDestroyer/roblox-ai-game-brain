@@ -28,3 +28,20 @@ Verwandte Notizen: [[00_Home]], [[Session_Log_2026-12-03]], [[MOC_GitHub_Repos]]
 - **Entscheidung**: Wir bauen **Idee 5: [[Idea_5_Cozy_Prehistoric_Duo_Farm|DUO DINO SANCTUARY]]** (2-Spieler Cozy Urzeit-Farm mit Baby-Dinos, Offline-Wachstum & Wetter-Mutationen).
 - **Produktionsreihenfolge**: **Art-First in Blender 5.3** — wir erstellen zuerst alle Kern-3D-Modelle **einzeln nacheinander** mit mehrstufiger visueller & technischer Qualitätskontrolle ([[Art_Direction_And_Blender_QC]]), bevor wir das Rojo-Gameplay-Coding starten.
 - **Details**: [[GDD_And_Colleague_Pitch]] & [[Art_Direction_And_Blender_QC]].
+
+## ADR-004: Zwei-Schichten Obsidian Mega-Vault (GitHub/Graphify + Lokaler 10+ GB Offline-Atlas)
+- **Status**: Beschlossen & umgesetzt (03.12.2026)
+- **Entscheidung**:
+  1. **Kuratiertes Projekt-Wissen (`vault/00_Home.md` bis `07_Official_Roblox_Skills/`)** + eigener Spielcode (`game/`) + Blender-Skripte (`assets/blender/`) liegen in **GitHub** (`l6333831-tech/roblox-ai-game-brain`) und werden automatisch von **Graphify Pro** indiziert.
+  2. **Lokale Mega-Wissensdatenbank (`vault/90_External_Knowledge_Base/`)** liegt in `.gitignore` (respektiert GitHubs 2-GB-Limit & Graphify-Node-Budget), bleibt in **Obsidian** aber zu 100 % offline über `Ctrl+Shift+F` durchsuchbar (während `graph.json` sie per `-path:90_External_Knowledge_Base` aus der visuellen Graph View ausblendet, damit der Graph blitzschnell bleibt).
+- **Quellen**: Komplette offizielle `Roblox/creator-docs`, Live `Roblox-Client-Tracker`, lokales Roblox Studio 2026 Engine-Dump (`api_docs` + `LuaPackages`), Blender 5.3 Live `bpy` Python API, Offizielles Blender Reference Manual, `Roblox/avatar`, `Roblox/resources`, `Roblox/cube`, `Roblox/FlashTex`, `luau-lang/luau` + RFCs und 40+ produktive Roblox/Luau-Frameworks.
+
+## ADR-005: Native Late-2026 Roblox Engine APIs für DUO DINO SANCTUARY
+- **Status**: Beschlossen (03.12.2026, auf Basis von [[Official_LLMS_Indexes/roblox_ai_best_practices_2026|Roblox 2026 AI Agent Best Practices]])
+- **Entscheidung**: Beim Start der Luau-MVP-Phase nutzen wir konsequent die aktuellen 2026er Roblox-Standard-APIs statt veralteter Legacy-Patterns:
+  - **Automatisches Duo-Farm-Pairing**: `Player.PartyId` + `SocialService:GetPlayersByPartyId()` (Freunde in einer Roblox Party landen automatisch auf derselben 2-Spieler-Farm!).
+  - **Regelkonforme Dino-Eier & Trading**: `PolicyService:GetPolicyInfoForPlayerAsync()` (`ArePaidRandomItemsRestricted`, `IsPaidItemTradingAllowed`) + exakte Prozent-Chancen (Summe 100 %) vor jedem Robux-Egg-Kauf.
+  - **Sichere Dino-Namen & Farm-Schilder**: Server-seitiges `TextService:FilterStringAsync()` + `GetNonChatStringForBroadcastAsync()` mit strengem Rate-Limit (max. 1 Eingabe / 60 s / Spieler).
+  - **Cozy UI & Cross-Platform**: Natives **UI Styling** (`StyleSheet`, `StyleRule`, `StyleLink`, `SetPropertyTransitions`), **`InputContext`/`InputAction`/`InputBinding`** (statt `ContextActionService`) und `UserInputService.PreferredInput`.
+  - **Spatial Cozy Audio**: Moderne **Audio API** (`AudioPlayer` → `Wire` → `AudioEmitter` / `AudioDeviceOutput`).
+  - **DSGVO / RTBF-sichere DataStore-Keys**: Festes `User_{UserId}`-Schema inkl. `{player.UserId}`-Metadaten in `ProfileStore` + natives `OrderedDataStore` für Friends/Global Platform Leaderboards.

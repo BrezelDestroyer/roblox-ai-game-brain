@@ -13,9 +13,20 @@ Verwandte Notizen: [[QC_Log]], [[Art_Direction_And_Blender_QC]], [[Roblox_Studio
 
 ---
 
-## Warum ich es (noch) nicht direkt per Studio MCP importiere
-In dieser Sitzung ist aktuell noch **kein Roblox Studio MCP-Server** an mich angebunden. Außerdem erfordert der Import von lokalen `.fbx`-Dateien + das **Publish to Roblox** von Animationen (Asset-ID-Upload auf deinen Roblox-Account) ohnehin einmalig dein Roblox-Studio-Login.
-- *Optional für später*: Wenn du in Roblox Studio unter **File → Studio Settings → Assistant → MCP Servers** → **Enable Studio as MCP server** aktivierst (siehe [[Roblox_Studio_MCP_Guide]]) und den MCP-Server in deiner IDE verbindest, kann ich danach direkt Live-Scripts, Hierarchien und Playtests in deinem offenen Studio steuern!
+## Live Roblox Studio MCP Status (AKTIV!)
+Der native **Roblox Studio MCP-Server** ist live mit Place `133461452170175` verbunden!
+- Das neue **v6 Studio Master**-Modell (`Workspace.Baby_TRex_Gardener`) ist inklusive aller 10 gebackenen Texturen sauber aufgestellt (`Root=(9, 0, 0)`, `bottomY=0.000`).
+- `ReplicatedStorage.DinoAnimator` und `Workspace.Baby_TRex_Gardener.DinoAnimationPlayer` werden direkt per MCP aktualisiert — du musst neue Animationen nur noch im Animation Editor importieren, **Publish to Roblox** klicken und uns die ID schicken!
+
+### Live-Status der 5 Animations-IDs (`Baby_TRex_Gardener`)
+
+| Animation | Asset-ID | Status in Studio |
+|---|---|---|
+| `Idle` | `rbxassetid://83549947039682` | ✅ Live verifiziert (2.50 s, Looped) |
+| `Walk` | `rbxassetid://130161025084419` | ✅ Live verifiziert (1.00 s, Looped) |
+| `Watering` | *(noch offen)* | ⏳ Warten auf Publish-ID |
+| `Happy_Jump` | *(noch offen)* | ⏳ Warten auf Publish-ID |
+| `Sleep` | *(noch offen)* | ⏳ Warten auf Publish-ID |
 
 ---
 

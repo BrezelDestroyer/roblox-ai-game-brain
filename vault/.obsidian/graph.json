@@ -1,6 +1,6 @@
 {
   "collapse-filter": false,
-  "search": "",
+  "search": "-path:90_External_Knowledge_Base",
   "showTags": true,
   "showAttachments": false,
   "hideUnresolved": false,
@@ -9,23 +9,52 @@
   "colorGroups": [
     {
       "query": "path:01_AI_Tutorials",
-      "color": { "a": 1, "rgb": 5814783 }
+      "color": {
+        "a": 1,
+        "rgb": 5814783
+      }
     },
     {
       "query": "path:02_GitHub_Repos",
-      "color": { "a": 1, "rgb": 52224 }
+      "color": {
+        "a": 1,
+        "rgb": 52224
+      }
     },
     {
       "query": "path:03_TikTok_Trends",
-      "color": { "a": 1, "rgb": 16729156 }
+      "color": {
+        "a": 1,
+        "rgb": 16729156
+      }
     },
     {
       "query": "path:04_Game_Ideas",
-      "color": { "a": 1, "rgb": 16761095 }
+      "color": {
+        "a": 1,
+        "rgb": 16761095
+      }
     },
     {
       "query": "path:05_Session_Knowledge",
-      "color": { "a": 1, "rgb": 11558399 }
+      "color": {
+        "a": 1,
+        "rgb": 11558399
+      }
+    },
+    {
+      "query": "path:06_Duo_Dino_Sanctuary",
+      "color": {
+        "a": 1,
+        "rgb": 1752220
+      }
+    },
+    {
+      "query": "path:07_Official_Roblox_Skills",
+      "color": {
+        "a": 1,
+        "rgb": 16744192
+      }
     }
   ],
   "collapse-display": false,
@@ -38,6 +67,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 220,
-  "scale": 1,
+  "scale": 0.030182895067324154,
   "close": false
 }

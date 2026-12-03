@@ -23,7 +23,17 @@ Read this file before writing or modifying any code or documentation in this rep
    - Use colon syntax (`obj:Method()`) for Luau fastcalls; keep metatables flat.
    - Use `--!native` selectively on math/physics-heavy hot modules only, never blindly on all scripts.
    - Avoid per-frame table/closure allocations inside `RunService.Heartbeat` / `RenderStepped`; use object pooling for projectiles/VFX and `UnreliableRemoteEvent` for high-frequency cosmetic replication.
+7. **2026 Roblox Engine & Compliance Standards** (see `vault/07_Official_Roblox_Skills/`):
+   - **Paid Random Items (Eggs/Crates)**: Always `pcall(PolicyService:GetPolicyInfoForPlayerAsync(player))` (`ArePaidRandomItemsRestricted`, `IsPaidItemTradingAllowed`) and display exact % odds summing to 100% before purchase.
+   - **Non-Chat User Text (Pet Names / Signs)**: Always filter server-side via `TextService:FilterStringAsync` + `GetNonChatStringForBroadcastAsync()` with a strict 1 submission / 60s / player rate limit.
+   - **Modern Platform APIs**: Prefer `InputContext`/`InputAction`/`InputBinding` (not `ContextActionService`), `UserInputService.PreferredInput`, `StyleSheet`/`StyleRule`/`StyleLink`, `AudioPlayer`/`Wire`/`AudioEmitter`, `Player.PartyId` for Duo pairing, and `User_{UserId}` DataStore keys for RTBF compliance.
 
-## 3. Knowledge Base & Graphify Workflow
-- Before scanning many files blindly, consult `vault/00_Home.md` or query the Graphify knowledge graph (`graphify query "..."` / Graphify MCP) if available.
+## 3. Blender 5.3 → Roblox 3D Asset Standards
+- Consult `vault/01_AI_Tutorials/Blender_5_3_Roblox_Pipeline_Cheatsheet.md` before generating/editing 3D assets.
+- Build **one 3D asset at a time** with automated mesh audit (`0` non-manifold edges, `0` zero-area faces, `MIN Z = 0.0000`) + multi-angle visual QC.
+- Bake **2× supersampled PNG Albedo textures** for EVERY `MeshPart` (never rely on untextured Blender multi-materials).
+- Use `Bone_*` prefixes (never colliding with MeshPart names), max 4 normalized bone weights/vertex, and `path_mode='AUTO', embed_textures=False` on animation-only FBXs.
+
+## 4. Knowledge Base & Graphify Workflow
+- Before scanning many files blindly, consult `vault/00_Home.md`, `vault/07_Official_Roblox_Skills/MOC_Official_Studio_Skills.md`, or the local offline Mega-Atlas (`vault/90_External_Knowledge_Base/MOC_External_Knowledge_Atlas.md`, gitignored) / Graphify Pro.
 - After solving a non-trivial bug, completing a system, or making an architecture decision, update `vault/05_Session_Knowledge/` and link related notes via `[[wikilinks]]`, then commit to Git so Graphify Cloud / local Graphify stays synced.
