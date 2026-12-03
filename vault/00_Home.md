@@ -54,6 +54,7 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 - [[GDD_And_Colleague_Pitch]] — Spielübersicht, Core Loop & fertiger Pitch für Kollegen
 - [[Art_Direction_And_Blender_QC]] — Style-Guide (Stud vs. Neo-Stud Hybrid), Blender 5.3 Pipeline & 6-Punkte-QC
 - [[QC_Log]] — Abgenommene 3D-Modelle, Audit-Tabellen & Blender-5.3-Learnings (Asset #01: `Baby_TRex_Gardener` ✅ 9.5/10)
+- [[Roblox_Rig_And_Animation_Import_Guide]] — Schritt-für-Schritt-Anleitung für Rig-Import, 5 Animationen & `--!strict` Luau-Abspielen in Roblox Studio
 
 ### 6. Laufendes Session-Wissen & Architektur
 - [[Session_Log_2026-12-03]] — Alles, was wir in dieser Sitzung gelernt und aufgebaut haben

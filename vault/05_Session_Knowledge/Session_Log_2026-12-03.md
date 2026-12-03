@@ -45,6 +45,7 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
 - Eigenes privates GitHub-Repository erstellt: `https://github.com/l6333831-tech/roblox-ai-game-brain` (verknüpft mit **Graphify Pro Workspace**: `https://app.graphify.com/luca-s-workspace` — aktiv indiziert!).
 - Spielentscheidung getroffen: **Idee 5 — DUO DINO SANCTUARY** ([[GDD_And_Colleague_Pitch]]) im **Cozy Neo-Stud Hybrid**-Style ([[Art_Direction_And_Blender_QC]]).
 - **Asset #01 (`Baby_TRex_Gardener`)** über 4 strenge Blender-5.3-QC-Iterationen (v1 → v4) zur Studio-Master-Qualität (9.5/10, 0 Non-Manifold-Kanten, 3 gebackene PNG-Texturen, `.blend`/`.glb`/`.fbx`) poliert → vollständige Doku & 7 wiederverwendbare Blender-Learnings in [[QC_Log]]!
+- **Rigging & 5 Animationen (`Baby_TRex_Gardener`)**: 13-Bone Roblox-Rig (`Bone_*`-Prefix, max. 4 Bone-Weights/Vertex) + 5 Animationen (`Idle`, `Walk`, `Watering`, `Happy_Jump`, `Sleep`) als einzelne Roblox-FBXs, `Baby_TRex_Gardener_Rigged.fbx`/`.glb`, fertiger H.264-MP4-Showcase (`Baby_TRex_Gardener_Animations_Showcase.mp4`), `--!strict` Luau `DinoAnimator.luau` + Studio-Import-Guide in [[Roblox_Rig_And_Animation_Import_Guide]]!
 
 ## Nächste Schritte (Offen)
 - [x] Remote-GitHub-Repo erstellen (`l6333831-tech/roblox-ai-game-brain`)

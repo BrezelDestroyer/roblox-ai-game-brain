@@ -1,0 +1,83 @@
+---
+title: Roblox Studio Import & Animation Guide — Baby_TRex_Gardener
+type: guide
+tags: [roblox-studio, fbx, animation, skinned-mesh, luau, duo-dino-sanctuary, mcp]
+created: 2026-12-03
+---
+
+# Roblox Studio Import & Animation Guide (`Baby_TRex_Gardener`)
+
+Komplette Schritt-für-Schritt-Anleitung, um unser geriggtes Blender-Modell und alle **5 Animationen** (`Idle`, `Walk`, `Watering`, `Happy_Jump`, `Sleep`) sauber in **Roblox Studio** zu importieren und per `--!strict` Luau abzuspielen.
+
+Verwandte Notizen: [[QC_Log]], [[Art_Direction_And_Blender_QC]], [[Roblox_Studio_MCP_Guide]], [[Luau_Rules_For_AI_Agents]]
+
+---
+
+## Warum ich es (noch) nicht direkt per Studio MCP importiere
+In dieser Sitzung ist aktuell noch **kein Roblox Studio MCP-Server** an mich angebunden. Außerdem erfordert der Import von lokalen `.fbx`-Dateien + das **Publish to Roblox** von Animationen (Asset-ID-Upload auf deinen Roblox-Account) ohnehin einmalig dein Roblox-Studio-Login.
+- *Optional für später*: Wenn du in Roblox Studio unter **File → Studio Settings → Assistant → MCP Servers** → **Enable Studio as MCP server** aktivierst (siehe [[Roblox_Studio_MCP_Guide]]) und den MCP-Server in deiner IDE verbindest, kann ich danach direkt Live-Scripts, Hierarchien und Playtests in deinem offenen Studio steuern!
+
+---
+
+## Teil 1: Das geriggte 3D-Modell in Roblox Studio importieren
+
+1. Öffne **Roblox Studio** und dein Projekt (z. B. Baseplate).
+2. Gehe oben im Menü auf den Tab **Avatar** (oder **Home**) → klicke **Import 3D**.
+3. Wähle unsere geriggte Datei aus:
+   `c:\Users\Shadow\Downloads\RobloxGame\assets\blender\01_baby_trex_gardener\Baby_TRex_Gardener_Rigged.fbx`
+   *(Alternative mit eingebetteten Texturen: `Baby_TRex_Gardener_Rigged.glb`)*
+4. Prüfe im **3D Importer**-Vorschaufenster:
+   - **Rig Type**: `Custom` (alle 13 Bones heißen sauber `Bone_Root`, `Bone_Pelvis`, `Bone_Torso`, `Bone_Head`, `Bone_Hat`, `Bone_WateringCan`, … — kein Namenskonflikt mit den MeshParts!)
+   - **File Scale**: `Studs` (bzw. Standard `1:1` → der Baby-T-Rex ist exakt ~2,8 Studs hoch, perfekt neben einem 5,5-Stud-Spieler!)
+   - **Import as Model**: ✅ AN | **Merge Meshes**: ❌ AUS (damit alle 10 sauber benannten Sub-Meshes & 3 Texturen getrennt bleiben!)
+5. Klicke **Import** → Im **Explorer** unter `Workspace` erscheint dein Model **`Baby_TRex_Gardener`** inklusive aller 10 `MeshPart`s, `Bone`s und Texturen!
+6. **Wichtig für Custom Pets (kein Humanoid!)**:
+   - Prüfe im Explorer unter `Baby_TRex_Gardener`, ob bereits ein **`AnimationController`** existiert.
+   - Falls nicht: Rechtsklick auf `Baby_TRex_Gardener` → **Insert Object** → **`AnimationController`**.
+   - Rechtsklick auf `AnimationController` → **Insert Object** → **`Animator`** *(Pflicht! Ohne `Animator`-Child lassen sich keine Tracks abspielen!)*.
+   - Setze bei allen `MeshPart`s im Model **`Anchored = false`** — nur das Root-Part (oder `PrimaryPart`, falls dein Dino im Test still stehen soll) auf `Anchored = true`!
+
+---
+
+## Teil 2: Alle 5 Animationen importieren & veröffentlichen
+
+Unsere 5 einzelnen Animations-FBX-Dateien liegen bereit in:
+`c:\Users\Shadow\Downloads\RobloxGame\assets\blender\01_baby_trex_gardener\animations\`
+
+| Datei | Animation | Länge (24 FPS) | Looping in Studio | Empfohlene Priority |
+|---|---|---|---|---|
+| `anim_01_Idle.fbx` | `Idle` (Atmen + neugieriges Kopfnicken + Schwanzwedeln) | 2,5 s (60 Fr.) | ✅ **AN** | `Idle` |
+| `anim_02_Walk.fbx` | `Walk` (Bouncy Baby-Dino-Watschelgang) | 1,0 s (24 Fr.) | ✅ **AN** | `Movement` |
+| `anim_03_Watering.fbx` | `Watering` (Gießkanne kippen + aufgeregtes Wedeln) | 3,0 s (72 Fr.) | ✅ **AN** | `Action` |
+| `anim_04_Happy_Jump.fbx` | `Happy_Jump` (Freudensprung + Hut-Bounce) | 2,0 s (48 Fr.) | ❌ **AUS** | `Action2` |
+| `anim_05_Sleep.fbx` | `Sleep` (Gemütliches Nickerchen mit tiefem Atmen) | 3,0 s (72 Fr.) | ✅ **AN** | `Idle` |
+
+### Schritt-für-Schritt im Animation Editor (jeweils 15 Sekunden pro Clip):
+1. Gehe oben auf den Tab **Avatar** → klicke **Animation Editor**.
+2. Klicke im 3D-Viewport auf deinen importierten **`Baby_TRex_Gardener`** (vergib beim ersten Mal z. B. den Namen `Idle`).
+3. Klicke oben links im Animation-Editor-Fenster auf die drei Punkte **`...`** → **Import** → **From FBX Animation**.
+4. Wähle z. B. `anim_01_Idle.fbx` aus → alle Keyframes laden sofort auf die 13 Bones!
+5. Klicke auf das **Loop-Symbol** (🔁) gemäß Tabelle oben (AN bei `Idle`, `Walk`, `Watering`, `Sleep`; AUS bei `Happy_Jump`) und drücke **Play** (▶) zum Prüfen!
+6. Klicke oben links auf **`...`** → **Publish to Roblox** → Titel vergeben (z. B. `BabyTRex_Idle`) → **Submit**.
+7. **Kopiere die angezeigte Asset-ID** (z. B. `1234567890123`)!
+8. Wiederhole Schritte 3–7 für `anim_02_Walk.fbx`, `anim_03_Watering.fbx`, `anim_04_Happy_Jump.fbx` und `anim_05_Sleep.fbx`.
+
+---
+
+## Teil 3: Animationen in Roblox Studio abspielen (Copy-Paste `--!strict` Luau)
+
+Wir haben dir bereits fertigen, strikt typisierten Produktionscode im Repo abgelegt:
+- Wiederverwendbares Modul: `game/src/shared/DinoAnimator.luau`
+- Sofort-Testscript für Studio: `game/src/server/DinoAnimationDemo.server.luau`
+
+### Schnelltest direkt in Roblox Studio (ohne Rojo):
+1. Erstelle im Explorer ein **`ModuleScript`** in `ReplicatedStorage`, nenne es **`DinoAnimator`** und kopiere den Code aus `game/src/shared/DinoAnimator.luau` hinein.
+2. Erstelle ein **`Script`** direkt in deinem `Workspace.Baby_TRex_Gardener`, kopiere den Code aus `game/src/server/DinoAnimationDemo.server.luau` hinein und trage oben deine 5 kopierten `rbxassetid://...` IDs ein.
+3. Drücke **F5 (Play)** — dein Baby-T-Rex spielt jetzt live alle 5 Animationen mit sanftem Cross-Fade hintereinander ab!
+
+---
+
+## Teil 4: Blender 5.3 Technical Learnings (für unseren Knowledge Graph)
+- **Roblox Bone-Naming-Regel**: Knochen dürfen **niemals** denselben Namen wie ein `MeshPart` haben → wir nutzen konsequent `Bone_*` (`Bone_Root`, `Bone_Pelvis`, `Bone_WateringCan` …).
+- **Max 4 Bone-Influences pro Vertex**: Unser Python-Laplacian-Weight-Smoother normalisiert jeden Vertex automatisch auf maximal 4 Bones (100% kompatibel mit Roblox GPU-Skinning).
+- **Blender 5.3 Slotted Actions & Video-Export**: In Blender 5.x haben Actions `action.slots` statt `action.fcurves`, und für H.264-MP4-Rendering muss `scene.render.image_settings.media_type = 'VIDEO'` vor `file_format = 'FFMPEG'` gesetzt werden.
