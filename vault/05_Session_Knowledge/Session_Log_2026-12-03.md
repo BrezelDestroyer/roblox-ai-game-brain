@@ -82,6 +82,10 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
 
 - **100 % Blender Map-Overhaul gestartet (eins nach dem anderen!) — Asset #05 (`Prehistoric_Mesa_Cliff` v3 Studio Master — 10/10)** in Blender 5.3 gebaut (ersetzt alle **22** kahlen Zylinder-Berge & Wasserfall-Kliffs rund ums Tal!): asymmetrischer 3-Terrassen-Sandstein-Monolith (`Cliff_SculptedRock`), überhängende Moos-Kappen (`Cliff_LushMossCaps`) im exakten `Sanctuary_Cozy_Tree`-Grün & fels-anliegende Urzeit-Ranken, Bernstein-Kristalle + bemooste Randsteine (`Cliff_CozyAccents`) — über 3 QC-Runden (v1→v2→v3) auf **`9.160` Tris | `0` Non-Manifold | `MIN Z = 0.0000` | `3/3` FBX Round-Trip** poliert → [[QC_Log]].
 
+- **360°-Voll-Audit der Live-Map (Place v26, 12 Kamera-Winkel + Geometrie-/Raycast-Check)**:
+  - **5 Kritische Bugs gefunden**: (1) Schwebende braune `WaterfallUpperPool`-Scheibe + in den Himmel ragender Cyan-Wasserfallblock + schwebende Neon-Kristalle, (2) Plaza-Wegweiser-Pfosten schneidet Text durch + falsche Pfeile auf Rückseite, (3) `23×` schwebende & `9×` eingegrabene Brücken-Laternen + Plaza-Laternenarm sticht in `Sanctuary_Cozy_Tree`, (4) `SharedDuoBridge` clippt in alle `GrowPlot`-Ecken & `Stud_Farm_Plot` blockiert Durchgang, (5) `12×` `PrehistoricFern` `-1.76` versunken & `4×` Plaza-Büsche im Baumstamm verschluckt.
+  - **88,3 % Studio-Klötze (`2.628` Parts vs. `348` Blender-MeshParts)** erzeugen den harten Stilbruch gegen unsere 10/10 Blender-Assets (`Baby_TRex_Gardener`, `Sanctuary_Cozy_Tree`, `Prehistoric_Mesa_Cliff`, `Prehistoric_Egg_Nest`, `Stud_Farm_Plot`).
+
 ## Nächste Schritte (Offen — 100 % Blender Map-Overhaul, eins nach dem anderen!)
 - [x] **Asset #01–#04**: `Baby_TRex_Gardener` v6 + `Stud_Farm_Plot` v3 + `Grow_Garden_Plot` v1 + `Prehistoric_Egg_Nest` v2 + `Sanctuary_Cozy_Tree` v2 (78/78 live in Place Version 24 ✅)
 - [x] **Map-Overhaul #1 — Asset #05 (`Prehistoric_Mesa_Cliff` v3 — 10/10 ✅)**: **LIVE in Place Version 26 ausgerollt** — alle **22 / 22** Kliff-Zylinder ersetzt + alle **54 / 54** Kliff-Bäume per Plateau-Raycast neu verankert (**78/78** Bäume 100 % bodenfest)!
