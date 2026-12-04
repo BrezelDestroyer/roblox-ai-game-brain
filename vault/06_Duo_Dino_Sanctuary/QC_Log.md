@@ -156,6 +156,22 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 
 ---
 
+## Asset #04: `Sanctuary_Cozy_Tree` — STUDIO MASTER (10 / 10, v2)
+
+- **Ordner**: `assets/blender/04_sanctuary_cozy_tree/`
+- **Exporte (Roblox Studio Ready — FBX Round-Trip verifiziert ✅)**:
+  - `Sanctuary_Cozy_Tree.blend` (alle 3 2×-supersampled Texturen gepackt)
+  - `Sanctuary_Cozy_Tree.fbx` (`3/3` MeshParts mit eingebetteter PNG-Textur, `MIN Z = 0.0000`) & `Sanctuary_Cozy_Tree.glb`
+  - `build_sanctuary_cozy_tree.py`
+- **Warum er die Studio-Platzhalter-Bäume komplett ersetzt**:
+  - `Tree_SculptedTrunk` (`2.186` Tris): Nahtlos Voxel-gesculpteter + QuadriFlow-retopo'ter Stamm mit 5 geschwungenen Wurzeln (`MIN Z = 0.0000`), Astgabeln, Moos-Ansätzen & handbemalter Honig-Karamell-Rinde (`2048→1024`).
+  - `Tree_LushCanopy` (`2.482` Tris): Gesculptete, wolkig-wellige Laubkrone (keine glatten Kugeln!) mit Smaragd-Unterseite → sonnigem Limetten-Top + stilisierten Blatt-Akzenten (`2048→1024`).
+  - `Tree_CozyAccents` (`3.348` Tris): 6 frei hängende goldene Bernstein-Früchte an grünen Stielen, 2-Blatt-Keimling fest im Seitenast, 3 korallfarbene Wurzel-Pilze & Sandstein-Kiesel (`1024→512`).
+- **Iterations-Historie**:
+  - **v1 → v2**: Schwebenden Ast-Keimling (durch Voxel-Smooth) fest im kräftigeren Seitenast verankert, `MIN Z = -0.16` an den Pilzen auf exakt `0.0000` geklemmt, alle 6 Bernstein-Früchte frei unter das Laub gehängt, Pilzkappen auf 16 Segmente geglättet & Kiesel frei zwischen den Wurzeln platziert (`8.016` Tris | `0` Non-Manifold | `0` Zero-Area | `10.70 × 9.07 × 12.62` Studs | Side-by-Side Match neben `Baby_TRex_Gardener` v6 in `qc_renders/05_style_match_trex_v2.png` ✅).
+
+---
+
 ## Wiederverwendbare Blender-5.3-Learnings (für Assets #02–#08!)
 
 1. **Stud-Regel gegen „Lego-Look“**: Niemals runde Stud-Scheiben auf organische Tiere kleben! **Organische Dinos** bleiben weich gesculptet & liebevoll bemalt (Pixar/Nintendo-Qualität); **klassische Roblox Studs** gehören sauber & bewusst auf Welt-Architektur & Farm-Props (`Stud_Farm_Plot`, `Duo_Wooden_Bridge`, `Prehistoric_Egg_Nest`-Sockel, Zäune, Kisten).

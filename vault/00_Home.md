@@ -59,7 +59,7 @@ Dieser Vault dient als persistentes „Second Brain“ für Mensch **und** AI-Co
 ### 5. Aktives Spielprojekt: DUO DINO SANCTUARY
 - [[GDD_And_Colleague_Pitch]] — Spielübersicht, Core Loop & fertiger Pitch für Kollegen
 - [[Art_Direction_And_Blender_QC]] — Style-Guide (Stud vs. Neo-Stud Hybrid), Blender 5.3 Pipeline & 6-Punkte-QC
-- [[QC_Log]] — Abgenommene 3D-Modelle, Audit-Tabellen & Blender-5.3-Learnings (Asset #01: `Baby_TRex_Gardener` v6 ✅ 10/10 · Asset #02: `Stud_Farm_Plot` v3 ✅ 9.9/10 · Asset #03: `Prehistoric_Egg_Nest` v2 ✅ 10/10)
+- [[QC_Log]] — Abgenommene 3D-Modelle, Audit-Tabellen & Blender-5.3-Learnings (Asset #01: `Baby_TRex_Gardener` v6 ✅ 10/10 · Asset #02/02B: `Stud_Farm_Plot` & `Grow_Garden_Plot` ✅ · Asset #03: `Prehistoric_Egg_Nest` v2 ✅ 10/10 · Asset #04: `Sanctuary_Cozy_Tree` v2 ✅ 10/10)
 - [[Roblox_Rig_And_Animation_Import_Guide]] — Schritt-für-Schritt-Anleitung für Rig-Import, 5 Animationen & `--!strict` Luau-Abspielen in Roblox Studio
 
 ### 6. Mapbau, Level-Design & Environment Art (+2,87 GB Mega-Pack!)

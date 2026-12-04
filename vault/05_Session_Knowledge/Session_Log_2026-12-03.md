@@ -76,6 +76,8 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
   - **Live 4-Wetter-Lighting-System (`--!strict` + Zero-Trust Server Authority + 2026 UI Styling)**: `game/src/shared/SanctuaryWeatherConfig.luau`, `game/src/server/SanctuaryWeatherService.server.luau`, `game/src/client/SanctuaryWeatherPanel.client.luau` — schaltet live zwischen `SunnyMeadow` (`1×`), `AmberDawn` (`2×`), `MeteorTwilight` (`4×`) & `AuroraNight` (`6×`) inkl. dynamischem Totem-Kristall & `48` Laternen!
   - **Wichtiges Studio-Lighting-Learning**: Bei hellen Cozy-Pastell-Plazas in Roblox immer `Lighting.Brightness <= 1.7`, `ExposureCompensation ≈ -0.22`, `Bloom.Threshold >= 2.1` und Tages-Laternen auf `Brightness ≈ 0.45` setzen (erst bei Twilight/Night hochdrehen!) — verhindert 100 % überstrahlte weiße Flächen!
 
+- **Asset #04 (`Sanctuary_Cozy_Tree` v2 Studio Master — 10/10)** in Blender 5.3 gebaut (ersetzt die vorläufigen Studio-Kugel-Bäume!): nahtlos Voxel+QuadriFlow-gesculpteter Stamm mit 5 Wurzeln & Moos, wolkig-wellige gesculptete Laubkrone, 6 frei hängende Bernstein-Früchte, 2-Blatt-Keimling am Seitenast & korallfarbene Wurzel-Pilze (`8.016` Tris, `0` Non-Manifold, `MIN Z = 0.0000`, `3/3` eingebettete 2×-PNGs im FBX-Roundtrip-Test verifiziert ✅) → [[QC_Log]].
+
 ## Nächste Schritte (Offen)
 - [x] Remote-GitHub-Repo erstellen (`l6333831-tech/roblox-ai-game-brain`)
 - [x] Repo pushen & in `https://app.graphify.com/luca-s-workspace` über die Graphify GitHub App verbinden & indizieren
