@@ -103,7 +103,20 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 | `Plot_CozyDetails` | 1.644 | 874 | 0 | 0 | `Plot_CozyDetails_Albedo.png` (`512²`) |
 | **GESAMT** | **6.800** | **3.642** | **0** | **0** | **4 / 4 (100 %)** |
 
-- **Maße in Roblox Studs**: `6.0 × 6.0` Studs exakter Holzrahmen (`6.702 × 6.739 × 1.485` Studs inkl. Außen-Moos/Kiesel/Gartenfahne) · **`MIN Z = 0.0000`**
+- **Maße in Roblox Studs**: `6.0 × 6.0` Studs exakter Holzrahmen (`6.702 × 6.739 × 1.485` Studs inkl. Außen-Moos/Kiesel/Gartenfahne) · **`MIN Z = 0.0000`** *(Rolle im Spiel: **Starter-/Co-op-Bonus-Beet** z. B. auf der gemeinsamen Duo-Brücke!)*
+
+---
+
+## Asset #02B: `Grow_Garden_Plot` (18×12 Grow-a-Garden Hauptfeld) — STUDIO MASTER (9.8 / 10, v1)
+
+- **Ordner**: `assets/blender/02b_grow_garden_plot/`
+- **Exporte (Roblox Studio Ready — FBX Round-Trip verifiziert ✅)**:
+  - `Grow_Garden_Plot.blend`, `Grow_Garden_Plot.fbx` (`4/4` MeshParts mit eingebetteter PNG-Textur, `MIN Z = 0.0000`), `Grow_Garden_Plot.glb`, `build_grow_garden_plot.py`
+- **Design speziell für echtes *Grow a Garden*-Gameplay**:
+  - **Größe**: `18.0 × 12.0` Studs Holzrahmen (`16.6 × 10.6` Studs komplett freie, begehbare Pflanz-Erde — 2 Stück nebeneinander links & rechts vom Mittelpfad ergeben eine vollwertige *Grow a Garden*-Insel, skalierbar auf 4 Felder pro Spieler!).
+  - **Begehbarer flacher Rand (`Z = 0.44` Studs) + Holz-Einstiegsstufe vorne**: 5,5-Stud-Roblox-Avatar und Baby-T-Rex laufen direkt auf die Erde ohne Springen!
+  - **Separates Raycast-MeshPart `Garden_PlantableSoil`** (per `CollectionService`-Tag `PlantableSoil` direkt für freies Pflanzen per Klick/Tap nutzbar!) + großes **Front-Besitzerschild (`Garden_HardwareSign`)** mit freier Creme-Fläche für `SurfaceGui` (Spielername + Avatar!).
+- **Audit (v1)**: `7.376` Tris (`Garden_TimberBorder`: 3.308 | `Garden_PlantableSoil`: 1.008 | `Garden_HardwareSign`: 1.108 | `Garden_CozyDetails`: 1.952) | `0` Non-Manifold | `0` Zero-Area | `MIN Z = 0.0000` | Größenbeweis mit 5,5-Stud Roblox R15 Dummy + Baby-T-Rex in `qc_renders/04_scale_proof_roblox_dummy_v1.png` ✅.
 
 ---
 

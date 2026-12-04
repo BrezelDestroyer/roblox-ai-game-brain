@@ -39,7 +39,7 @@ flowchart TD
 | **Cozy Seed & Tool Stand** | `24 × 18 Studs` | `Cozy_Seed_Stand` (Korall/Creme-Streifendach), Holzkisten, Saatgut-Regal, Gießkannen-Upgrade-Tisch | Links von der Plaza (`12 Studs` breiter Kopfsteinpfad) |
 | **Sell & Trade Market** | `26 × 18 Studs` | Waage, Holzkarren voller Bernstein-Beeren, Verkaufs-NPC, Server-Leaderboard-Tafel (`OrderedDataStore`) | Rechts von der Plaza (klar getrennt vom Kauf-Shop) |
 | **Egg Hatchery & Weather Totem** | `Ø 34 Studs` | Erhöhtes Stein-Podium (`+2.4 Studs`), `Prehistoric_Egg_Nest`-Auslage mit transparenten `%`-Chancen (`PolicyService`-konform!), zentrales `Weather_Totem_Shrine` | Nördliches Hero-Landmark — von jeder Duo-Farm aus sichtbar! |
-| **Twin-Player Duo-Farm-Insel (×3–6)** | `2 × (48 × 48)` + `Duo_Wooden_Bridge` | Je Spieler **8–12 `Stud_Farm_Plot`s** (`6×6` Grid), eigenes Nest, Wasserbrunnen, gemeinsames **Co-op-Bonus-Beet** in Brückenmitte | Kurzer Sprint (`~6 s`) von der Plaza; Partner winken sich direkt über den Fluss zu! |
+| **Twin-Player Duo-Farm-Insel (×3–6)** | `2 × (48 × 48)` + `Duo_Wooden_Bridge` | Je Spieler **2–4 begehbare `Grow_Garden_Plot`s (`18×12` Studs, *Grow a Garden*-Stil!)** links & rechts vom Mittelpfad, eigenes `Prehistoric_Egg_Nest`, Wasserbrunnen + **1 gemeinsames `6×6` `Stud_Farm_Plot` Co-op-Bonus-Beet** in Brückenmitte | Kurzer Sprint (`~6 s`) von der Plaza; Partner sehen direkt die riesigen `Giant`-Pflanzen des anderen über den Fluss! |
 | **Fluss & Kliff-Perimeter** | `~360 × 360 Studs` | Kristallklarer Amber-Fluss zwischen den Inseln, abgestufte Moos-Kliffs, Urzeit-Farne, Wasserfall-Partikel & sanfte Hintergrund-Berge (`SLIM` LOD!) | Kein sichtbares „Weltende“ — komplett umrahmtes Tal! |
 
 ---
@@ -57,7 +57,7 @@ flowchart TD
 
 ## 4. Produktions-Reihenfolge für den Mapbau (Art-First!)
 1. **Asset #01**: `Baby_TRex_Gardener` v6 Studio Master + 5 Animationen ✅ **FERTIG (10/10)**
-2. **Asset #02**: `Stud_Farm_Plot` v3 Studio Master (6×6 Stud Holzbeet, 6.800 Tris, 4× 2×-PNGs, FBX-verifiziert) ✅ **FERTIG (9.9/10)**
+2. **Asset #02**: `Stud_Farm_Plot` v3 (`6×6` Co-op-Bonus-Beet, 6.800 Tris) + **Asset #02B**: `Grow_Garden_Plot` v1 (**`18×12` begehbares *Grow a Garden*-Hauptfeld**, 7.376 Tris, 4× 2×-PNGs, FBX-verifiziert) ✅ **FERTIG**
 3. **Asset #03**: `Prehistoric_Egg_Nest` v2 Studio Master (Neo-Stud-Sandstein-Nest + separates Dino-Ei + Brutlaterne, 7.076 Tris, 4× 2×-PNGs) ✅ **FERTIG (10/10)**
 4. **Asset #04**: `Glowing_Amber_Berry_Plant` (3 Wachstumsstufen für `Stud_Farm_Plot`) oder `Duo_Wooden_Bridge` (Holzbrücke mit Stud-Planken & Laternen) — nächster Bau!
 5. **Asset #05**: `Cozy_Seed_Stand` + `Weather_Totem_Shrine`

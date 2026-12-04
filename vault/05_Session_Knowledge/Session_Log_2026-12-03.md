@@ -66,7 +66,8 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
   - In `vault/.obsidian/graph.json` neue Smaragdgrün-Farbgruppe für `08_Map_Building` angelegt und `AGENTS.md` (Section 0 Vault-First Rule) um den Mapbau-Pfad erweitert.
 
 - **Asset #02 (`Stud_Farm_Plot` v3 Studio Master — 9.9/10) & Asset #03 (`Prehistoric_Egg_Nest` v2 Studio Master — 10/10)** streng nach Vault & 1:1 im Stil von `Baby_TRex_Gardener` v6 (Cozy Neo-Stud Hybrid, **null Hyperrealismus!**) einzeln nacheinander in Blender 5.3 gebaut, visuell über mehrere QC-Runden verfeinert, neben dem Baby-T-Rex im gemeinsamen **Hero-Trio-Showcase** (`assets/blender/hero_trio_style_showcase.png`) geprüft und per automatisiertem **FBX-Roundtrip-Import-Test** (`4/4` eingebettete 2×-gebackene PNG-Texturen, `0` Non-Manifold, `MIN Z = 0.0000`) verifiziert → [[QC_Log]]:
-  - `Stud_Farm_Plot` v3: `6.800` Tris, `6×6`-Stud Honig-Zedern-Hochbeet, kissenweiche Pflanzreihen, Messing-Eckbänder, Keimling-Emaille-Schild & Moos/Keimlinge.
+  - `Stud_Farm_Plot` v3 (`6×6` Studs): `6.800` Tris — dient als spezielles **Duo Co-op-Bonus-Beet** (z. B. auf der Brücke!).
+  - **`Grow_Garden_Plot` v1 (`18×12` Studs, *Grow a Garden*-Hauptfeld)**: `7.376` Tris, `0` Non-Manifold, `4/4` 2×-PNGs, niedriger begehbarer Rand (`Z = 0.44`), `16.6×10.6` freie Pflanz-Erde (`Garden_PlantableSoil`), Holz-Einstiegsstufe & großes Besitzerschild (`Garden_HardwareSign` bereit für `SurfaceGui`), verifiziert mit 5,5-Stud-Roblox-Dummy + Baby-T-Rex!
   - `Prehistoric_Egg_Nest` v2: `7.076` Tris, achteckiger Butter-Sandstein-Neo-Stud-Sockel, geflochtenes goldenes Strohnest, **separates Hero-Dino-Ei** (wackel-/schlüpfbereit in Luau!), wärmende Messing-Brutlaterne & Ei-Emaille-Schild.
 
 ## Nächste Schritte (Offen)
