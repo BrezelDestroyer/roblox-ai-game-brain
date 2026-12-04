@@ -55,12 +55,14 @@ flowchart TD
 
 ---
 
-## 4. Produktions-Reihenfolge für den Mapbau (Art-First!)
-1. **Asset #01**: `Baby_TRex_Gardener` v6 Studio Master + 5 Animationen ✅ **FERTIG (10/10)**
-2. **Asset #02**: `Stud_Farm_Plot` v3 (`6×6` Co-op-Bonus-Beet, 6.800 Tris) + **Asset #02B**: `Grow_Garden_Plot` v1 (**`18×12` begehbares *Grow a Garden*-Hauptfeld**, 7.376 Tris, 4× 2×-PNGs, FBX-verifiziert) ✅ **FERTIG**
-3. **Asset #03**: `Prehistoric_Egg_Nest` v2 Studio Master (Neo-Stud-Sandstein-Nest + separates Dino-Ei + Brutlaterne, 7.076 Tris, 4× 2×-PNGs) ✅ **FERTIG (10/10)**
-4. **Asset #04**: `Glowing_Amber_Berry_Plant` (3 Wachstumsstufen für `Stud_Farm_Plot`) oder `Duo_Wooden_Bridge` (Holzbrücke mit Stud-Planken & Laternen) — nächster Bau!
-5. **Asset #05**: `Cozy_Seed_Stand` + `Weather_Totem_Shrine`
-6. **Map-Assembly in Roblox Studio (per MCP + `ProceduralModel` + `MaterialVariant`)**: Plaza + Brücken + 3 Duo-Inseln + Amber-Fluss + Kliff-Perimeter + `WindShake`-Foliage + `Lighting`-Presets!
+## 4. Produktions-Reihenfolge & Live-Status
+1. **Asset #01**: `Baby_TRex_Gardener` v6 Studio Master + 5 Animationen ✅ **FERTIG (10/10)** — live auf der Plaza!
+2. **Asset #02 / #02B**: `Stud_Farm_Plot` v3 (`6×6` Co-op-Bonus-Beet, auf allen 3 Duo-Brücken verbaut!) + `Grow_Garden_Plot` v1 (`18×12` begehbares *Grow a Garden*-Hauptfeld) ✅ **FERTIG**
+3. **Asset #03**: `Prehistoric_Egg_Nest` v2 (3× auf der Egg Hatchery + 6× auf allen Duo-Inseln verbaut!) ✅ **FERTIG (10/10)**
+4. **Sanctuary World Map v3 LIVE IN ROBLOX STUDIO (Place Version 22 gespeichert ✅)**:
+   - Endloser Kristall-Ozean (`2048×2048`), Central Sanctuary Plaza (`Ø 76` mit Kompass-Medaillon, `SpawnLocation`, 4 Bänken, Wegweiser & `Baby_TRex_Gardener`), Nord Egg Hatchery + epischer `Weather_Totem_Shrine` + 2-stufiger Wasserfall-Canyon, West `Cozy_Seed_Shop` (Korall/Creme), Ost `Amber_Harvest_Market` (Türkis/Gold + `SellPad` + Bernstein-Karren), **3 überlappungsfreie Twin-Player Duo-Inseln** (`Radius 136`, `60°`-Abstand = `12× PlantableSoil` `18×12` Felder + `3×` echte `Stud_Farm_Plot`-Brückenbeete + `6×` echte `Prehistoric_Egg_Nest`s + Brunnen + Zäune), 360° gestufte Urzeit-Mesa-Berge & **Live 4-Wetter-System** (`SunnyMeadow`, `AmberDawn 2×`, `MeteorTwilight 4×`, `AuroraNight 6×`)!
+   - **Visuelle Selbstverbesserung (v1 → v3)**: Lighting-Überbelichtung behoben (`Brightness 1.65`, `ExposureCompensation -0.22`, `Bloom.Threshold 2.15`, dynamische Laternen `0.45 → 2.55`), flache Rechteck-Berge durch 4-stufige Urzeit-Mesas ersetzt, Duo-Insel-Abstand exakt überlappungsfrei gerechnet (`28` Studs offener Fluss), Wasserfall-Canyon komplett freigelegt & Duo-Landing-Bögen ergänzt.
+   - **Live-Playtest-Verifikation**: `0` Script-Fehler, `6.978` Gesamt-Instanzen, `12` `PlantableSoil`-Tags, `48` dynamische Laternen, alle 4 Wetter-Übergänge live über Server getestet!
+5. **Nächste Ausbaustufen**: `Grow_Garden_Plot.fbx` importieren & gegen die 12 `18×12`-Pads tauschen + **Asset #04 (`Glowing_Amber_Berry_Plant`, 3 Wachstumsstufen)** + echtes Saatgut-Pflanzen & `ProfileStore`!
 
 Zurück zu [[MOC_Map_Building]] | [[00_Home]].

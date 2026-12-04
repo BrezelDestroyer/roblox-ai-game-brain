@@ -70,13 +70,19 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
   - **`Grow_Garden_Plot` v1 (`18×12` Studs, *Grow a Garden*-Hauptfeld)**: `7.376` Tris, `0` Non-Manifold, `4/4` 2×-PNGs, niedriger begehbarer Rand (`Z = 0.44`), `16.6×10.6` freie Pflanz-Erde (`Garden_PlantableSoil`), Holz-Einstiegsstufe & großes Besitzerschild (`Garden_HardwareSign` bereit für `SurfaceGui`), verifiziert mit 5,5-Stud-Roblox-Dummy + Baby-T-Rex!
   - `Prehistoric_Egg_Nest` v2: `7.076` Tris, achteckiger Butter-Sandstein-Neo-Stud-Sockel, geflochtenes goldenes Strohnest, **separates Hero-Dino-Ei** (wackel-/schlüpfbereit in Luau!), wärmende Messing-Brutlaterne & Ei-Emaille-Schild.
 
+- **Sanctuary World Map v3 LIVE IN ROBLOX STUDIO gebaut, visuell über 3 Runden poliert (v1 → v2 → v3), live playgetestet & als Place Version 22 gespeichert ✅**:
+  - Echte importierte Blender-Assets (`Stud_Farm_Plot` & `Prehistoric_Egg_Nest`) sicher verankert als Master-Templates in `ReplicatedStorage.AssetTemplates` abgelegt und direkt auf der Map verbaut (`9×` `Prehistoric_Egg_Nest` auf Hatchery + 6 Farm-Inseln, `3×` `Stud_Farm_Plot` als Co-op-Bonus-Beete mitten auf den 3 Duo-Brücken!).
+  - Komplette Welt in `Workspace.SanctuaryMap` (`6.978` Gesamt-Instanzen): Endloser `2048×2048` Kristall-Fluss, Central Sanctuary Plaza (`Ø 76` mit Kompass-Medaillon, `SpawnLocation`, `Baby_TRex_Gardener`, 4 Bänken, Wegweiser), Egg Hatchery + kontrastreicher `Weather_Totem_Shrine` + freiliegender 2-stufiger Wasserfall-Canyon, `Cozy_Seed_Shop` (West), `Amber_Harvest_Market` (Ost + `SellPad`), **3 überlappungsfreie Twin-Player Duo-Inseln** (`12×` getaggte `PlantableSoil` `18×12` Grow-a-Garden-Felder) und 360° gestufte Urzeit-Mesa-Berge!
+  - **Live 4-Wetter-Lighting-System (`--!strict` + Zero-Trust Server Authority + 2026 UI Styling)**: `game/src/shared/SanctuaryWeatherConfig.luau`, `game/src/server/SanctuaryWeatherService.server.luau`, `game/src/client/SanctuaryWeatherPanel.client.luau` — schaltet live zwischen `SunnyMeadow` (`1×`), `AmberDawn` (`2×`), `MeteorTwilight` (`4×`) & `AuroraNight` (`6×`) inkl. dynamischem Totem-Kristall & `48` Laternen!
+  - **Wichtiges Studio-Lighting-Learning**: Bei hellen Cozy-Pastell-Plazas in Roblox immer `Lighting.Brightness <= 1.7`, `ExposureCompensation ≈ -0.22`, `Bloom.Threshold >= 2.1` und Tages-Laternen auf `Brightness ≈ 0.45` setzen (erst bei Twilight/Night hochdrehen!) — verhindert 100 % überstrahlte weiße Flächen!
+
 ## Nächste Schritte (Offen)
 - [x] Remote-GitHub-Repo erstellen (`l6333831-tech/roblox-ai-game-brain`)
 - [x] Repo pushen & in `https://app.graphify.com/luca-s-workspace` über die Graphify GitHub App verbinden & indizieren
 - [x] Spielidee wählen → **DUO DINO SANCTUARY**
 - [x] Asset #01 (`Baby_TRex_Gardener` v6 Studio Master) in Blender 5.3 modellieren, 2×-supersampled texturieren, riggen, animieren & live in Studio mit allen 5 aufrechten Animationen + `0.25x` Slow-Mo Test Panel verifizieren
 - [x] Obsidian Mega-Vault auf 13,04 GB + **2,87 GB Mapbau Mega-Pack** (= **15,91 GB** 100 % echte Daten!) upgraden ([[MOC_Official_Studio_Skills]], [[MOC_Map_Building]] & [[90_External_Knowledge_Base/MOC_External_Knowledge_Atlas|Mega-Knowledge Atlas]])
-- [x] **Asset #02 (`Stud_Farm_Plot` v3)** & **Asset #03 (`Prehistoric_Egg_Nest` v2)** einzeln nacheinander im exakten T-Rex-Stil in Blender 5.3 gebaut, visuell geprüft & FBX-Roundtrip-verifiziert ([[QC_Log]])
-- [ ] (Optional für Live-Online-Server) Die 5 sauberen Clips aus `ServerStorage.RBX_ANIMSAVES.Baby_TRex_Gardener` im Animation Editor per 2-Klick (`Load → Publish to Roblox`) veröffentlichen
-- [ ] **Asset #04** (`Glowing_Amber_Berry_Plant` 3 Wachstumsstufen oder `Duo_Wooden_Bridge`) in Blender 5.3 bauen ODER beide fertigen Props in Roblox Studio importieren & den ersten spielbaren **Central Sanctuary Plaza + Duo-Insel Blockout** starten!
-- [ ] Nach Fertigstellung der Kern-3D-Assets: Rojo-Projektstruktur in `game/` + `--!strict` Luau-MVP starten!
+- [x] **Asset #02 (`Stud_Farm_Plot` v3)**, **Asset #02B (`Grow_Garden_Plot` 18×12)** & **Asset #03 (`Prehistoric_Egg_Nest` v2)** im exakten T-Rex-Stil gebaut & FBX-verifiziert ([[QC_Log]])
+- [x] **Sanctuary World Map v3 + 4-Wetter-Lighting-System** live in Roblox Studio gebaut, visuell v1→v3 poliert, im Playtest geprüft & gespeichert (Place Version 22)!
+- [ ] `Grow_Garden_Plot.fbx` importieren & 1:1 auf die 12 markierten `18×12`-Farmfelder legen + **Asset #04 (`Glowing_Amber_Berry_Plant`, 3 Wachstumsstufen)** in Blender 5.3 bauen
+- [ ] **Spielbarer Farm-Core-Loop (`--!strict` Luau + `ProfileStore`)**: Samen kaufen → frei auf `PlantableSoil` pflanzen → Offline-Wachstum + Wetter-Mutationen → Ernten & auf `SellPad` verkaufen!
