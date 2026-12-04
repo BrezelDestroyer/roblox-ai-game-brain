@@ -169,6 +169,10 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
   - `Tree_CozyAccents` (`3.348` Tris): 6 frei hängende goldene Bernstein-Früchte an grünen Stielen, 2-Blatt-Keimling fest im Seitenast, 3 korallfarbene Wurzel-Pilze & Sandstein-Kiesel (`1024→512`).
 - **Iterations-Historie**:
   - **v1 → v2**: Schwebenden Ast-Keimling (durch Voxel-Smooth) fest im kräftigeren Seitenast verankert, `MIN Z = -0.16` an den Pilzen auf exakt `0.0000` geklemmt, alle 6 Bernstein-Früchte frei unter das Laub gehängt, Pilzkappen auf 16 Segmente geglättet & Kiesel frei zwischen den Wurzeln platziert (`8.016` Tris | `0` Non-Manifold | `0` Zero-Area | `10.70 × 9.07 × 12.62` Studs | Side-by-Side Match neben `Baby_TRex_Gardener` v6 in `qc_renders/05_style_match_trex_v2.png` ✅).
+- **Live Roblox Studio Deployment (Place Version 24 ✅)**:
+  - **Master-Template**: `ReplicatedStorage.AssetTemplates.Sanctuary_Cozy_Tree` (flaches 4-Part-Model, `WorldPivot` exakt auf Bodenmitte `minY = 0.0000`, `Anchored = true`, `RenderFidelity = Automatic`, `CastShadow = false` auf `Tree_CozyAccents` für Mobile-FPS, plus unsichtbarer Kern-`TrunkCollider`-Zylinder `Ø 2.2 × H 6.2` mit `CanCollide = true`, während alle 3 MeshParts `CanCollide = false` bleiben → Spieler können bis an Wurzeln/Pilze & unter die Äste laufen!).
+  - **Live Texture IDs**: `Tree_SculptedTrunk` (`rbxassetid://133519607087437`), `Tree_LushCanopy` (`rbxassetid://72202025065257`), `Tree_CozyAccents` (`rbxassetid://76842203907615`).
+  - **Vollständiger Map-Austausch**: **78 / 78** Platzhalter-Bäume (`PrehistoricTree` & `ValleyTree`) über die gesamte `Workspace.SanctuaryMap` ersetzt (`4` Plaza-Planter `0.78–0.84×`, `12` Duo-Inseln, `4` Shops, `4` Ufer, `54` Valley-Mesas `0.95–1.68×`) mit deterministischer Yaw-Rotation, Raycast-Bodenmessung (`78/78` Treffer) & automatischem **4-Wurzel-Bodenkontakt-Audit** (`3` Klippenrand-Bäume automatisch nach innen korrigiert → **78 / 78** 100 % bodenfest, **0** alte Platzhalter übrig).
 
 ---
 
