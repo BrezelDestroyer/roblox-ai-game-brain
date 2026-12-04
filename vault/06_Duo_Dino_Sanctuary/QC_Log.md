@@ -190,6 +190,10 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 - **Iterations-Historie (v1 → v2 → v3)**:
   - **v1 → v2**: Dünnen Felslippen-Pinch (schwarzes Dreieck) durch dicke, nach unten verjüngte Strata-Blöcke (`voxel_size=0.28`, `smooth_iters=3`) eliminiert, Zebra-Streifen durch weiche malerische Sandstein-Flächen ersetzt, Ost-Terrasse um `+1.8` Studs für freie Baumkronen erweitert, Randsteine sauber ohne Z-Clip aufgesetzt, Tris unter `10.000` gedrückt.
   - **v2 → v3**: Jedes gesampelte Ranken-Segment per `closest_point_on_mesh` `+0.28` Studs nach außen projiziert & Front-Ranke sauber oberhalb der Felsstufe beendet (0 schwebende Blätter!), Low-West-Mooskappe `+0.18` angehoben → **`9.160` Tris | `0` Non-Manifold | `0` Zero-Area | `39.15 × 32.67 × 36.00` Studs | `MIN Z = 0.0000`** | Live Stil-Match mit `2× Sanctuary_Cozy_Tree` & `Baby_TRex_Gardener` in `qc_renders/05_style_match_world_v3.png` ✅.
+- **Live Roblox Studio Deployment (Place Version 26 ✅)**:
+  - **Master-Template**: `ReplicatedStorage.AssetTemplates.Prehistoric_Mesa_Cliff` (3 MeshParts, `WorldPivot` auf `MIN Y = 0.0000`, `Anchored = true`, `RenderFidelity = Automatic`, `CanCollide = true` auf Rock & MossCaps, `CanCollide = false` + `CastShadow = false` auf `Cliff_CozyAccents`).
+  - **Live Texture IDs**: `Cliff_SculptedRock` (`rbxassetid://119053983637619`), `Cliff_LushMossCaps` (`rbxassetid://95311066390708`), `Cliff_CozyAccents` (`rbxassetid://100016352482548`).
+  - **Vollständiger Map-Austausch**: **22 / 22** Kliff-Zylinder (`17× ValleyMesa_*` + `5× Waterfall*`, Basis bei `Y = -6.5` im Ozean versenkt, Scale `1.44×–2.10×`, Goldener-Winkel-Yaw) ausgetauscht + alle **54 / 54** Kliff-Bäume per Moos-Plateau-Grid-Raycast neu verankert (**78 / 78 Bäume** auf der gesamten Map im 4-Wurzel-Audit 100 % bodenfest!).
 
 ---
 

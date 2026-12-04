@@ -84,7 +84,8 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
 
 ## Nächste Schritte (Offen — 100 % Blender Map-Overhaul, eins nach dem anderen!)
 - [x] **Asset #01–#04**: `Baby_TRex_Gardener` v6 + `Stud_Farm_Plot` v3 + `Grow_Garden_Plot` v1 + `Prehistoric_Egg_Nest` v2 + `Sanctuary_Cozy_Tree` v2 (78/78 live in Place Version 24 ✅)
-- [x] **Map-Overhaul #1 — Asset #05 (`Prehistoric_Mesa_Cliff` v3 — 10/10 ✅)**: Fertig für Studio-Import (`Prehistoric_Mesa_Cliff.fbx`) → tauscht alle 22 Kliff-Zylinder!
+- [x] **Map-Overhaul #1 — Asset #05 (`Prehistoric_Mesa_Cliff` v3 — 10/10 ✅)**: **LIVE in Place Version 26 ausgerollt** — alle **22 / 22** Kliff-Zylinder ersetzt + alle **54 / 54** Kliff-Bäume per Plateau-Raycast neu verankert (**78/78** Bäume 100 % bodenfest)!
+- [ ] **Bonus-Swap**: `Grow_Garden_Plot.fbx` (`02b_grow_garden_plot/`, `18×12`) importieren → tauscht alle **12** Farmfelder auf den Duo-Inseln!
 - [ ] **Map-Overhaul #2 — Asset #06 (`Weather_Totem_Shrine`)**: Gesculpteter Urzeit-Steinbogen mit Runen, Bronzeschalen & Wetter-Kristall direkt vorm Spawn
 - [ ] **Map-Overhaul #3 — Asset #07 (`Cozy_Seed_Shop`)**: Handgesculpteter Saatgut-Stand mit gestreifter Stoffmarkise, Kisten & Saatgut-Töpfen
 - [ ] **Map-Overhaul #4 — Asset #08 (`Amber_Harvest_Market`)**: Marktstand mit Messing-Waage, Bernstein-Beeren-Karren & `SellPad`
