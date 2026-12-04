@@ -80,14 +80,18 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
   - Nahtlos Voxel+QuadriFlow-gesculpteter Stamm mit 5 Wurzeln & Moos, wolkig-wellige gesculptete Laubkrone, 6 frei hängende Bernstein-Früchte, 2-Blatt-Keimling am Seitenast & korallfarbene Wurzel-Pilze (`8.016` Tris, `0` Non-Manifold, `MIN Z = 0.0000`, `3/3` eingebettete 2×-PNGs im FBX-Roundtrip-Test verifiziert ✅) → [[QC_Log]].
   - Sauber als Master-Template in `ReplicatedStorage.AssetTemplates.Sanctuary_Cozy_Tree` (inkl. unsichtbarem `TrunkCollider`-Zylinder `Ø 2.2 × H 6.2` für flüssiges Laufen unter Ästen) abgelegt und **alle 78 / 78 Platzhalter-Bäume** (`4` Plaza-Planter, `12` Duo-Inseln, `4` Shops, `4` Ufer, `54` Valley-Mesas) per Raycast-Bodenerkennung + **4-Wurzel-Klippen-Audit** (`78/78` 100 % bodenfest, `0` Überhänge, `0` alte Bäume übrig) ersetzt & visuell per `screen_capture` abgenommen!
 
-## Nächste Schritte (Offen)
-- [x] Remote-GitHub-Repo erstellen (`l6333831-tech/roblox-ai-game-brain`)
-- [x] Repo pushen & in `https://app.graphify.com/luca-s-workspace` über die Graphify GitHub App verbinden & indizieren
-- [x] Spielidee wählen → **DUO DINO SANCTUARY**
-- [x] Asset #01 (`Baby_TRex_Gardener` v6 Studio Master) in Blender 5.3 modellieren, 2×-supersampled texturieren, riggen, animieren & live in Studio mit allen 5 aufrechten Animationen + `0.25x` Slow-Mo Test Panel verifizieren
-- [x] Obsidian Mega-Vault auf 13,04 GB + **2,87 GB Mapbau Mega-Pack** (= **15,91 GB** 100 % echte Daten!) upgraden ([[MOC_Official_Studio_Skills]], [[MOC_Map_Building]] & [[90_External_Knowledge_Base/MOC_External_Knowledge_Atlas|Mega-Knowledge Atlas]])
-- [x] **Asset #02 (`Stud_Farm_Plot` v3)**, **Asset #02B (`Grow_Garden_Plot` 18×12)** & **Asset #03 (`Prehistoric_Egg_Nest` v2)** im exakten T-Rex-Stil gebaut & FBX-verifiziert ([[QC_Log]])
-- [x] **Sanctuary World Map v3 + 4-Wetter-Lighting-System** live in Roblox Studio gebaut, visuell v1→v3 poliert, im Playtest geprüft & gespeichert!
-- [x] **Asset #04 (`Sanctuary_Cozy_Tree` v2)** gebaut & **78 / 78** Map-Bäume live in Roblox Studio ausgetauscht (Place Version 24 ✅)!
-- [ ] `Grow_Garden_Plot.fbx` importieren & 1:1 auf die 12 markierten `18×12`-Farmfelder legen + **Asset #05 (`Glowing_Amber_Berry_Plant`, 3 Wachstumsstufen)** in Blender 5.3 bauen
-- [ ] **Spielbarer Farm-Core-Loop (`--!strict` Luau + `ProfileStore`)**: Samen kaufen → frei auf `PlantableSoil` pflanzen → Offline-Wachstum + Wetter-Mutationen → Ernten & auf `SellPad` verkaufen!
+- **100 % Blender Map-Overhaul gestartet (eins nach dem anderen!) — Asset #05 (`Prehistoric_Mesa_Cliff` v3 Studio Master — 10/10)** in Blender 5.3 gebaut (ersetzt alle **22** kahlen Zylinder-Berge & Wasserfall-Kliffs rund ums Tal!): asymmetrischer 3-Terrassen-Sandstein-Monolith (`Cliff_SculptedRock`), überhängende Moos-Kappen (`Cliff_LushMossCaps`) im exakten `Sanctuary_Cozy_Tree`-Grün & fels-anliegende Urzeit-Ranken, Bernstein-Kristalle + bemooste Randsteine (`Cliff_CozyAccents`) — über 3 QC-Runden (v1→v2→v3) auf **`9.160` Tris | `0` Non-Manifold | `MIN Z = 0.0000` | `3/3` FBX Round-Trip** poliert → [[QC_Log]].
+
+## Nächste Schritte (Offen — 100 % Blender Map-Overhaul, eins nach dem anderen!)
+- [x] **Asset #01–#04**: `Baby_TRex_Gardener` v6 + `Stud_Farm_Plot` v3 + `Grow_Garden_Plot` v1 + `Prehistoric_Egg_Nest` v2 + `Sanctuary_Cozy_Tree` v2 (78/78 live in Place Version 24 ✅)
+- [x] **Map-Overhaul #1 — Asset #05 (`Prehistoric_Mesa_Cliff` v3 — 10/10 ✅)**: Fertig für Studio-Import (`Prehistoric_Mesa_Cliff.fbx`) → tauscht alle 22 Kliff-Zylinder!
+- [ ] **Map-Overhaul #2 — Asset #06 (`Weather_Totem_Shrine`)**: Gesculpteter Urzeit-Steinbogen mit Runen, Bronzeschalen & Wetter-Kristall direkt vorm Spawn
+- [ ] **Map-Overhaul #3 — Asset #07 (`Cozy_Seed_Shop`)**: Handgesculpteter Saatgut-Stand mit gestreifter Stoffmarkise, Kisten & Saatgut-Töpfen
+- [ ] **Map-Overhaul #4 — Asset #08 (`Amber_Harvest_Market`)**: Marktstand mit Messing-Waage, Bernstein-Beeren-Karren & `SellPad`
+- [ ] **Map-Overhaul #5 — Asset #09 (`Cozy_Stone_Lantern`)**: Ersetzt alle **40** Laternenpfosten (dynamisch bei Twilight/Night!)
+- [ ] **Map-Overhaul #6 — Asset #10 (`Cozy_Wooden_Bridge_Kit` + `DuoWelcomeArch`)**: Ersetzt alle **12** Holzbrücken & **3** Insel-Bögen
+- [ ] **Map-Overhaul #7 — Asset #11 (`Cozy_Water_Well`)**: Ersetzt alle **6** Brunnen auf den Duo-Inseln
+- [ ] **Map-Overhaul #8 — Asset #12 (`Cozy_Plaza_Furniture_Pack`)**: Bänke (`4×`), moosige Pflanzkübel (`4×`) & Wegweiser (`1×`)
+- [ ] **Map-Overhaul #9 — Asset #13 (`Prehistoric_Foliage_And_Rocks_Pack`)**: Farne (`12×`), Blütenbüsche (`10×`), Felsen (`6×`) & Bernstein-Kristallcluster (`6×`)
+- [ ] **Map-Overhaul #10 — Asset #14 (`Cozy_Island_Cliffs_And_Plaza_Base`)**: Organische Insel-Felsränder, gepflasterter Plaza-/Hatchery-Boden & stylischer Wasserfall
+- [ ] **Spielbarer Farm-Core-Loop (`--!strict` Luau + `ProfileStore`)** & **Asset (`Glowing_Amber_Berry_Plant`, 3 Wachstumsstufen)**!

@@ -176,6 +176,23 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 
 ---
 
+## Asset #05: `Prehistoric_Mesa_Cliff` — STUDIO MASTER (10 / 10, v3)
+
+- **Ordner**: `assets/blender/05_prehistoric_mesa_cliff/`
+- **Exporte (Roblox Studio Ready — FBX Round-Trip verifiziert ✅)**:
+  - `Prehistoric_Mesa_Cliff.blend` (alle 3 2×-supersampled Texturen gepackt)
+  - `Prehistoric_Mesa_Cliff.fbx` (`3/3` MeshParts mit eingebetteter PNG-Textur, `MIN Z = 0.0000`) & `Prehistoric_Mesa_Cliff.glb`
+  - `build_prehistoric_mesa_cliff.py`
+- **Warum es alle 22 kahlen Studio-Zylinder-Berge komplett ersetzt**:
+  - `Cliff_SculptedRock` (`3.786` Tris): Asymmetrischer 3-Terrassen-Sandstein-Monolith mit 7 gesculpteten Felsrippen, abgeschrägten Canyon-Felsstufen & malerischer Terrakotta-bis-Butter-Sandstein-Textur (`2048→1024`).
+  - `Cliff_LushMossCaps` (`2.274` Tris): Dicke, wellig überhängende Moos-Kappen auf allen 3 baum-tauglichen Plateaus + 2 kleineren Felsabsätzen mit Moos-Zungen im exakten `Sanctuary_Cozy_Tree`-Grün (`2048→1024`).
+  - `Cliff_CozyAccents` (`3.100` Tris): 5 per BVH-Projektion exakt fels-anliegende Urzeit-Ranken mit paarigen Blättern, 3 goldene Bernstein-Kristallcluster in Felstaschen & bemooste Rand-/Küstenfelsen (`1024→512`).
+- **Iterations-Historie (v1 → v2 → v3)**:
+  - **v1 → v2**: Dünnen Felslippen-Pinch (schwarzes Dreieck) durch dicke, nach unten verjüngte Strata-Blöcke (`voxel_size=0.28`, `smooth_iters=3`) eliminiert, Zebra-Streifen durch weiche malerische Sandstein-Flächen ersetzt, Ost-Terrasse um `+1.8` Studs für freie Baumkronen erweitert, Randsteine sauber ohne Z-Clip aufgesetzt, Tris unter `10.000` gedrückt.
+  - **v2 → v3**: Jedes gesampelte Ranken-Segment per `closest_point_on_mesh` `+0.28` Studs nach außen projiziert & Front-Ranke sauber oberhalb der Felsstufe beendet (0 schwebende Blätter!), Low-West-Mooskappe `+0.18` angehoben → **`9.160` Tris | `0` Non-Manifold | `0` Zero-Area | `39.15 × 32.67 × 36.00` Studs | `MIN Z = 0.0000`** | Live Stil-Match mit `2× Sanctuary_Cozy_Tree` & `Baby_TRex_Gardener` in `qc_renders/05_style_match_world_v3.png` ✅.
+
+---
+
 ## Wiederverwendbare Blender-5.3-Learnings (für Assets #02–#08!)
 
 1. **Stud-Regel gegen „Lego-Look“**: Niemals runde Stud-Scheiben auf organische Tiere kleben! **Organische Dinos** bleiben weich gesculptet & liebevoll bemalt (Pixar/Nintendo-Qualität); **klassische Roblox Studs** gehören sauber & bewusst auf Welt-Architektur & Farm-Props (`Stud_Farm_Plot`, `Duo_Wooden_Bridge`, `Prehistoric_Egg_Nest`-Sockel, Zäune, Kisten).
