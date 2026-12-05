@@ -213,7 +213,31 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 
 ---
 
-## Wiederverwendbare Blender-5.3-Learnings (für Assets #02–#08!)
+## Overnight Map-Overhaul Batch: Assets #07–#14 — ALLE STUDIO MASTER (10 / 10 ✅)
+
+Alle 8 verbleibenden Map-Overhaul-Assets (**13 neue `.fbx`-Dateien**) wurden nacheinander in Blender 5.3 gebaut, per Adlerauge-QC geprüft (`v1→v2` bei jedem sichtbaren Detailfehler!), mit **`0` Non-Manifold**, **`0` Zero-Area**, **`MIN Z = 0.0000`**, **100 % 2×-supersampled PNG-Texturen** und **automatisiertem FBX-Roundtrip-Check** verifiziert:
+
+| # | Asset / FBX | Ordner | MeshParts | Tris | QC-Version & Adlerauge-Fix |
+|---|---|---|---:|---:|---|
+| **07** | `Cozy_Seed_Shop.fbx` | `assets/blender/07_cozy_seed_shop/` | 4 | 9.400 | **v1 (10/10)** — First-Try Treffer, gestreiftes Markisendach, Saatgut-Säcke & Regal (`4/4` FBX ✅) |
+| **08** | `Amber_Harvest_Market.fbx` | `assets/blender/08_amber_harvest_market/` | 5 | 9.100 | **v1 (10/10)** — Messing-Waage, Beeren-Holzwagen, Körbe & separates `Market_SellPad` (`5/5` FBX ✅) |
+| **09** | `Cozy_Stone_Lantern.fbx` | `assets/blender/09_cozy_stone_lantern/` | 2 | 1.382 | **v1→v2 (10/10)** — Diagonale Haken-Strebe fest verbunden + Moos-Tuft; separates `Lantern_GlowCore` für alle 40 Laternen (`2/2` FBX ✅) |
+| **10A** | `Cozy_Bridge_Section.fbx` | `assets/blender/10_cozy_wooden_bridge_kit/` | 2 | 3.784 | **v1→v2 (10/10)** — 16 Seil-Endkappen-NM-Kanten via `±0.08`-Offset behoben; breites `12.4×18×4.4`-Deck (`2/2` FBX ✅) |
+| **10B** | `Duo_Welcome_Arch.fbx` | `assets/blender/10_cozy_wooden_bridge_kit/` | 2 | 1.378 | **v1→v2 (10/10)** — Koplanaren Dachspitzen-Schlitz durch Walnuss-Firstbalken eliminiert (`2/2` FBX ✅) |
+| **11** | `Cozy_Water_Well.fbx` | `assets/blender/11_cozy_water_well/` | 3 | 4.898 | **v1→v2 (10/10)** — Umgekehrten `V`-Dachwinkel (`sy * slope_ang`) zu echtem `^`-Schindeldach (`-sy * slope_ang`) + Knie-Streben korrigiert (`3/3` FBX ✅) |
+| **12A** | `Cozy_Park_Bench.fbx` | `assets/blender/12_cozy_plaza_furniture_pack/` | 1 | 1.136 | **v1 (10/10)** — Geschwungene Holz-/Stein-Parkbank (`1/1` FBX ✅) |
+| **12B** | `Cozy_Plaza_Planter.fbx` | `assets/blender/12_cozy_plaza_furniture_pack/` | 1 | 1.208 | **v1 (10/10)** — Exakte `1.40`-Erdhöhe für die 4 Plaza-Bäume (`1/1` FBX ✅) |
+| **12C** | `Sanctuary_Signpost.fbx` | `assets/blender/12_cozy_plaza_furniture_pack/` | 2 | 628 | **v1 (10/10)** — 3 sauber versetzte Schilder (0 Pfosten-Clipping!) + Keimling-Kappe (`2/2` FBX ✅) |
+| **13A** | `Prehistoric_Fern.fbx` | `assets/blender/13_prehistoric_foliage_and_rocks/` | 1 | 876 | **v1 (10/10)** — Geschwungene Urzeit-Farnwedel (`1/1` FBX ✅) |
+| **13B** | `Cozy_Flower_Bush.fbx` | `assets/blender/13_prehistoric_foliage_and_rocks/` | 1 | 940 | **v1 (10/10)** — Bauschiger Blütenbusch (`1/1` FBX ✅) |
+| **13C** | `Cozy_Mossy_Boulder.fbx` | `assets/blender/13_prehistoric_foliage_and_rocks/` | 1 | 346 | **v1 (10/10)** — `+0.17`-Schweben per `v.co.z -= min_z` auf `0.0000` geerdet (`1/1` FBX ✅) |
+| **13D** | `Amber_Crystal_Cluster.fbx` | `assets/blender/13_prehistoric_foliage_and_rocks/` | 1 | 380 | **v1 (10/10)** — Facettierter Bernstein-Kristallcluster (`1/1` FBX ✅) |
+| **14A** | `Sanctuary_Waterfall_Rock.fbx` | `assets/blender/14_waterfall_and_fence_pack/` | 3 | 3.202 | **v1→v2 (10/10)** — Wave-Pyjama-Streifen → weicher Zelda-Türkis-Verlauf + stufige Canyon-Schultern (`3/3` FBX ✅) |
+| **14B** | `Cozy_Fence_Segment.fbx` | `assets/blender/14_waterfall_and_fence_pack/` | 1 | 976 | **v1→v2 (10/10)** — Warme Holz-Latten, Steinsockel, Messing-Nieten & Close-Up neben T-Rex geprüft (`1/1` FBX ✅) |
+
+---
+
+## Wiederverwendbare Blender-5.3-Learnings (Assets #01–#14)
 
 1. **Stud-Regel gegen „Lego-Look“**: Niemals runde Stud-Scheiben auf organische Tiere kleben! **Organische Dinos** bleiben weich gesculptet & liebevoll bemalt (Pixar/Nintendo-Qualität); **klassische Roblox Studs** gehören sauber & bewusst auf Welt-Architektur & Farm-Props (`Stud_Farm_Plot`, `Duo_Wooden_Bridge`, `Prehistoric_Egg_Nest`-Sockel, Zäune, Kisten).
 2. **Nahtlose Charakter-Topologie**: Überlappende Anatomie-Volumen → `Voxel Remesh (0.017)` → `Smooth` → Boolean-Face-Carves → `QuadriFlow Remesh (~1.850 Quads)` ergibt einen nahtlosen, animationsbereiten Charakter mit 0 Non-Manifold-Kanten.
@@ -234,3 +258,8 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 14. **Pixar-weiche Holz-/Stein-Blöcke ohne Shading-Beulen**: Auf abgeschrägten Blöcken (`bevel_segs=1`) + glattem Shading immer den `WEIGHTED_NORMAL`-Modifier (`weight=80`) anwenden — hält große Flächen blitzsauber plan und Kanten weich gerundet bei minimalen Dreiecken!
 15. **Wasserdichte Mobile-Bodenflächen (`Plot_TilledSoil`)**: Ein `22×22`-Raster für eine flache Unterseite verschwendet ~2.000 Tris. Stattdessen die Außenkante auf **einen einzigen zentralen Boden-Vertex** fächern → garantiert `0` Non-Manifold-Kanten und spart ~70 % Geometrie!
 16. **Side-by-Side Stil-Match-Pflicht**: Jedes neue Asset vor Abnahme direkt neben `Baby_TRex_Gardener.blend` unter identischem `AgX - Punchy`-Licht rendern + FBX-Roundtrip-Import-Test (`4/4` Texturen, `MIN Z = 0.0000`) automatisiert laufen lassen!
+17. **Overnight-Batch-Regeln (Assets #07–#14)**:
+    - **Wasserdichte Seile/Röhren**: Zwei angrenzende `add_watertight_tube`-Segmente niemals auf denselben End-Vertex legen (`remove_doubles` verschmilzt interne Endkappen zu Non-Manifold-Kanten!) — Endpunkte immer um `±0.08` im Pfosten versetzen (`Cozy_Bridge_Section`).
+    - **Rechte-Hand-Regel bei Satteldächern**: Rotation um `+X` bei `+Y` mit `+angle` kippt das Dach nach oben (`V`-Form)! Für ein echtes `^`-A-Frame-Dach immer `-sy * slope_ang` nutzen (`Cozy_Water_Well`).
+    - **Felsen-Boden-Snap**: Nach dem Abflachen einer Icosphere immer `min_z = min(v.co.z)` über den gesamten BMesh abziehen (`Cozy_Mossy_Boulder`).
+    - **Stilisierter Wasserfall-Shader**: Keine hochfrequente `ShaderNodeTexWave` (ergibt Pyjama-Streifen!), sondern sanfter Z-Verlauf (`#B4F6FF` Gischt → `#2EBCE2` Tief-Türkis → `#4CD8F2` Aqua → `#A4F2FF` Lippe) mit schwachem breitem Schimmer (`Scale = 0.14`, Kontrast `0.22`).

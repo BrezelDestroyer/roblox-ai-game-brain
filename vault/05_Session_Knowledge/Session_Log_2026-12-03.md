@@ -92,12 +92,13 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
 - [ ] **Bonus-Swap**: `Grow_Garden_Plot.fbx` (`02b_grow_garden_plot/`, `18×12`) importieren → tauscht alle **12** Farmfelder auf den Duo-Inseln!
 - [x] **Studio-Hotfix (Place Version 29 ✅)**: Schwebender Wasserfall-Pool/Drop & 2 schwebende Kristalle behoben, Wegweiser-Pfosten & Rückseiten-Pfeile korrigiert, 4 Plaza-Büsche & 4 Plaza-Laternen bereinigt, 23 Brücken-Laternen bodenfest gesetzt, 12 Farne angehoben & Horizont-Dunst bereinigt!
 - [x] **Map-Overhaul #2 — Asset #06 (`Weather_Totem_Shrine` v3 — 10/10 ✅)**: Fertig für Studio-Import (`Weather_Totem_Shrine.fbx`, `4/4` Texturen, alle 4 Säulen-Füße 100 % vollflächig auf dem Podium, `WeatherHeroCore` + `WeatherAccentCrystal` separat für Live-4-Wetter-Script!) → [[QC_Log]]!
-- [ ] **Map-Overhaul #3 — Asset #07 (`Cozy_Seed_Shop`)**: Handgesculpteter Saatgut-Stand mit gestreifter Stoffmarkise, Kisten & Saatgut-Töpfen
-- [ ] **Map-Overhaul #4 — Asset #08 (`Amber_Harvest_Market`)**: Marktstand mit Messing-Waage, Bernstein-Beeren-Karren & `SellPad`
-- [ ] **Map-Overhaul #5 — Asset #09 (`Cozy_Stone_Lantern`)**: Ersetzt alle **40** Laternenpfosten (dynamisch bei Twilight/Night!)
-- [ ] **Map-Overhaul #6 — Asset #10 (`Cozy_Wooden_Bridge_Kit` + `DuoWelcomeArch`)**: Ersetzt alle **12** Holzbrücken & **3** Insel-Bögen
-- [ ] **Map-Overhaul #7 — Asset #11 (`Cozy_Water_Well`)**: Ersetzt alle **6** Brunnen auf den Duo-Inseln
-- [ ] **Map-Overhaul #8 — Asset #12 (`Cozy_Plaza_Furniture_Pack`)**: Bänke (`4×`), moosige Pflanzkübel (`4×`) & Wegweiser (`1×`)
-- [ ] **Map-Overhaul #9 — Asset #13 (`Prehistoric_Foliage_And_Rocks_Pack`)**: Farne (`12×`), Blütenbüsche (`10×`), Felsen (`6×`) & Bernstein-Kristallcluster (`6×`)
-- [ ] **Map-Overhaul #10 — Asset #14 (`Cozy_Island_Cliffs_And_Plaza_Base`)**: Organische Insel-Felsränder, gepflasterter Plaza-/Hatchery-Boden & stylischer Wasserfall
+- [x] **Map-Overhaul #3 — Asset #07 (`Cozy_Seed_Shop` v1 — 10/10 ✅)**: `Cozy_Seed_Shop.fbx` (`9.400` Tris, `4/4` FBX ✅)
+- [x] **Map-Overhaul #4 — Asset #08 (`Amber_Harvest_Market` v1 — 10/10 ✅)**: `Amber_Harvest_Market.fbx` (`9.100` Tris, `5/5` FBX ✅, inkl. `Market_SellPad`)
+- [x] **Map-Overhaul #5 — Asset #09 (`Cozy_Stone_Lantern` v2 — 10/10 ✅)**: `Cozy_Stone_Lantern.fbx` (`1.382` Tris, `2/2` FBX ✅, separates `Lantern_GlowCore` für alle **40** Laternen)
+- [x] **Map-Overhaul #6 — Asset #10 (`Cozy_Wooden_Bridge_Kit` + `Duo_Welcome_Arch` v2 — 10/10 ✅)**: `Cozy_Bridge_Section.fbx` (`3.784` Tris) & `Duo_Welcome_Arch.fbx` (`1.378` Tris)
+- [x] **Map-Overhaul #7 — Asset #11 (`Cozy_Water_Well` v2 — 10/10 ✅)**: `Cozy_Water_Well.fbx` (`4.898` Tris, `3/3` FBX ✅, ersetzt alle **6** Brunnen)
+- [x] **Map-Overhaul #8 — Asset #12 (`Cozy_Plaza_Furniture_Pack` v1 — 10/10 ✅)**: `Cozy_Park_Bench.fbx`, `Cozy_Plaza_Planter.fbx`, `Sanctuary_Signpost.fbx`
+- [x] **Map-Overhaul #9 — Asset #13 (`Prehistoric_Foliage_And_Rocks` v1 — 10/10 ✅)**: `Prehistoric_Fern.fbx`, `Cozy_Flower_Bush.fbx`, `Cozy_Mossy_Boulder.fbx`, `Amber_Crystal_Cluster.fbx`
+- [x] **Map-Overhaul #10 — Asset #14 (`Waterfall_And_Fence_Pack` v2 — 10/10 ✅)**: `Sanctuary_Waterfall_Rock.fbx` (`3.202` Tris, `3/3` FBX ✅) & `Cozy_Fence_Segment.fbx` (`976` Tris, `1/1` FBX ✅)
+- [ ] **1-Batch Studio-Import & Vollautomatischer 100 %-Map-Swap** (User zieht die 15 fertigen `.fbx`-Dateien in Roblox Studio → Luau tauscht die komplette Map aus!)
 - [ ] **Spielbarer Farm-Core-Loop (`--!strict` Luau + `ProfileStore`)** & **Asset (`Glowing_Amber_Berry_Plant`, 3 Wachstumsstufen)**!
