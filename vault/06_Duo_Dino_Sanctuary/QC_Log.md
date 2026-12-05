@@ -197,6 +197,22 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 
 ---
 
+## Asset #06: `Weather_Totem_Shrine` — STUDIO MASTER (10 / 10, v2)
+
+- **Ordner**: `assets/blender/06_weather_totem_shrine/`
+- **Exporte (Roblox Studio Ready — FBX Round-Trip verifiziert ✅)**:
+  - `Weather_Totem_Shrine.blend` (alle 4 2×-supersampled Texturen gepackt)
+  - `Weather_Totem_Shrine.fbx` (`4/4` MeshParts mit eingebetteter PNG-Textur, `MIN Z = 0.0000`) & `Weather_Totem_Shrine.glb`
+  - `build_weather_totem_shrine.py`
+- **4 saubere MeshParts (`13.596` Tris | `0` Non-Manifold | `0` Zero-Area | `16.65 × 17.55 × 22.53` Studs)**:
+  - `Totem_CarvedStone` (`6.384` Tris, `1024²`): 2-stufiges achteckiges Sandstein-Podium mit Neo-Stud-Noppen & Treppenstufen, 4 verjüngte Monolith-Säulen, 4 Voussoir-Steinbögen & geschnitzte Sonnenkrone.
+  - `Totem_BronzeAndMoss` (`5.684` Tris, `1024²`): 4 antike Bronze-Feuerschalen mit Messing-Nieten, geneigter goldener Astrolabium-Wetterring, überhängende Mooskissen & 2 spiralförmige Kletterranken.
+  - `WeatherHeroCore` (`448` Tris, `512²`): Separater doppelt gespitzter Sonnen-Bernstein-Kristall (direkt bereit für `WeatherHeroCore`-Tag & Live-4-Wetter-Animation!).
+  - `WeatherAccentCrystal` (`1.080` Tris, `512²`): 4 Eck-Kristallcluster in den Bronzeschalen + 2 Eingangs-Kristallcluster (bereit für `WeatherAccentCrystal`-Tag!).
+- **Iterations-Historie (v1 → v2)**: Koplanare schwarze Bake-Schlitze an den 5 oberen Sonnenstrahlen durch gestaffelte Y-Tiefen (`0.78 / 0.64 / 0.50`) komplett eliminiert, Bogen-Neigung geglättet & Bronze/Moos-Geometrie um `1.578` Tris optimiert → Side-by-Side Match mit `Baby_TRex_Gardener` & `Prehistoric_Egg_Nest` in `qc_renders/05_style_match_hatchery_v2.png` ✅.
+
+---
+
 ## Wiederverwendbare Blender-5.3-Learnings (für Assets #02–#08!)
 
 1. **Stud-Regel gegen „Lego-Look“**: Niemals runde Stud-Scheiben auf organische Tiere kleben! **Organische Dinos** bleiben weich gesculptet & liebevoll bemalt (Pixar/Nintendo-Qualität); **klassische Roblox Studs** gehören sauber & bewusst auf Welt-Architektur & Farm-Props (`Stud_Farm_Plot`, `Duo_Wooden_Bridge`, `Prehistoric_Egg_Nest`-Sockel, Zäune, Kisten).
