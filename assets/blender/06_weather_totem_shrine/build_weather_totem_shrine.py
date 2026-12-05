@@ -346,26 +346,26 @@ def build_carved_stone(col):
     # 1 = Carved Terracotta-Canyon Accent Stone (#C28354 -> #8A5334)
     # 2 = Sunlit Cream Keystone / Rune Trim (#F0DCBA)
 
-    # A) Stepped Octagonal Carved Sanctuary Dais (2 tiers + chunky radial masonry blocks, MIN Z = 0.0000!)
-    # Tier 1 Base (Z = 0.0 .. 1.25, R = 8.4)
-    add_beveled_prism(bm, Vector((0, 0, 0.625)), 8.55, 8.20, 1.25, sides=8, yaw=math.pi/8, bevel=0.14, mat_index=0)
-    # 8 Chunky Hand-Carved Outer Rim Stone Blocks around Tier 1 (staggered slightly for cozy Pixar masonry!)
+    # A) Stepped Octagonal Carved Sanctuary Dais (WIDE enough that all 4 pillar feet at r=6.51+1.90=8.41 sit 100% SOLID!)
+    # Tier 1 Base (Z = 0.0 .. 1.25, R = 10.40 -> 10.05)
+    add_beveled_prism(bm, Vector((0, 0, 0.625)), 10.40, 10.05, 1.25, sides=8, yaw=math.pi/8, bevel=0.14, mat_index=0)
+    # 8 Chunky Hand-Carved Outer Rim Stone Blocks around Tier 1
     for i in range(8):
         ang = (2.0 * math.pi * i / 8.0)
-        bx = math.cos(ang) * 7.65
-        by = math.sin(ang) * 7.65
-        add_beveled_box(bm, Vector((bx, by, 0.72)), (3.3, 1.35, 1.44), rot_euler=(0, 0, ang + math.pi/2), bevel=0.12, mat_index=1 if i % 2 == 0 else 0)
+        bx = math.cos(ang) * 9.50
+        by = math.sin(ang) * 9.50
+        add_beveled_box(bm, Vector((bx, by, 0.72)), (3.9, 1.45, 1.44), rot_euler=(0, 0, ang + math.pi/2), bevel=0.12, mat_index=1 if i % 2 == 0 else 0)
 
-    # Tier 2 Upper Dais (Z = 1.20 .. 2.40, R = 7.0) — slight 0.05 overlap avoids coplanar bake artifacts!
-    add_beveled_prism(bm, Vector((0, 0, 1.80)), 7.15, 6.85, 1.20, sides=8, yaw=math.pi/8, bevel=0.14, mat_index=0)
+    # Tier 2 Upper Dais (Z = 1.20 .. 2.40, R = 9.20 -> 8.95) — guarantees +0.54 studs solid stone margin under ALL 4 pillar feet!
+    add_beveled_prism(bm, Vector((0, 0, 1.80)), 9.20, 8.95, 1.20, sides=8, yaw=math.pi/8, bevel=0.14, mat_index=0)
     # Crisp Neo-Stud stone trim dots around upper dais rim
     for i in range(8):
-        ang = (2.0 * math.pi * i / 8.0) + math.pi / 8.0
-        add_neo_stud(bm, Vector((math.cos(ang) * 6.35, math.sin(ang) * 6.35, DAIS_TOP_Z - 0.02)), radius=0.30, height=0.14, mat_index=2)
+        ang = (2.0 * math.pi * i / 8.0)
+        add_neo_stud(bm, Vector((math.cos(ang) * 7.85, math.sin(ang) * 7.85, DAIS_TOP_Z - 0.02)), radius=0.30, height=0.14, mat_index=2)
 
-    # Front (-Y) Cozy Beveled Stone Entrance Steps leading up to the Shrine!
-    add_beveled_box(bm, Vector((0, -8.35, 0.42)), (5.4, 1.75, 0.84), bevel=0.12, mat_index=2)
-    add_beveled_box(bm, Vector((0, -7.15, 1.12)), (4.6, 1.55, 1.15), bevel=0.12, mat_index=2)
+    # Front (-Y) Cozy Beveled Stone Entrance Steps leading cleanly up to the wider Dais!
+    add_beveled_box(bm, Vector((0, -10.10, 0.42)), (5.8, 1.80, 0.84), bevel=0.12, mat_index=2)
+    add_beveled_box(bm, Vector((0, -8.85, 1.12)), (5.0, 1.65, 1.15), bevel=0.12, mat_index=2)
 
     # B) Central Carved Altar Pedestal beneath the floating WeatherHeroCore (Z = 2.35 .. 5.15)
     add_beveled_prism(bm, Vector((0, 0, 2.95)), 2.85, 2.50, 1.20, sides=8, yaw=math.pi/8, bevel=0.12, mat_index=1)
@@ -588,10 +588,10 @@ def build_bronze_and_moss(col):
         (Vector(( 3.3, -4.4, 17.90)), (1.40, 1.05, 0.54)),
         (Vector(( 4.2,  3.8, 17.85)), (1.55, 1.20, 0.56)),
         (Vector((-3.8,  4.2, 17.88)), (1.45, 1.15, 0.55)),
-        (Vector((-5.9, -3.5, 2.42)), (1.15, 0.95, 0.42)),
-        (Vector(( 5.8, -3.4, 2.42)), (1.05, 0.90, 0.38)),
-        (Vector((-5.8,  4.1, 2.42)), (1.10, 0.95, 0.40)),
-        (Vector(( 5.9,  3.8, 2.42)), (1.15, 0.95, 0.42)),
+        (Vector((-6.3, -4.4, 2.42)), (1.15, 0.95, 0.42)),
+        (Vector(( 6.3, -4.4, 2.42)), (1.05, 0.90, 0.38)),
+        (Vector((-6.3,  4.4, 2.42)), (1.10, 0.95, 0.40)),
+        (Vector(( 6.3,  4.4, 2.42)), (1.15, 0.95, 0.42)),
     ]
     for (mp, mr) in moss_clusters:
         add_ellipsoid(bm, mp, mr, rot_euler=(0.05, -0.05, mp.x), u_segs=7, v_segs=5, mat_index=2)
@@ -615,10 +615,10 @@ def build_bronze_and_moss(col):
 
     # E) Cozy Sandstone Base Pebbles tucked around the entrance steps (clamped Z >= 0.0!)
     pebbles = [
-        (Vector((-3.45, -8.20, 0.28)), (0.65, 0.55, 0.36)),
-        (Vector((-4.15, -7.75, 0.20)), (0.42, 0.38, 0.26)),
-        (Vector(( 3.45, -8.15, 0.28)), (0.62, 0.52, 0.34)),
-        (Vector(( 4.10, -7.65, 0.19)), (0.40, 0.36, 0.25)),
+        (Vector((-3.75, -10.10, 0.28)), (0.65, 0.55, 0.36)),
+        (Vector((-4.50, -9.60,  0.20)), (0.42, 0.38, 0.26)),
+        (Vector(( 3.75, -10.05, 0.28)), (0.62, 0.52, 0.34)),
+        (Vector(( 4.45, -9.55,  0.19)), (0.40, 0.36, 0.25)),
     ]
     for (pp, pr) in pebbles:
         add_ellipsoid(bm, pp, pr, rot_euler=(0.04, -0.05, pp.x), u_segs=8, v_segs=5, mat_index=4, clamp_z_min=0.0)
@@ -765,9 +765,9 @@ def build_weather_accent_crystals(col):
         add_crystal_prism(bm, base + out*0.32 + side*0.26, (out*0.36 + side*0.28 + Vector((0,0,0.9))).normalized(), length=1.65, radius=0.36, double_terminated=False, segs=6, mat_index=0)
         add_crystal_prism(bm, base - side*0.34, (-side*0.38 + out*0.18 + Vector((0,0,0.9))).normalized(), length=1.45, radius=0.32, double_terminated=False, segs=6, mat_index=0)
 
-    # B) 2 Lush Stylized Crystal Clusters flanking the Front Entrance Steps (replaces the old blocky neon cubes!)
+    # B) 2 Lush Stylized Crystal Clusters flanking the Front Entrance Steps (cleanly outside wider Dais!)
     for sgn in (-1.0, 1.0):
-        cb = Vector((sgn * 6.55, -6.25, 0.0))
+        cb = Vector((sgn * 7.85, -7.85, 0.0))
         out = Vector((sgn * 0.6, -0.8, 0.0)).normalized()
         side = Vector((-out.y, out.x, 0.0))
         add_crystal_prism(bm, cb, (out*0.12 + Vector((0,0,1))).normalized(), length=3.65, radius=0.78, double_terminated=False, segs=6, mat_index=0)
@@ -991,13 +991,13 @@ def setup_qc_studio_and_render(tag="v1"):
                         o.scale = Vector((scale, scale, scale))
                         o.rotation_euler = Euler((0.0, 0.0, math.radians(yaw_deg)), 'XYZ')
 
-    append_col(TREX_BLEND, "Baby_TRex_Gardener", (2.8, -10.8, 0.0), scale=1.0, yaw_deg=-22.0)
-    append_col(NEST_BLEND, "Prehistoric_Egg_Nest", (-3.8, -11.4, 0.0), scale=1.0, yaw_deg=18.0)
+    append_col(TREX_BLEND, "Baby_TRex_Gardener", (3.2, -12.6, 0.0), scale=1.0, yaw_deg=-22.0)
+    append_col(NEST_BLEND, "Prehistoric_Egg_Nest", (-3.8, -13.2, 0.0), scale=1.0, yaw_deg=18.0)
 
     scene.render.resolution_x = 1080
     scene.render.resolution_y = 960
     cam_obj.data.lens = 38
-    cam_obj.location = Vector((-13.5, -31.0, 11.2))
+    cam_obj.location = Vector((-14.5, -34.0, 11.6))
     cam_obj.rotation_euler = (Vector((0.0, -2.0, 9.6)) - cam_obj.location).to_track_quat('-Z', 'Y').to_euler()
     sbs_p = os.path.join(QC_DIR, f"05_style_match_hatchery_{tag}.png")
     scene.render.filepath = sbs_p
@@ -1041,11 +1041,11 @@ def main():
         p.parent = root
         p.matrix_parent_inverse = root.matrix_world.inverted()
 
-    run_roblox_audit(parts, tag="v2")
+    run_roblox_audit(parts, tag="v3")
     fbx_path = export_all(root, parts)
-    setup_qc_studio_and_render(tag="v2")
+    setup_qc_studio_and_render(tag="v3")
     verify_fbx_roundtrip(fbx_path)
-    print("[DONE] Asset #06 Weather_Totem_Shrine v2 COMPLETE!")
+    print("[DONE] Asset #06 Weather_Totem_Shrine v3 COMPLETE!")
 
 
 if __name__ == "__main__":

@@ -197,19 +197,19 @@ Verwandte Notizen: [[Art_Direction_And_Blender_QC]], [[GDD_And_Colleague_Pitch]]
 
 ---
 
-## Asset #06: `Weather_Totem_Shrine` — STUDIO MASTER (10 / 10, v2)
+## Asset #06: `Weather_Totem_Shrine` — STUDIO MASTER (10 / 10, v3)
 
 - **Ordner**: `assets/blender/06_weather_totem_shrine/`
 - **Exporte (Roblox Studio Ready — FBX Round-Trip verifiziert ✅)**:
   - `Weather_Totem_Shrine.blend` (alle 4 2×-supersampled Texturen gepackt)
   - `Weather_Totem_Shrine.fbx` (`4/4` MeshParts mit eingebetteter PNG-Textur, `MIN Z = 0.0000`) & `Weather_Totem_Shrine.glb`
   - `build_weather_totem_shrine.py`
-- **4 saubere MeshParts (`13.596` Tris | `0` Non-Manifold | `0` Zero-Area | `16.65 × 17.55 × 22.53` Studs)**:
-  - `Totem_CarvedStone` (`6.384` Tris, `1024²`): 2-stufiges achteckiges Sandstein-Podium mit Neo-Stud-Noppen & Treppenstufen, 4 verjüngte Monolith-Säulen, 4 Voussoir-Steinbögen & geschnitzte Sonnenkrone.
+- **4 saubere MeshParts (`13.596` Tris | `0` Non-Manifold | `0` Zero-Area | `20.45 × 21.23 × 22.53` Studs)**:
+  - `Totem_CarvedStone` (`6.384` Tris, `1024²`): Breites 2-stufiges achteckiges Sandstein-Podium (`R 10.40 / 8.95`) mit Neo-Stud-Noppen & Treppenstufen, 4 verjüngte Monolith-Säulen (alle 4 Füße 100 % vollflächig mit Stein-Rand auf dem Podium!), 4 Voussoir-Steinbögen & geschnitzte Sonnenkrone.
   - `Totem_BronzeAndMoss` (`5.684` Tris, `1024²`): 4 antike Bronze-Feuerschalen mit Messing-Nieten, geneigter goldener Astrolabium-Wetterring, überhängende Mooskissen & 2 spiralförmige Kletterranken.
   - `WeatherHeroCore` (`448` Tris, `512²`): Separater doppelt gespitzter Sonnen-Bernstein-Kristall (direkt bereit für `WeatherHeroCore`-Tag & Live-4-Wetter-Animation!).
   - `WeatherAccentCrystal` (`1.080` Tris, `512²`): 4 Eck-Kristallcluster in den Bronzeschalen + 2 Eingangs-Kristallcluster (bereit für `WeatherAccentCrystal`-Tag!).
-- **Iterations-Historie (v1 → v2)**: Koplanare schwarze Bake-Schlitze an den 5 oberen Sonnenstrahlen durch gestaffelte Y-Tiefen (`0.78 / 0.64 / 0.50`) komplett eliminiert, Bogen-Neigung geglättet & Bronze/Moos-Geometrie um `1.578` Tris optimiert → Side-by-Side Match mit `Baby_TRex_Gardener` & `Prehistoric_Egg_Nest` in `qc_renders/05_style_match_hatchery_v2.png` ✅.
+- **Iterations-Historie (v1 → v2 → v3)**: `v1→v2`: Koplanare schwarze Bake-Schlitze an den 5 oberen Sonnenstrahlen durch gestaffelte Y-Tiefen (`0.78 / 0.64 / 0.50`) eliminiert, Bogen-Neigung geglättet & Bronze/Moos um `1.578` Tris optimiert; `v2→v3`: User-Feedback (überstehende Säulen-Füße am Achteck-Rand) durch Verbreiterung des Podiums (`R 6.85 → 8.95`, Basis `8.55 → 10.40`) komplett behoben → Side-by-Side Match mit `Baby_TRex_Gardener` & `Prehistoric_Egg_Nest` in `qc_renders/05_style_match_hatchery_v3.png` ✅.
 
 ---
 

@@ -91,7 +91,7 @@ Verwandte Notizen: [[00_Home]], [[Architecture_Decisions]], [[Graphify_And_Obsid
 - [x] **Map-Overhaul #1 — Asset #05 (`Prehistoric_Mesa_Cliff` v3 — 10/10 ✅)**: **LIVE in Place Version 26 ausgerollt** — alle **22 / 22** Kliff-Zylinder ersetzt + alle **54 / 54** Kliff-Bäume per Plateau-Raycast neu verankert (**78/78** Bäume 100 % bodenfest)!
 - [ ] **Bonus-Swap**: `Grow_Garden_Plot.fbx` (`02b_grow_garden_plot/`, `18×12`) importieren → tauscht alle **12** Farmfelder auf den Duo-Inseln!
 - [x] **Studio-Hotfix (Place Version 29 ✅)**: Schwebender Wasserfall-Pool/Drop & 2 schwebende Kristalle behoben, Wegweiser-Pfosten & Rückseiten-Pfeile korrigiert, 4 Plaza-Büsche & 4 Plaza-Laternen bereinigt, 23 Brücken-Laternen bodenfest gesetzt, 12 Farne angehoben & Horizont-Dunst bereinigt!
-- [x] **Map-Overhaul #2 — Asset #06 (`Weather_Totem_Shrine` v2 — 10/10 ✅)**: Fertig für Studio-Import (`Weather_Totem_Shrine.fbx`, `4/4` Texturen, `WeatherHeroCore` + `WeatherAccentCrystal` separat für Live-4-Wetter-Script!) → [[QC_Log]]!
+- [x] **Map-Overhaul #2 — Asset #06 (`Weather_Totem_Shrine` v3 — 10/10 ✅)**: Fertig für Studio-Import (`Weather_Totem_Shrine.fbx`, `4/4` Texturen, alle 4 Säulen-Füße 100 % vollflächig auf dem Podium, `WeatherHeroCore` + `WeatherAccentCrystal` separat für Live-4-Wetter-Script!) → [[QC_Log]]!
 - [ ] **Map-Overhaul #3 — Asset #07 (`Cozy_Seed_Shop`)**: Handgesculpteter Saatgut-Stand mit gestreifter Stoffmarkise, Kisten & Saatgut-Töpfen
 - [ ] **Map-Overhaul #4 — Asset #08 (`Amber_Harvest_Market`)**: Marktstand mit Messing-Waage, Bernstein-Beeren-Karren & `SellPad`
 - [ ] **Map-Overhaul #5 — Asset #09 (`Cozy_Stone_Lantern`)**: Ersetzt alle **40** Laternenpfosten (dynamisch bei Twilight/Night!)
