@@ -3,7 +3,7 @@
   "search": "-path:90_External_Knowledge_Base",
   "showTags": true,
   "showAttachments": false,
-  "hideUnresolved": false,
+  "hideUnresolved": true,
   "showOrphans": true,
   "collapse-color-groups": false,
   "colorGroups": [
@@ -67,13 +67,13 @@
   "collapse-display": false,
   "showArrow": true,
   "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1.15,
-  "lineSizeMultiplier": 1,
+  "nodeSizeMultiplier": 5,
+  "lineSizeMultiplier": 2.00167804878049,
   "collapse-forces": false,
   "centerStrength": 0.5,
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 220,
-  "scale": 0.021528718442430272,
+  "scale": 0.08317427835927516,
   "close": false
 }

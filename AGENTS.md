@@ -2,19 +2,24 @@
 
 Read this file before writing or modifying any code or documentation in this repository.
 
-## 0. MANDATORY VAULT-FIRST RULE (ALWAYS OBEY FIRST!)
-**Before answering technical questions, writing Luau code, using Roblox Studio APIs, or building Blender 5.3 3D assets, ALWAYS pull your instructions, API specs, patterns, and project decisions from our Obsidian Vault (`vault/`) FIRST — never rely on memory or guess!**
-1. **Project Rules, ADRs & Current State**: Read `vault/00_Home.md`, `vault/05_Session_Knowledge/Architecture_Decisions.md`, `vault/05_Session_Knowledge/Session_Log_2026-12-03.md`, and `vault/06_Duo_Dino_Sanctuary/` (GDD, Art Direction, QC Log, Rig Guide).
-2. **2026 Roblox Studio Standards & Anti-Hallucination**: Read `vault/07_Official_Roblox_Skills/MOC_Official_Studio_Skills.md`, the relevant `rbx-*.md` skill, `Official_LLMS_Indexes/roblox_ai_best_practices_2026.md`, and `roblox_deprecated_apis_2026.md`.
-3. **Map Building, Terrain & Level Design**: Read `vault/08_Map_Building/MOC_Map_Building.md`, `Roblox_Map_Building_Architecture_2026.md`, `Duo_Dino_Sanctuary_World_Blueprint.md`, `vault/07_Official_Roblox_Skills/simulator-map-design.md`, and browse/search `vault/90_External_Knowledge_Base/09_Map_Building_Mega_Pack/` (**2.87 GB** of 9 map/terrain/wind/placement repos, 89 CC0 2K PBR materials, 54 CC0 3D environment props, and 22 CC0 sky/weather HDRIs).
-4. **Blender 5.3 3D / Rigging / Baking**: Read `vault/01_AI_Tutorials/Blender_5_3_Roblox_Pipeline_Cheatsheet.md`, `vault/06_Duo_Dino_Sanctuary/QC_Log.md`, and verify exact Blender 5.3 APIs inside `vault/90_External_Knowledge_Base/06_Blender_5_3_Live_API/` or `08_Blender_And_GameDev_References/Blender_Official_Manual/`.
-5. **Deep Engine APIs, Luau Specs & Frameworks (15.91 GB Offline Atlas)**: Search `vault/90_External_Knowledge_Base/` (indexed in `MOC_External_Knowledge_Atlas.md`) for official `Roblox_Creator_Docs`, `Roblox_Client_Tracker`, `07_Local_Roblox_Studio_Live_Engine`, `09_Map_Building_Mega_Pack`, `Luau_Official`, `Luau_RFCs`, `ProfileStore`, `Blink`, `Jecs`, `Vide`, `Fusion`, `NevermoreEngine`, etc.
-6. **Write-Back Rule**: Every new finding, asset QC result, animation ID, bug fix, or decision MUST be written back into `vault/` and pushed to `main` (GitHub + Graphify Pro).
+## 0. VAULT-FIRST RULE (IMPORTANT)
+
+**Before answering technical questions, writing Luau code, using Roblox Studio APIs, or creating Blender assets, consult the relevant documentation in the local Obsidian Vault first. Never guess when project documentation is available.**
+
+1. **Project Rules & Current State:** Start with `vault/00_Home.md`. Then consult relevant files in `vault/05_Session_Knowledge/` and `vault/06_Duo_Dino_Sanctuary/`.
+2. **Roblox Studio Standards:** Consult relevant documentation in `vault/07_Official_Roblox_Skills/`. For specific APIs, verify current behavior against official Roblox documentation when necessary.
+3. **Map Building & Level Design:** Consult relevant files in `vault/08_Map_Building/` and relevant Roblox skill documents.
+4. **Blender & 3D Assets:** Consult the relevant pipeline documentation in `vault/01_AI_Tutorials/` and project QC documents before creating or editing assets.
+5. **External Knowledge Base:** `vault/90_External_Knowledge_Base/` is optional and may not exist on every computer. If it is missing, do not assume its contents are available. Continue using the local Vault and official documentation. Clearly mention when a requested reference is unavailable.
+6. **Missing Documentation:** Never invent files, APIs, project decisions, or documentation contents. If an expected file is missing, report that and use the best available verified source.
+7. **Write-Back Rule:** Record important new findings, bug fixes, asset QC results, and architecture decisions in the appropriate folder under `vault/05_Session_Knowledge/`. Use Obsidian `[[wikilinks]]` where useful. Do not commit or push changes unless explicitly requested by the user.
+
+**Graphify is optional.** The project must remain usable without Graphify, Graphify Cloud, or Graphify Pro.
 
 ## 1. Repository Layout
 - `vault/` — Persistent Obsidian Knowledge Base (Markdown + `[[wikilinks]]` + YAML frontmatter). Always log new technical learnings, decisions, and system specs here (`vault/05_Session_Knowledge/`).
 - `game/` — Roblox Studio project managed via **Rojo** (`src/server`, `src/client`, `src/shared`).
-- `graphify-out/` — Generated locally by Graphify (`graphify extract .`) for low-token structural queries.
+- `graphify-out/` — Optional, locally generated Graphify output. The repository works without Graphify.
 
 ## 2. Mandatory Roblox Luau Standards (AI-for-AI Rules)
 1. **Strict Typing Everywhere**: Every `.luau` file MUST start with `--!strict`. Explicitly annotate function parameters, return types, and `export type` definitions. Avoid `any`.
@@ -43,6 +48,11 @@ Read this file before writing or modifying any code or documentation in this rep
 - Bake **2× supersampled PNG Albedo textures** for EVERY `MeshPart` (never rely on untextured Blender multi-materials).
 - Use `Bone_*` prefixes (never colliding with MeshPart names), max 4 normalized bone weights/vertex, and `path_mode='AUTO', embed_textures=False` on animation-only FBXs.
 
-## 4. Knowledge Base & Graphify Workflow
-- Before scanning many files blindly, consult `vault/00_Home.md`, `vault/07_Official_Roblox_Skills/MOC_Official_Studio_Skills.md`, or the local offline Mega-Atlas (`vault/90_External_Knowledge_Base/MOC_External_Knowledge_Atlas.md`, gitignored) / Graphify Pro.
-- After solving a non-trivial bug, completing a system, or making an architecture decision, update `vault/05_Session_Knowledge/` and link related notes via `[[wikilinks]]`, then commit to Git so Graphify Cloud / local Graphify stays synced.
+## 4. Knowledge Base & Optional Graphify Workflow
+
+- Start with `vault/00_Home.md` and consult relevant Vault documents before making project changes.
+- Use `vault/07_Official_Roblox_Skills/` for relevant Roblox development guidance.
+- The external knowledge base at `vault/90_External_Knowledge_Base/` is optional and may be absent.
+- Graphify and Graphify Cloud are optional tools, not project requirements.
+- After solving a non-trivial bug, completing a system, or making an architecture decision, document the result in `vault/05_Session_Knowledge/` and add relevant `[[wikilinks]]`.
+- Only commit or push changes when the user explicitly requests it.
